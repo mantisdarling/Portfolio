@@ -109,7 +109,7 @@ export function BentoShowcase() {
               muted
               loop
               playsInline
-              preload="none"
+              preload="metadata"
               aria-label="MultiGP FPV aerial flight footage"
               className="h-full w-full object-cover opacity-95"
             >
@@ -220,7 +220,7 @@ export function BentoShowcase() {
                 muted
                 loop
                 playsInline
-                preload="none"
+                preload="metadata"
                 aria-label="Autonomous systems visual study"
                 className="h-full w-full object-cover opacity-95"
               >
@@ -278,7 +278,7 @@ export function BentoShowcase() {
               muted
               loop
               playsInline
-              preload="none"
+              preload="metadata"
               aria-label="FPV drone racing time trial footage"
               className="h-full w-full object-cover opacity-95"
             >
