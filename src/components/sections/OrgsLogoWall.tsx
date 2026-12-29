@@ -65,6 +65,7 @@ export function OrgsLogoWall() {
               alt={`${org.name} logo`}
               width={org.logoSize ?? 18}
               height={org.logoSize ?? 18}
+              loading="lazy"
               unoptimized
               className="shrink-0 object-contain"
             />

@@ -75,7 +75,7 @@ export function FooterMeadow({ onReplay }: FooterMeadowProps) {
           autoPlay
           muted
           playsInline
-          preload="auto"
+          preload="none"
           className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center brightness-[0.82] saturate-[1.12] transition-opacity duration-[1600ms] ease-in-out ${
             activeLayer === "a" ? "opacity-100" : "opacity-0"
           }`}
@@ -86,7 +86,7 @@ export function FooterMeadow({ onReplay }: FooterMeadowProps) {
           ref={videoBRef}
           muted
           playsInline
-          preload="auto"
+          preload="none"
           className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center brightness-[0.82] saturate-[1.12] transition-opacity duration-[1600ms] ease-in-out ${
             activeLayer === "b" ? "opacity-100" : "opacity-0"
           }`}

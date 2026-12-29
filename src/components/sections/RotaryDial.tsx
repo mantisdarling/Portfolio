@@ -299,7 +299,8 @@ export function RotaryDial() {
                       src={active.image}
                       alt={active.name}
                       fill
-                      sizes="440px"
+                      loading="lazy"
+                      sizes="(max-width: 768px) 90vw, 440px"
                       className={
                         active.name === "IIT Madras"
                           ? "object-cover object-top grayscale"

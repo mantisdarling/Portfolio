@@ -82,7 +82,8 @@ export function GlassCarousel() {
                 src={active.image}
                 alt={`${active.title} live preview`}
                 fill
-                sizes="(max-width: 640px) 90vw, 420px"
+                loading="lazy"
+                sizes="(max-width: 768px) 90vw, 420px"
                 className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>

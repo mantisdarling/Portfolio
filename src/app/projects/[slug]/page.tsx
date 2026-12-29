@@ -74,9 +74,8 @@ export default async function ProjectDetailPage({
                 src={project.image}
                 alt={`${project.title} live screenshot`}
                 fill
-                sizes="(max-width: 1280px) 100vw, 1280px"
+                sizes="(max-width: 768px) 100vw, 1200px"
                 className="object-cover object-top"
-                priority
               />
             </div>
           ) : (

@@ -14,9 +14,8 @@ export default function AboutPage() {
                 src="/images/portrait.png"
                 alt={SITE.name}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
+                sizes="(max-width: 768px) 100vw, 440px"
                 className="object-cover object-top grayscale"
-                priority
               />
             </div>
           </div>

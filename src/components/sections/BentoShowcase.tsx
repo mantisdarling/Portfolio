@@ -40,7 +40,8 @@ export function BentoShowcase() {
                 src="/images/projects/techfest-parallax.png"
                 alt="Techfest IITB 3D WebGL Manga Parallax"
                 fill
-                sizes="(max-width: 1024px) 50vw, 20vw"
+                loading="lazy"
+                sizes="(max-width: 768px) 50vw, 320px"
                 className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
             </div>
@@ -95,7 +96,8 @@ export function BentoShowcase() {
                 src="/images/projects/idiot-box.png"
                 alt="Idiot Box Desktop IDE"
                 fill
-                sizes="(max-width: 1024px) 50vw, 20vw"
+                loading="lazy"
+                sizes="(max-width: 768px) 50vw, 320px"
                 className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
             </div>
@@ -107,7 +109,7 @@ export function BentoShowcase() {
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label="MultiGP FPV aerial flight footage"
               className="h-full w-full object-cover opacity-95"
             >
@@ -175,7 +177,8 @@ export function BentoShowcase() {
                 src="/images/projects/neurosched.png"
                 alt="NeuroSched OS"
                 fill
-                sizes="(max-width: 1024px) 90vw, 24vw"
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, 360px"
                 className="object-cover object-top"
               />
             </div>
@@ -190,7 +193,8 @@ export function BentoShowcase() {
                 src="/images/projects/wonderbroadcast.png"
                 alt="wonderBroadcast Studio"
                 fill
-                sizes="(max-width: 1024px) 90vw, 22vw"
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, 360px"
                 className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
             </div>
@@ -216,7 +220,7 @@ export function BentoShowcase() {
                 muted
                 loop
                 playsInline
-                preload="auto"
+                preload="none"
                 aria-label="Autonomous systems visual study"
                 className="h-full w-full object-cover opacity-95"
               >
@@ -229,7 +233,8 @@ export function BentoShowcase() {
                 src="/images/nasa-dragonfly.jpg"
                 alt="NASA Dragonfly Boarding Pass"
                 fill
-                sizes="(max-width: 1024px) 50vw, 20vw"
+                loading="lazy"
+                sizes="(max-width: 768px) 50vw, 320px"
                 className="object-contain p-1.5"
               />
             </div>
@@ -247,7 +252,8 @@ export function BentoShowcase() {
                 src="/images/projects/her-story.png"
                 alt="her-story Investigation Game"
                 fill
-                sizes="20vw"
+                loading="lazy"
+                sizes="320px"
                 className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
             </div>
@@ -259,7 +265,8 @@ export function BentoShowcase() {
                 src="/images/genz-mun-delegate-badge.jpg"
                 alt="GENZIIIMUN 2026 Delegate of New Zealand & UNICEF badge"
                 fill
-                sizes="20vw"
+                loading="lazy"
+                sizes="320px"
                 className="object-cover"
               />
             </div>
@@ -271,7 +278,7 @@ export function BentoShowcase() {
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label="FPV drone racing time trial footage"
               className="h-full w-full object-cover opacity-95"
             >

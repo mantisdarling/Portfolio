@@ -39,7 +39,8 @@ export default function WorkPage() {
                       src={project.image}
                       alt={`${project.title} live screenshot`}
                       fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 600px"
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>

@@ -223,6 +223,7 @@ export function PortfolioHome() {
                   src="/images/portrait.png"
                   alt="Article author"
                   fill
+                  loading="lazy"
                   sizes="48px"
                   className="object-cover object-top grayscale"
                 />
@@ -315,7 +316,8 @@ export function PortfolioHome() {
                       src={activeNote.image}
                       alt={activeNote.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, 640px"
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 600px"
                       className="object-contain p-3"
                     />
                   </div>
@@ -419,7 +421,8 @@ export function PortfolioHome() {
                         src={card.image}
                         alt={card.title}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, 340px"
                         className={`transition-transform duration-500 group-hover:scale-105 ${
                           card.title === "About"
                             ? "object-cover object-top grayscale"
