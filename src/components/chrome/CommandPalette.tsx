@@ -11,7 +11,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import { PROJECTS, SITE } from "@/data/portfolio";
+import { PROJECTS, PROFILE_CITATION, SITE, SPEAKER_BIO } from "@/data/portfolio";
 import { useSound } from "@/components/chrome/SoundProvider";
 
 interface CommandPaletteProps {
@@ -169,6 +169,30 @@ export function CommandPalette({
         hint: "mantisdarling@proton.me",
         keywords: "copy proton email pgp",
         action: () => copyValue("copy-proton", "mantisdarling@proton.me"),
+      },
+      {
+        id: "copy-bio",
+        group: "Copy & Identity",
+        label: "Copy Short Speaker Bio",
+        hint: "Formatted academic & engineering bio",
+        keywords: "copy bio speaker summary academic",
+        action: () => copyValue("copy-bio", SPEAKER_BIO),
+      },
+      {
+        id: "copy-citation",
+        group: "Copy & Identity",
+        label: "Copy Citation (BibTeX / ORCID)",
+        hint: "mantisdarling2026 BibTeX entry",
+        keywords: "copy citation bibtex orcid academic",
+        action: () => copyValue("copy-citation", PROFILE_CITATION),
+      },
+      {
+        id: "download-cv",
+        group: "Navigate",
+        label: "Download CV (PDF)",
+        hint: "Open formatted one-page summary for PDF export",
+        keywords: "download cv resume pdf summary",
+        action: () => go("/cv?print=1"),
       },
       {
         id: "copy-orcid",

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
+import { AboutActions } from "@/components/sections/AboutActions";
 import { CERTIFICATIONS, EXPERIENCE_HIGHLIGHTS, SITE } from "@/data/portfolio";
 
 export default function AboutPage() {
@@ -46,6 +47,8 @@ export default function AboutPage() {
                 .
               </p>
             </div>
+
+            <AboutActions />
           </div>
         </div>
 
