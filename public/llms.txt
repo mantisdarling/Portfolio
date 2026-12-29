@@ -1,4 +1,4 @@
-# Harshit (Mantis Dave) K
+# Mantis Dave
 
 > Empirical Researcher and Systems Builder based in India. Data Science major at IIT Madras, Affiliated Researcher & HETDEX Consortium Collaborator at UT Austin (TACC), and Offensive Security Researcher via the U.S. Department of Defense Vulnerability Disclosure Program.
 

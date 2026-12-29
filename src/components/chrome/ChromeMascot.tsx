@@ -44,8 +44,12 @@ export function BuddySeat({
       const isNowActive = detail.id === id;
       setActive(isNowActive);
       if (isNowActive) {
-        setDisplayLine(detail.quip ?? line);
-        setRevealedCount(0);
+        const nextLine = detail.quip ?? line;
+        setDisplayLine(nextLine);
+        const prefersReduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        setRevealedCount(prefersReduced ? nextLine.split(" ").length : 0);
       }
     };
     window.addEventListener("buddy:seat-change", onActiveChange);
@@ -54,6 +58,11 @@ export function BuddySeat({
 
   useEffect(() => {
     if (!active) return;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
     const total = displayLine.split(" ").length;
     let count = 0;
     const timer = window.setInterval(() => {
@@ -71,8 +80,8 @@ export function BuddySeat({
       className={
         textClassName ||
         (align === "stack"
-          ? "font-darling max-w-[46ch] text-center text-[12px] leading-[1.7] sm:text-[13px]"
-          : "font-darling max-w-[34ch] text-left text-[11px] leading-[1.65]")
+          ? "font-darling max-w-[46ch] text-center text-[11px] leading-[1.7] sm:text-[13px]"
+          : "font-darling max-w-[34ch] text-left text-[10.5px] leading-[1.6] sm:text-[11px] sm:leading-[1.65]")
       }
     >
       {words.map((word, idx) => (
@@ -111,7 +120,7 @@ export function BuddySeat({
   }
 
   return (
-    <div className={`inline-flex items-center gap-6 ${className}`.trim()}>
+    <div className={`inline-flex max-w-full items-center gap-3.5 sm:gap-6 ${className}`.trim()}>
       {align === "right" ? (
         <>
           {textBlock}
@@ -139,6 +148,8 @@ export function ChromeMascot() {
   const [bouncing, setBouncing] = useState(false);
   const activeIdRef = useRef<string>("hero");
   const quipIdxRef = useRef<number>(0);
+  const blinkTimerRef = useRef<number | null>(null);
+  const tapTimersRef = useRef<number[]>([]);
 
   // Cursor gaze tracking in 3D
   useEffect(() => {
@@ -160,9 +171,24 @@ export function ChromeMascot() {
   useEffect(() => {
     const id = window.setInterval(() => {
       setBlinking(true);
-      window.setTimeout(() => setBlinking(false), 145);
+      if (blinkTimerRef.current !== null) {
+        window.clearTimeout(blinkTimerRef.current);
+      }
+      blinkTimerRef.current = window.setTimeout(() => {
+        setBlinking(false);
+        blinkTimerRef.current = null;
+      }, 145);
     }, 3900);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearInterval(id);
+      if (blinkTimerRef.current !== null) {
+        window.clearTimeout(blinkTimerRef.current);
+      }
+      for (const timer of tapTimersRef.current) {
+        window.clearTimeout(timer);
+      }
+      tapTimersRef.current = [];
+    };
   }, []);
 
   // Smoothly fly & dock to the closest visible [data-buddy-seat-anchor]
@@ -248,7 +274,12 @@ export function ChromeMascot() {
   const handleTap = () => {
     playPop();
     setBlinking(true);
-    setBouncing(true);
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) {
+      setBouncing(true);
+    }
     const quip = TAP_QUIPS[quipIdxRef.current % TAP_QUIPS.length]!;
     quipIdxRef.current += 1;
 
@@ -258,8 +289,9 @@ export function ChromeMascot() {
       }),
     );
 
-    window.setTimeout(() => setBlinking(false), 180);
-    window.setTimeout(() => setBouncing(false), 360);
+    const t1 = window.setTimeout(() => setBlinking(false), 180);
+    const t2 = window.setTimeout(() => setBouncing(false), 360);
+    tapTimersRef.current.push(t1, t2);
   };
 
   return (

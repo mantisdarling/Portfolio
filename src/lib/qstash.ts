@@ -1,6 +1,8 @@
+import "server-only";
 import { Client } from "@upstash/qstash";
 import { getEnv } from "@/lib/env";
 import { signHmacPayload } from "@/lib/hmac";
+import { validateOutboundUrl } from "@/lib/fetch-retry";
 import type { ContactJobPayload } from "@/lib/validation";
 
 /**
@@ -17,9 +19,11 @@ export async function enqueueContactJob(
   if (env.QSTASH_TOKEN) {
     const client = new Client({ token: env.QSTASH_TOKEN });
     const destination = `${env.SITE_URL.replace(/\/$/, "")}/api/webhooks/qstash`;
+    await validateOutboundUrl(destination);
 
-    const signatureHeader = env.WEBHOOK_HMAC_SECRET
-      ? signHmacPayload(rawBody, env.WEBHOOK_HMAC_SECRET)
+    const signingSecret = env.HMAC_SECRET_CURRENT ?? env.WEBHOOK_HMAC_SECRET;
+    const signatureHeader = signingSecret
+      ? signHmacPayload(rawBody, signingSecret)
       : undefined;
 
     await client.publishJSON({
@@ -37,7 +41,6 @@ export async function enqueueContactJob(
   // Local development fallback when QStash credentials aren't set yet.
   console.info("[local-queue] Contact job recorded:", {
     submissionId: payload.submissionId,
-    subject: payload.subject,
     receivedAt: payload.receivedAt,
   });
   return { queued: true, mode: "local-log" };

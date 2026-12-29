@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { Project } from "@/data/portfolio";
 
 interface ProjectArtworkProps {
@@ -19,6 +20,8 @@ export function ProjectArtwork({
   pattern = "grid",
   className = "",
 }: ProjectArtworkProps) {
+  const uid = useId();
+  const patternId = `grid-${pattern}-${uid}`;
   return (
     <div
       className={`relative overflow-hidden bg-[#0d0d0d] text-white ${className}`}
@@ -34,7 +37,7 @@ export function ProjectArtwork({
       >
         <defs>
           <pattern
-            id={`grid-${pattern}-${accent.slice(1)}`}
+            id={patternId}
             width="32"
             height="32"
             patternUnits="userSpaceOnUse"
@@ -50,7 +53,7 @@ export function ProjectArtwork({
         <rect
           width="640"
           height="420"
-          fill={`url(#grid-${pattern}-${accent.slice(1)})`}
+          fill={`url(#${patternId})`}
         />
 
         {pattern === "grid" && (
@@ -115,7 +118,7 @@ export function ProjectArtwork({
 
       {/* Telemetry overlays */}
       <div className="relative z-10 flex h-full flex-col justify-between p-5">
-        <div className="flex items-center justify-between font-label text-[11px] text-white/70">
+        <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-white/70">
           <span>{label}</span>
           <span className="inline-flex items-center gap-2">
             <span

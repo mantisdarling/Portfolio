@@ -19,17 +19,17 @@ import { FIELD_NOTES, SITE } from "@/data/portfolio";
 
 const HERO_STATS = [
   { label: "Years administering systems", value: "6+" },
-  { label: "Active research & roles", value: "09" },
-  { label: "Licenses & certifications", value: "13" },
+  { label: "Active research & roles", value: "06" },
+  { label: "Licenses & certifications", value: "10" },
   { label: "MultiGP FPV callsign", value: "#50772" },
 ];
 
 const EXPLORE_CARDS = [
   {
     title: "Work",
-    subtitle: "5 tracks · 30+ affiliations",
-    desc: "Case studies across HETDEX spectral research, agentic AI, offensive security, stealth ventures, and open-source systems.",
-    tags: ["HETDEX", "RAG", "DoD VDP"],
+    subtitle: "5 systems · 30 affiliations",
+    desc: "Case studies across NeuroSched, Idiot Box, Techfest IITB Parallax, her-story, and wonderBroadcast.",
+    tags: ["NeuroSched", "Idiot Box", "wonderBroadcast"],
     href: "/work",
     image: "/images/nasa-dragonfly.jpg",
   },
@@ -102,7 +102,7 @@ export function PortfolioHome() {
             </div>
             <div>
               <h1 className="text-[clamp(1.25rem,2.1vw,1.6rem)] font-medium leading-[1.2] tracking-[-0.022em] text-[#161615]">
-                Hello, I&apos;m Harṣẖit.
+                Hello, I&apos;m Mantis Dave.
                 <br />
                 <span className="text-[#8a8a85]">
                   I research and build systems.
@@ -203,8 +203,8 @@ export function PortfolioHome() {
             <GlassCarousel />
 
             <p className="mt-10 max-w-[46ch] text-[15px] leading-[1.65] text-[#8a8a85]">
-              From HETDEX spectral data at UT Austin and agentic RAG pipelines at
-              SkillMe to offensive security research under the U.S. DoD VDP. Most
+              From a freestanding 32-bit x86 neural kernel and Electron desktop
+              IDEs to 3D WebGL worlds and browser-based broadcast studios. Most
               of what I build lives out in the open as a working notebook.
             </p>
 

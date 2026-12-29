@@ -20,15 +20,6 @@ export interface Project {
   repoUrl: string;
 }
 
-export interface Capability {
-  index: string;
-  title: string;
-  description: string;
-  tags: string[];
-  previewAccent: string;
-  previewLabel: string;
-}
-
 export interface FieldNote {
   name: string;
   role: string;
@@ -46,11 +37,6 @@ export interface ExperienceItem {
   summary: string;
 }
 
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
 export interface GalleryItem {
   id: string;
   title: string;
@@ -64,7 +50,7 @@ export interface GalleryItem {
 export const SITE = {
   brand: "MANTISDARLING",
   monogram: "MD",
-  name: "Harṣẖit (Mantis Dave) K",
+  name: "Mantis Dave",
   role: "Empirical Researcher",
   location: "India",
   availability: "IIT Madras DS · UT Austin Affiliated · YC Startup School",
@@ -92,22 +78,15 @@ export const SITE = {
 };
 
 export const SPEAKER_BIO =
-  "Harshit (Mantis Dave) K is an Empirical Researcher and Systems Builder studying Data Science at IIT Madras alongside OSSU's Computer Science track. He is an Affiliated Researcher and HETDEX Consortium Collaborator at UT Austin (TACC), a NASA and Vera C. Rubin Observatory citizen scientist, Co-Founder at a Stealth Digital India venture, Director at XY Combinator, and an Offensive Security Researcher via the U.S. DoD Vulnerability Disclosure Program. Long term, he is building a proprietary operating system.";
+  "Mantis Dave is an Empirical Researcher and Systems Builder studying Data Science at IIT Madras alongside OSSU's Computer Science track. He is an Affiliated Researcher and HETDEX Consortium Collaborator at UT Austin (TACC), a NASA and Vera C. Rubin Observatory citizen scientist, Co-Founder at a Stealth Digital India venture, Director at XY Combinator, and an Offensive Security Researcher via the U.S. DoD Vulnerability Disclosure Program. Long term, he is building a proprietary operating system.";
 
 export const PROFILE_CITATION = `@misc{mantisdarling2026,
-  author       = {Harshit (Mantis Dave) K},
+  author       = {Mantis Dave},
   title        = {Empirical Research, Systems Architecture, and Open Notebook},
   year         = {2026},
   url          = {https://mantisdarling.in},
   note         = {ORCID: https://orcid.org/0009-0004-6916-3526}
 }`;
-
-export const STACK_STRIP = [
-  "OPEN-SOURCE DEV",
-  "SYSTEM ADMIN",
-  "DATA SCIENCE",
-  "AI & SECURITY",
-];
 
 export const PROJECTS: Project[] = [
   {
@@ -328,36 +307,6 @@ export const EXPERIENCE_HIGHLIGHTS: ExperienceItem[] = [
   },
 ];
 
-export const CAPABILITIES: Capability[] = [
-  {
-    index: "01",
-    title: "AI Systems & Applied Research",
-    description:
-      "Tool-calling LLM agents, multi-step triage routing, policy-grounded RAG pipelines, evaluation harnesses, safety guardrails, and frontier model red-teaming.",
-    tags: ["LLMs", "AI Agents", "RAG", "Evals", "Empirical Research"],
-    previewAccent: "#dc2f02",
-    previewLabel: "AGENT / GROUNDED",
-  },
-  {
-    index: "02",
-    title: "Security, Privacy & Policy",
-    description:
-      "Offensive web & AI attack-surface research, IAM/access-control analysis, NDA vulnerability assessments, and exploring GDPR, IT law, and AI ethics.",
-    tags: ["DoD VDP", "AI Security", "GDPR", "Cybersecurity Law"],
-    previewAccent: "#0f766e",
-    previewLabel: "SURFACE / MAPPED",
-  },
-  {
-    index: "03",
-    title: "Systems, Open Source & QA",
-    description:
-      "Production server administration, exploratory QA & root-cause isolation, open-source engineering, and low-level CS foundations toward building a proprietary OS.",
-    tags: ["Linux", "Git / GitHub", "QA", "System Admin", "OSSU CS"],
-    previewAccent: "#1f2937",
-    previewLabel: "SYSTEM / HARDENED",
-  },
-];
-
 export const FIELD_NOTES: FieldNote[] = [
   {
     name: "NASA Dragonfly Boarding Pass",
@@ -404,49 +353,6 @@ export const FIELD_NOTES: FieldNote[] = [
     project: "FPV / RACING",
     quote:
       "Representing India in competitive FPV time trials in the world's largest drone racing league while producing race stories, event visuals, and digital media.",
-  },
-];
-
-export const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: "WHAT ARE YOU STUDYING?",
-    answer:
-      "Bachelor of Science in Data Science at IIT Madras (May 2026 to May 2030), alongside OSSU's self-directed four-year Computer Science curriculum focused on OS and distributed systems.",
-  },
-  {
-    question: "WHAT RESEARCH ARE YOU INVOLVED IN?",
-    answer:
-      "Affiliated Researcher & HETDEX Consortium Collaborator at UT Austin (TACC), NASA Dark Energy Explorers citizen scientist, and deep-field tagging for the Vera C. Rubin Observatory.",
-  },
-  {
-    question: "WHAT IS YOUR LONG-TERM GOAL?",
-    answer:
-      "Building a proprietary operating system from the ground up, while working where AI systems, cybersecurity, privacy, and policy intersect.",
-  },
-  {
-    question: "DO YOU DO SECURITY RESEARCH?",
-    answer:
-      "Yes, volunteering as an Offensive Security Researcher on public army.mil assets via the U.S. DoD VDP, plus NDA vulnerability assessments on web apps and AI workflows.",
-  },
-  {
-    question: "TELL ME ABOUT THE CONTACT PIPELINE",
-    answer:
-      "This site uses Zod validation, a honeypot trap, Upstash Redis sliding-window rate limiting, UUID idempotency keys, and QStash async dispatch with HMAC-SHA256 verification.",
-  },
-  {
-    question: "WHAT ABOUT YOUR STARTUP & XYC?",
-    answer:
-      "I co-founded a stealth startup recasting 5,000+ years of intellectual inheritance for 950M+ digital India, and direct engineering operations at XY Combinator.",
-  },
-  {
-    question: "ARE YOU INTO MOTORSPORT & FPV?",
-    answer:
-      "Yes! I fly FPV drones in the MultiGP league as MANTISDARLING (Pilot ID 50772) and am an active member of the international student Motorsport Academy.",
-  },
-  {
-    question: "HOW CAN WE COLLABORATE?",
-    answer:
-      "Reach out via the contact modal, email admin@mantisdarling.in (or mantisdarling@proton.me), or connect on LinkedIn and GitHub if you care about open source, research, or fundamental CS.",
   },
 ];
 

@@ -7,7 +7,7 @@ export const alt = "About | mantisdarling.in";
 export default function OpenGraphImage() {
   return renderOgCard({
     badge: "05 / ABOUT & CREDENTIALS",
-    title: "Harṣẖit (Mantis Dave) K",
+    title: "Mantis Dave",
     subtitle:
       "IIT Madras Data Science, OSSU Computer Science, Replicathon Star Performer, and MultiGP FPV Pilot #50772.",
   });

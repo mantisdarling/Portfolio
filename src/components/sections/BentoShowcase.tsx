@@ -203,10 +203,10 @@ export function BentoShowcase() {
 
         {/* Column 4 */}
         <div className="flex flex-col gap-3.5 lg:gap-4">
-          <div className="rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3.5">
-            <div className="flex items-center justify-between rounded-full bg-[#161615] px-3.5 py-2 text-[11px] text-white">
-              <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#dc2f02]" />
+          <div className="rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-2.5 sm:p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-1 rounded-full bg-[#161615] px-2.5 py-1.5 text-[10px] text-white sm:px-3.5 sm:py-2 sm:text-[11px]">
+              <span className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#dc2f02]" />
                 FPV · #50772
               </span>
               <span className="font-mono text-white/70">MULTIGP</span>
@@ -263,7 +263,7 @@ export function BentoShowcase() {
             <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#0d0d0d]">
               <Image
                 src="/images/genz-mun-delegate-badge.jpg"
-                alt="GENZIIIMUN 2026 Delegate of New Zealand & UNICEF badge"
+                alt="GENZ III MUN 2026 Delegate of New Zealand & UNICEF badge"
                 fill
                 loading="lazy"
                 sizes="320px"

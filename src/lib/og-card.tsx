@@ -128,7 +128,7 @@ export function renderOgCard({
             color: "#8a8a85",
           }}
         >
-          <span>Harshit (Mantis Dave) K</span>
+          <span>Mantis Dave</span>
           <span style={{ color: "#ffffff", fontWeight: 500 }}>
             Empirical Researcher &amp; Systems Builder
           </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy, FileDown, Quote } from "lucide-react";
 import { PROFILE_CITATION, SPEAKER_BIO } from "@/data/portfolio";
 import { useSound } from "@/components/chrome/SoundProvider";
@@ -13,12 +13,32 @@ import { useSound } from "@/components/chrome/SoundProvider";
 export function AboutActions() {
   const { playChime, playTick } = useSound();
   const [copied, setCopied] = useState<"bio" | "citation" | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
-  const copyText = (kind: "bio" | "citation", value: string) => {
-    void navigator.clipboard?.writeText(value);
-    playChime();
-    setCopied(kind);
-    window.setTimeout(() => setCopied(null), 1800);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const copyText = async (kind: "bio" | "citation", value: string) => {
+    try {
+      if (!navigator.clipboard) return;
+      await navigator.clipboard.writeText(value);
+      playChime();
+      setCopied(kind);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(null);
+        copyTimerRef.current = null;
+      }, 1800);
+    } catch {
+      // Clipboard write permission denied or unavailable.
+    }
   };
 
   return (

@@ -20,8 +20,8 @@ export default function WorkPage() {
             Research, ventures &amp; systems built in the open.
           </h1>
           <p className="mt-4 text-[15px] leading-relaxed text-[#8a8a85]">
-            Each track pairs empirical curiosity with practical engineering, from
-            HETDEX spectral data and agentic RAG to offensive security disclosures.
+            Five core systems built in the open: NeuroSched, Idiot Box,
+            Techfest IITB Parallax, her-story, and wonderBroadcast.
           </p>
         </div>
 

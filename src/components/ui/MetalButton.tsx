@@ -25,6 +25,12 @@ export function MetalButton({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const onMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
     const y = (e.clientY - (rect.top + rect.height / 2)) * 0.18;

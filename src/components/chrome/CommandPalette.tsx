@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -14,6 +14,7 @@ import {
 import { TERMINAL_OUTPUTS } from "@/data/commands";
 import { PROJECTS, PROFILE_CITATION, SITE, SPEAKER_BIO } from "@/data/portfolio";
 import { useSound } from "@/components/chrome/SoundProvider";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -42,19 +43,36 @@ export function CommandPalette({
   const router = useRouter();
   const { playTick, playChime, playPop } = useSound();
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [terminalLines, setTerminalLines] = useState<readonly string[] | null>(null);
   const [terminalCmd, setTerminalCmd] = useState<string>("");
 
+  useFocusTrap(open, dialogRef, false);
+
+  useEffect(() => {
+    if (!copiedId) return;
+    const id = window.setTimeout(() => setCopiedId(null), 1800);
+    return () => window.clearTimeout(id);
+  }, [copiedId]);
+
+  const copyValue = useCallback(
+    async (id: string, value: string) => {
+      try {
+        if (!navigator.clipboard) return;
+        await navigator.clipboard.writeText(value);
+        playChime();
+        setCopiedId(id);
+      } catch {
+        // Clipboard permission denied or unavailable.
+      }
+    },
+    [playChime],
+  );
+
   const items: PaletteItem[] = useMemo(() => {
-    const copyValue = (id: string, value: string) => {
-      void navigator.clipboard?.writeText(value);
-      playChime();
-      setCopiedId(id);
-      window.setTimeout(() => setCopiedId(null), 1800);
-    };
 
     const runTerm = (cmd: string, lines: readonly string[]) => {
       playPop();
@@ -217,7 +235,7 @@ export function CommandPalette({
         },
       },
     ];
-  }, [onClose, onOpenContact, playChime, playPop, playTick, router]);
+  }, [copyValue, onClose, onOpenContact, playPop, playTick, router]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -286,7 +304,7 @@ export function CommandPalette({
         setQuery("");
         return;
       }
-      if (raw in TERMINAL_OUTPUTS) {
+      if (Object.prototype.hasOwnProperty.call(TERMINAL_OUTPUTS, raw)) {
         playPop();
         setTerminalCmd(raw);
         setTerminalLines(TERMINAL_OUTPUTS[raw]!);
@@ -306,6 +324,7 @@ export function CommandPalette({
       onClick={handleClose}
     >
       <div
+        ref={dialogRef}
         className="w-full max-w-xl overflow-hidden rounded-[1.5rem] border border-black/[0.08] bg-white text-[#161615] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.35)]"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
@@ -336,7 +355,7 @@ export function CommandPalette({
 
         {/* Optional terminal output panel */}
         {terminalLines && (
-          <div className="border-b border-[#ebebe7] bg-[#161615] px-4 py-3.5 font-mono text-[11px] leading-[1.6] text-white/90">
+          <div className="border-b border-[#ebebe7] bg-[#161615] px-3 py-3 font-mono text-[10px] leading-[1.55] text-white/90 sm:px-4 sm:py-3.5 sm:text-[11px] sm:leading-[1.6]">
             <div className="mb-1.5 flex items-center justify-between text-white/50">
               <span>$ {terminalCmd}</span>
               <button

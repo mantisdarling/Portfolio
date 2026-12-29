@@ -29,11 +29,11 @@ const silkscreen = Silkscreen({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mantisdarling.in"),
-  title: "Harṣẖit (Mantis Dave) K | Empirical Researcher",
+  title: "Mantis Dave | Empirical Researcher",
   description:
     "Data Science major at IIT Madras, Affiliated Researcher at UT Austin (HETDEX/TACC), exploring AI systems, cybersecurity, privacy, and policy.",
   openGraph: {
-    title: "Harṣẖit (Mantis Dave) K | Empirical Researcher",
+    title: "Mantis Dave | Empirical Researcher",
     description:
       "Bitten by curiosity, tangled in code, chasing what's possible.",
     type: "website",
@@ -53,7 +53,7 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://mantisdarling.in/#person",
         name: SITE.name,
-        alternateName: ["Harshit Kumar", "Mantis Dave", "MANTISDARLING"],
+        alternateName: ["Mantis Dave", "MANTISDARLING"],
         url: SITE.website,
         email: `mailto:${SITE.email}`,
         jobTitle: SITE.role,
@@ -95,7 +95,7 @@ export default function RootLayout({
         "@type": "ProfilePage",
         "@id": "https://mantisdarling.in/#profile",
         url: SITE.website,
-        name: "Harṣẖit (Mantis Dave) K | Empirical Researcher",
+        name: "Mantis Dave | Empirical Researcher",
         mainEntity: {
           "@id": "https://mantisdarling.in/#person",
         },
@@ -106,10 +106,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable} ${silkscreen.variable}`}>
       <body className="antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <MotionProvider>
           <SoundProvider>
             <WebVitalsReporter />

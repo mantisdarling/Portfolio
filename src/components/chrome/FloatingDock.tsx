@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Home, Volume2, VolumeX, X, ArrowUpRight } from "lucide-react";
 import { SITE } from "@/data/portfolio";
 import { useSound } from "@/components/chrome/SoundProvider";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 
 interface FloatingDockProps {
   onOpenContact?: () => void;
@@ -21,7 +22,10 @@ const MENU_ITEMS = [
 
 export function FloatingDock({ onOpenContact }: FloatingDockProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const { muted, toggleMute, playTick } = useSound();
+
+  useFocusTrap(menuOpen, menuRef);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -52,7 +56,7 @@ export function FloatingDock({ onOpenContact }: FloatingDockProps) {
             type="button"
             onClick={toggleMute}
             aria-pressed={!muted}
-            aria-label={muted ? "Turn on guide audio" : "Mute guide audio"}
+            aria-label="Guide audio"
             title={muted ? "Enable subtle UI & mascot sounds" : "Mute UI sounds"}
             className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
           >
@@ -93,6 +97,7 @@ export function FloatingDock({ onOpenContact }: FloatingDockProps) {
           onClick={() => setMenuOpen(false)}
         >
           <div
+            ref={menuRef}
             id="site-menu"
             role="dialog"
             aria-modal="true"

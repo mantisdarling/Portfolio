@@ -16,6 +16,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Supply-chain audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Secret-pattern scan
+        run: |
+          if git grep -nE "(sk_live_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|re_[A-Za-z0-9_]{20,})" -- ':!.github/workflows/ci.yml'; then
+            echo "ERROR: Potential hardcoded secret detected."
+            exit 1
+          fi
+      - name: Static sink audit
+        run: |
+          if git grep -nE "(eval\(|new Function\(|dangerouslySetInnerHTML|child_process|sql\.raw|NODE_TLS_REJECT_UNAUTHORIZED)" -- src/; then
+            echo "ERROR: Forbidden unsafe sink detected in src/."
+            exit 1
+          fi
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npx vitest run

@@ -1,3 +1,4 @@
+import "server-only";
 import { z } from "zod";
 
 const serverEnvSchema = z.object({
@@ -12,7 +13,16 @@ const serverEnvSchema = z.object({
   CONTACT_TO_EMAIL: z.string().email().optional(),
   CONTACT_FROM_EMAIL: z.string().email().optional(),
   WEBHOOK_HMAC_SECRET: z.string().min(16).optional(),
-  SITE_URL: z.string().url().default("http://localhost:3000"),
+  HMAC_SECRET_CURRENT: z.string().min(16).optional(),
+  HMAC_SECRET_PREVIOUS: z.string().min(16).optional(),
+  SITE_URL: z
+    .string()
+    .url()
+    .default(
+      process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000",
+    ),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
@@ -25,7 +35,7 @@ let cachedEnv: ServerEnv | null = null;
  * before Postgres/Redis/QStash credentials are configured.
  */
 export function getEnv(): ServerEnv {
-  if (cachedEnv) return cachedEnv;
+  if (cachedEnv && process.env.NODE_ENV !== "test") return cachedEnv;
 
   const normalized = Object.fromEntries(
     Object.entries(process.env).map(([k, v]) => [k, v === "" ? undefined : v]),

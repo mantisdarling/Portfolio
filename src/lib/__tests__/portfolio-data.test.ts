@@ -5,7 +5,6 @@ import { z } from "zod";
 import {
   CERTIFICATIONS,
   EXPERIENCE_HIGHLIGHTS,
-  FAQ_ITEMS,
   FIELD_NOTES,
   GALLERY_ITEMS,
   PROJECTS,
@@ -69,7 +68,6 @@ describe("portfolio data integrity", () => {
     expect(SITE.email).toContain("@");
     expect(EXPERIENCE_HIGHLIGHTS.length).toBeGreaterThan(0);
     expect(CERTIFICATIONS.length).toBeGreaterThan(0);
-    expect(FAQ_ITEMS.length).toBeGreaterThan(0);
     expect(NEUROSCHED_NODES.length).toBe(6);
     expect(HETDEX_NODES.length).toBe(4);
     expect(TERMINAL_OUTPUTS.whoami?.length).toBeGreaterThan(0);

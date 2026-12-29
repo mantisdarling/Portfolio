@@ -27,8 +27,8 @@ describe("POST /api/contact", () => {
     );
     expect(res.status).toBe(400);
     const json = (await res.json()) as { error?: string; issues?: unknown[] };
-    expect(json.error).toBeDefined();
-    expect(Array.isArray(json.issues)).toBe(true);
+    expect(json.error).toBe("Request rejected");
+    expect(json.issues).toBeUndefined();
   });
 
   it("rejects malformed Idempotency-Key header with HTTP 400", async () => {

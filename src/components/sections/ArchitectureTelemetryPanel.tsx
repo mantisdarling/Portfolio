@@ -36,10 +36,13 @@ export function ArchitectureTelemetryPanel({
     schedulerMode === "mlp" ? a.mlpOrder - b.mlpOrder : a.rrOrder - b.rrOrder,
   );
 
-  const avgWait =
-    schedulerMode === "mlp"
-      ? "4.2 ms"
-      : "11.5 ms";
+  const meanWaitNum =
+    tasks.reduce((sum, t, idx) => {
+      const weight =
+        schedulerMode === "mlp" ? t.waitMs : t.waitMs + (idx + 1) * 1.45;
+      return sum + weight;
+    }, 0) / Math.max(1, tasks.length);
+  const avgWait = `${meanWaitNum.toFixed(1)} ms`;
 
   const stepKernelTick = () => {
     playChime();
@@ -115,7 +118,7 @@ export function ArchitectureTelemetryPanel({
       </div>
 
       {mode === "architecture" ? (
-        <div className="mt-6 space-y-6">
+        <div role="tabpanel" className="mt-6 space-y-6">
           {/* Interactive Pipeline / Boot Sequence Nodes */}
           <div>
             <p className="mb-3 font-mono text-[11px] text-[#8a8a85]">
@@ -134,6 +137,7 @@ export function ArchitectureTelemetryPanel({
                   <button
                     key={node.id}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => {
                       playTick();
                       setSelectedNodeId(node.id);
@@ -202,6 +206,7 @@ export function ArchitectureTelemetryPanel({
                 <div className="inline-flex rounded-full bg-[#f5f5f2] p-1">
                   <button
                     type="button"
+                    aria-pressed={schedulerMode === "mlp"}
                     onClick={() => {
                       playTick();
                       setSchedulerMode("mlp");
@@ -216,6 +221,7 @@ export function ArchitectureTelemetryPanel({
                   </button>
                   <button
                     type="button"
+                    aria-pressed={schedulerMode === "round-robin"}
                     onClick={() => {
                       playTick();
                       setSchedulerMode("round-robin");
@@ -235,21 +241,23 @@ export function ArchitectureTelemetryPanel({
                 {sortedTasks.map((task, idx) => (
                   <div
                     key={task.pid}
-                    className="grid grid-cols-12 items-center gap-2 rounded-xl bg-[#f5f5f2] px-3.5 py-2.5 text-[12px]"
+                    className="flex flex-col gap-1 rounded-xl bg-[#f5f5f2] px-3 py-2.5 text-[12px] sm:grid sm:grid-cols-12 sm:items-center sm:gap-2 sm:px-3.5"
                   >
-                    <span className="col-span-2 font-mono text-[11px] text-[#8a8a85] tabular-nums">
-                      #{idx + 1} · {task.pid}
-                    </span>
-                    <span className="col-span-4 font-mono font-medium text-[#161615]">
+                    <div className="flex items-center justify-between gap-2 sm:contents">
+                      <span className="font-mono text-[11px] text-[#8a8a85] tabular-nums sm:col-span-2">
+                        #{idx + 1} · {task.pid}
+                      </span>
+                      <span className="font-mono font-medium text-[#161615] tabular-nums sm:order-last sm:col-span-3 sm:text-right">
+                        {schedulerMode === "mlp"
+                          ? `score ${task.mlpScore.toFixed(2)}`
+                          : `slice ${idx * 4}ms`}
+                      </span>
+                    </div>
+                    <span className="truncate font-mono font-medium text-[#161615] sm:col-span-4">
                       {task.name}
                     </span>
-                    <span className="col-span-3 text-[#8a8a85]">
+                    <span className="text-[#8a8a85] sm:col-span-3">
                       {task.ioRatio} · {task.burstMs}ms burst
-                    </span>
-                    <span className="col-span-3 text-right font-mono font-medium text-[#161615] tabular-nums">
-                      {schedulerMode === "mlp"
-                        ? `score ${task.mlpScore.toFixed(2)}`
-                        : `slice ${idx * 4}ms`}
                     </span>
                   </div>
                 ))}
@@ -270,7 +278,7 @@ export function ArchitectureTelemetryPanel({
         </div>
       ) : (
         /* Live Telemetry View */
-        <div className="mt-6 space-y-5">
+        <div role="tabpanel" className="mt-6 space-y-5">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
               <p className="font-mono text-[10px] text-[#8a8a85]">

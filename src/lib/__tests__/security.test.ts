@@ -62,7 +62,7 @@ describe("fetchWithRetry", () => {
     vi.stubGlobal("fetch", fetchMock);
     const sleep = vi.fn().mockResolvedValue(undefined);
 
-    const res = await fetchWithRetry("https://example.com/hook", {}, {
+    const res = await fetchWithRetry("https://api.resend.com/emails", {}, {
       maxRetries: 2,
       baseDelayMs: 10,
       sleep,

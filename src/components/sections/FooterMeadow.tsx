@@ -34,6 +34,8 @@ export function FooterMeadow({ onOpenPalette }: FooterMeadowProps) {
 
     void a.play().catch(() => {});
 
+    let swapTimer: number | null = null;
+
     const makeHandler = (
       current: HTMLVideoElement,
       next: HTMLVideoElement,
@@ -47,9 +49,11 @@ export function FooterMeadow({ onOpenPalette }: FooterMeadowProps) {
           next.currentTime = 0;
           void next.play().catch(() => {});
           setActiveLayer(nextKey);
-          window.setTimeout(() => {
+          if (swapTimer !== null) window.clearTimeout(swapTimer);
+          swapTimer = window.setTimeout(() => {
             current.pause();
             swappingRef.current = false;
+            swapTimer = null;
           }, CROSSFADE_LEAD_SEC * 1000 + 120);
         }
       };
@@ -61,6 +65,7 @@ export function FooterMeadow({ onOpenPalette }: FooterMeadowProps) {
     a.addEventListener("timeupdate", onTimeA);
     b.addEventListener("timeupdate", onTimeB);
     return () => {
+      if (swapTimer !== null) window.clearTimeout(swapTimer);
       a.removeEventListener("timeupdate", onTimeA);
       b.removeEventListener("timeupdate", onTimeB);
     };
@@ -75,7 +80,7 @@ export function FooterMeadow({ onOpenPalette }: FooterMeadowProps) {
           autoPlay
           muted
           playsInline
-          preload="none"
+          preload="metadata"
           className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center brightness-[0.82] saturate-[1.12] transition-opacity duration-[1600ms] ease-in-out ${
             activeLayer === "a" ? "opacity-100" : "opacity-0"
           }`}
@@ -86,7 +91,7 @@ export function FooterMeadow({ onOpenPalette }: FooterMeadowProps) {
           ref={videoBRef}
           muted
           playsInline
-          preload="none"
+          preload="metadata"
           className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center brightness-[0.82] saturate-[1.12] transition-opacity duration-[1600ms] ease-in-out ${
             activeLayer === "b" ? "opacity-100" : "opacity-0"
           }`}

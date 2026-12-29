@@ -15,11 +15,16 @@ export function GlassCarousel() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % PROJECTS.length);
     }, 4500);
     return () => window.clearInterval(id);
-  }, []);
+  }, [index]);
 
   const prev = () => {
     playTick();
