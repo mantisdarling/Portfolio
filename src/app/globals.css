@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  --color-canvas: #ffffff;
+  --color-wash: #f5f5f2;
+  --color-chip: #efefeb;
+  --color-rule: #ebebe7;
+  --color-ink: #161615;
+  --color-muted: #8a8a85;
+  --color-faint: #c6c6c0;
+  --color-sun: #f2e97c;
+  --color-lilac: #f2e6fc;
+  --color-lilac-ink: #9b4bdb;
+  --color-glass: #009dff;
+  --type-tracking-sans: -0.014em;
+}
+
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-wash: var(--color-wash);
+  --color-chip: var(--color-chip);
+  --color-rule: var(--color-rule);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-faint: var(--color-faint);
+  --color-sun: var(--color-sun);
+  --color-lilac: var(--color-lilac);
+  --color-lilac-ink: var(--color-lilac-ink);
+  --color-glass: var(--color-glass);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-pixel: var(--font-pixel), "Silkscreen", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  letter-spacing: var(--type-tracking-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-glass);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.font-darling {
+  font-family: var(--font-pixel), "Silkscreen", ui-monospace, monospace;
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+}
+
+.moment {
+  padding-block: clamp(4.5rem, 11vh, 8rem);
+}
+
+.mat {
+  background: var(--color-chip);
+  border-radius: 0.9rem;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* Signature liquid-metal / chrome shimmer pill button */
+@keyframes chromeShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.metal-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 2px;
+  background: linear-gradient(
+    115deg,
+    #1a1a1a 0%,
+    #787878 22%,
+    #f6f6f3 40%,
+    #9ea8b8 54%,
+    #1b1b1b 74%,
+    #c9cdd6 88%,
+    #181818 100%
+  );
+  background-size: 260% 260%;
+  animation: chromeShift 7s ease-in-out infinite;
+  box-shadow:
+    0 6px 22px -6px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+
+.metal-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow:
+    0 12px 28px -8px rgba(0, 0, 0, 0.32),
+    0 0 0 4px rgba(0, 157, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.metal-btn__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px) saturate(1.5);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.65rem 1.35rem;
+}
+
+/* Liquid-metal rounded square icon badge */
+.metal-orb {
+  background: linear-gradient(
+    135deg,
+    #141414 0%,
+    #6e7178 24%,
+    #f7f7f4 46%,
+    #7f9bb2 64%,
+    #1a1a1a 86%,
+    #e0e2e6 100%
+  );
+  background-size: 240% 240%;
+  animation: chromeShift 9s ease-in-out infinite;
+  box-shadow:
+    0 14px 36px -12px rgba(0, 0, 0, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
+}
+
+/* Bounce-card smooth hover */
+.bounce-card {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--color-canvas);
+  transition:
+    border-color 0.25s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bounce-card:hover {
+  border-color: rgba(0, 0, 0, 0.14);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .metal-btn,
+  .metal-orb {
+    animation: none;
+  }
+}

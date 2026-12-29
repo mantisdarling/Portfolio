@@ -1,0 +1,190 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Home, Volume2, VolumeX, X, ArrowUpRight } from "lucide-react";
+import { SITE } from "@/data/portfolio";
+import { useSound } from "@/components/chrome/SoundProvider";
+
+interface FloatingDockProps {
+  onOpenContact?: () => void;
+}
+
+const MENU_ITEMS = [
+  { index: "01", label: "Home", href: "/" },
+  { index: "02", label: "Work", href: "/work" },
+  { index: "03", label: "Research", href: "/research" },
+  { index: "04", label: "Archive", href: "/gallery" },
+  { index: "05", label: "About", href: "/about" },
+  { index: "06", label: "Contact", href: "/contact" },
+];
+
+export function FloatingDock({ onOpenContact }: FloatingDockProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { muted, toggleMute, playTick } = useSound();
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <>
+      {/* Minimal icon-only frosted glass pill dock */}
+      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+        <div
+          className="pointer-events-auto inline-flex items-center gap-0.5 rounded-full border border-black/[0.06] bg-white/85 px-1.5 py-1 shadow-[0_8px_28px_-10px_rgba(0,0,0,0.14)] backdrop-blur-xl"
+          role="navigation"
+          aria-label="Global navigation"
+        >
+          <Link
+            href="/"
+            aria-label="Home"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
+          >
+            <Home size={14} strokeWidth={1.9} />
+          </Link>
+
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-pressed={!muted}
+            aria-label={muted ? "Turn on guide audio" : "Mute guide audio"}
+            title={muted ? "Enable subtle UI & mascot sounds" : "Mute UI sounds"}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
+          >
+            {muted ? (
+              <VolumeX size={14} strokeWidth={1.9} />
+            ) : (
+              <Volume2 size={14} strokeWidth={1.9} />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              playTick();
+              setMenuOpen((o) => !o);
+            }}
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
+          >
+            {menuOpen ? (
+              <X size={14} strokeWidth={1.9} />
+            ) : (
+              <span className="flex w-3.5 flex-col gap-[3.5px]" aria-hidden="true">
+                <span className="block h-[1.5px] w-full rounded-full bg-[#161615]" />
+                <span className="block h-[1.5px] w-full rounded-full bg-[#161615]" />
+              </span>
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Rounded floating menu drawer */}
+      {menuOpen && (
+        <div
+          className="fixed inset-0 z-40 flex items-start justify-center bg-black/15 px-4 pt-20 backdrop-blur-[2px]"
+          onClick={() => setMenuOpen(false)}
+        >
+          <div
+            id="site-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="w-full max-w-lg overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white p-6 shadow-[0_30px_80px_-24px_rgba(0,0,0,0.35)] sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-6 flex items-center justify-between border-b border-[#ebebe7] pb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="metal-orb h-5 w-5 rounded-full" aria-hidden="true" />
+                <span className="text-[13px] font-medium text-[#8a8a85]">
+                  Right then. Where to next?
+                </span>
+              </div>
+              <span className="font-mono text-[11px] text-[#8a8a85]">
+                {SITE.brand}
+              </span>
+            </div>
+
+            <nav className="flex flex-col" aria-label="Primary pages">
+              {MENU_ITEMS.map((item) => {
+                if (item.label === "Contact" && onOpenContact) {
+                  return (
+                    <button
+                      key={item.href}
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        onOpenContact();
+                      }}
+                      className="group flex items-baseline justify-between border-b border-[#ebebe7] py-3 text-left transition-colors last:border-b-0"
+                    >
+                      <span className="flex items-baseline gap-4">
+                        <span className="font-mono text-[12px] text-[#8a8a85] tabular-nums">
+                          {item.index}
+                        </span>
+                        <span className="text-[1.65rem] font-medium tracking-[-0.02em] text-[#161615] transition-transform duration-200 group-hover:translate-x-1">
+                          {item.label}
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        size={18}
+                        className="text-[#c6c6c0] transition-colors group-hover:text-[#161615]"
+                      />
+                    </button>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-baseline justify-between border-b border-[#ebebe7] py-3 transition-colors last:border-b-0"
+                  >
+                    <span className="flex items-baseline gap-4">
+                      <span className="font-mono text-[12px] text-[#8a8a85] tabular-nums">
+                        {item.index}
+                      </span>
+                      <span className="text-[1.65rem] font-medium tracking-[-0.02em] text-[#161615] transition-transform duration-200 group-hover:translate-x-1">
+                        {item.label}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      size={18}
+                      className="text-[#c6c6c0] transition-colors group-hover:text-[#161615]"
+                    />
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#ebebe7] pt-5 text-[13px] text-[#8a8a85]">
+              <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+                GitHub
+              </a>
+              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+                LinkedIn
+              </a>
+              <a href={SITE.x} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+                X
+              </a>
+              <a href={SITE.bluesky} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+                Bluesky
+              </a>
+              <a href={SITE.orcid} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+                ORCID
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
