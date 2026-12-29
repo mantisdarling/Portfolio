@@ -27,6 +27,7 @@ const DIAL_ORGS: DialItem[] = [
     name: "UT Austin",
     role: "Affiliated Researcher & HETDEX Collaborator, 2026",
     year: "2026",
+    image: "/images/dial-ut-austin.jpg",
     accent: "#bf5700",
     tag: "TACC / HETDEX",
   },
@@ -66,6 +67,7 @@ const DIAL_ORGS: DialItem[] = [
     name: "US Army VDP",
     role: "Offensive Security Researcher · army.mil, 2026",
     year: "2026",
+    image: "/images/dial-us-army-vdp.jpg",
     accent: "#161615",
     tag: "SECURITY",
   },
@@ -73,6 +75,7 @@ const DIAL_ORGS: DialItem[] = [
     name: "XY Combinator",
     role: "Director · Operations & AI Engineering, 2023 to 2026",
     year: "2023",
+    image: "/images/dial-xy-combinator.jpg",
     accent: "#161615",
     tag: "LEADERSHIP",
   },
@@ -80,6 +83,7 @@ const DIAL_ORGS: DialItem[] = [
     name: "Stealth",
     role: "Co-Founder · 950M+ Digital India, 2026",
     year: "2026",
+    image: "/images/dial-stealth.jpg",
     accent: "#161615",
     tag: "VENTURE",
   },
@@ -87,6 +91,7 @@ const DIAL_ORGS: DialItem[] = [
     name: "Rubin Observatory",
     role: "NSF and DOE Citizen Scientist · Deep Field, 2026",
     year: "2026",
+    image: "/images/dial-rubin-observatory.jpg",
     accent: "#0f766e",
     tag: "ASTRONOMY",
   },
@@ -94,6 +99,7 @@ const DIAL_ORGS: DialItem[] = [
     name: "MultiGP FPV",
     role: "Pilot · Callsign MANTISDARLING (#50772), 2026",
     year: "2026",
+    image: "/images/dial-multigp-fpv.jpg",
     accent: "#dc2f02",
     tag: "DRONE RACING",
   },
@@ -346,9 +352,11 @@ export function RotaryDial() {
                       loading="lazy"
                       sizes="(max-width: 768px) 90vw, 440px"
                       className={
-                        active.name === "IIT Madras"
-                          ? "object-cover object-center"
-                          : "bg-[#fafaf8] object-contain p-4"
+                        active.name === "NASA" ||
+                        active.name === "UNICEF MUN" ||
+                        active.name === "New Zealand CSW"
+                          ? "bg-[#fafaf8] object-contain p-4"
+                          : "object-cover object-center"
                       }
                     />
                   ) : (
