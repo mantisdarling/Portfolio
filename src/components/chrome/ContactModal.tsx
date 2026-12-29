@@ -170,7 +170,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Rivera"
-                  className="w-full rounded-xl border border-black/[0.1] bg-[#f5f5f2] px-3.5 py-2.5 text-[14px] text-[#161615] outline-none transition-colors focus:border-[#161615] focus:bg-white"
+                  className="w-full rounded-xl border border-black/[0.1] bg-[#f5f5f2] px-3.5 py-2.5 text-[14px] text-[#161615] transition-colors focus:border-[#161615] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009dff]"
                 />
               </label>
 
@@ -185,7 +185,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex@company.com"
-                  className="w-full rounded-xl border border-black/[0.1] bg-[#f5f5f2] px-3.5 py-2.5 text-[14px] text-[#161615] outline-none transition-colors focus:border-[#161615] focus:bg-white"
+                  className="w-full rounded-xl border border-black/[0.1] bg-[#f5f5f2] px-3.5 py-2.5 text-[14px] text-[#161615] transition-colors focus:border-[#161615] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009dff]"
                 />
               </label>
             </div>
@@ -217,7 +217,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share a quick note about what you are working on."
-                className="w-full resize-none rounded-xl border border-black/[0.1] bg-[#f5f5f2] px-3.5 py-2.5 text-[14px] text-[#161615] outline-none transition-colors focus:border-[#161615] focus:bg-white"
+                className="w-full resize-none rounded-xl border border-black/[0.1] bg-[#f5f5f2] px-3.5 py-2.5 text-[14px] text-[#161615] transition-colors focus:border-[#161615] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009dff]"
               />
             </label>
 

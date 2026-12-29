@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono, Silkscreen } from "next/font/google";
+import { MotionProvider } from "@/components/chrome/MotionProvider";
 import { SoundProvider } from "@/components/chrome/SoundProvider";
 import "./globals.css";
 
@@ -25,6 +26,7 @@ const silkscreen = Silkscreen({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mantisdarling.in"),
   title: "Harṣẖit (Mantis Dave) K | Empirical Researcher",
   description:
     "Data Science major at IIT Madras, Affiliated Researcher at UT Austin (HETDEX/TACC), exploring AI systems, cybersecurity, privacy, and policy.",
@@ -45,7 +47,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable} ${silkscreen.variable}`}>
       <body className="antialiased">
-        <SoundProvider>{children}</SoundProvider>
+        <MotionProvider>
+          <SoundProvider>{children}</SoundProvider>
+        </MotionProvider>
       </body>
     </html>
   );

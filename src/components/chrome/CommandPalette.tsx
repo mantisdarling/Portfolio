@@ -239,8 +239,21 @@ export function CommandPalette({
   useEffect(() => {
     if (!open) return;
     const t = window.setTimeout(() => inputRef.current?.focus(), 20);
-    return () => window.clearTimeout(t);
-  }, [open]);
+    const onGlobalKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setQuery("");
+        setActiveIdx(0);
+        setTerminalLines(null);
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onGlobalKey);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("keydown", onGlobalKey);
+    };
+  }, [open, onClose]);
 
   const handleClose = () => {
     setQuery("");
@@ -314,7 +327,8 @@ export function CommandPalette({
               setActiveIdx(0);
             }}
             placeholder="Jump to a project, copy email, or type whoami / neofetch / specs..."
-            className="w-full bg-transparent text-[14px] text-[#161615] outline-none placeholder:text-[#8a8a85]"
+            aria-label="Search commands and pages"
+            className="w-full rounded-md bg-transparent text-[14px] text-[#161615] placeholder:text-[#8a8a85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009dff]"
           />
           <button
             type="button"

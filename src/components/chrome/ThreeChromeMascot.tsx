@@ -205,9 +205,8 @@ export function ThreeChromeMascot({
       root.add(faceGroup);
     }
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let prefersReduced = mql.matches;
 
     let rafId = 0;
     const start = performance.now();
@@ -217,8 +216,8 @@ export function ThreeChromeMascot({
       chromeUniforms.uTime.value = elapsed;
 
       const { gazeX: gx, gazeY: gy, blink: isBlink } = stateRef.current;
-      const targetRotY = gx * 0.36 + Math.sin(elapsed * 0.6) * 0.06;
-      const targetRotX = gy * 0.26 + Math.cos(elapsed * 0.5) * 0.04;
+      const targetRotY = prefersReduced ? 0 : gx * 0.36 + Math.sin(elapsed * 0.6) * 0.06;
+      const targetRotX = prefersReduced ? 0 : gy * 0.26 + Math.cos(elapsed * 0.5) * 0.04;
       root.rotation.y += (targetRotY - root.rotation.y) * 0.1;
       root.rotation.x += (targetRotX - root.rotation.x) * 0.1;
       root.position.y = prefersReduced ? 0 : Math.sin(elapsed * 1.15) * 0.035;
@@ -235,9 +234,21 @@ export function ThreeChromeMascot({
       }
     };
 
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      prefersReduced = e.matches;
+      if (prefersReduced) {
+        window.cancelAnimationFrame(rafId);
+        animate(performance.now());
+      } else {
+        rafId = window.requestAnimationFrame(animate);
+      }
+    };
+    mql.addEventListener("change", onMotionChange);
+
     rafId = window.requestAnimationFrame(animate);
 
     return () => {
+      mql.removeEventListener("change", onMotionChange);
       window.cancelAnimationFrame(rafId);
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
