@@ -58,7 +58,7 @@ const DIAL_ORGS: DialItem[] = [
     name: "IIT Madras",
     role: "B.S. Data Science · Replicathon Star Performer, 2026",
     year: "2026",
-    image: "/images/portrait.png",
+    image: "/images/iitm-research-park.jpg",
     accent: "#7c1c1c",
     tag: "EDUCATION",
   },
@@ -347,7 +347,7 @@ export function RotaryDial() {
                       sizes="(max-width: 768px) 90vw, 440px"
                       className={
                         active.name === "IIT Madras"
-                          ? "object-cover object-top grayscale"
+                          ? "object-cover object-center"
                           : "bg-[#fafaf8] object-contain p-4"
                       }
                     />
