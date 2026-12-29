@@ -1,0 +1,39 @@
+# Harshit (Mantis Dave) K
+
+> Empirical Researcher and Systems Builder based in India. Data Science major at IIT Madras, Affiliated Researcher & HETDEX Consortium Collaborator at UT Austin (TACC), and Offensive Security Researcher via the U.S. Department of Defense Vulnerability Disclosure Program.
+
+## Identity & Direct URLs
+
+- Website: https://mantisdarling.in
+- Full Profile (LLMs): https://mantisdarling.in/llms-full.txt
+- ORCID: https://orcid.org/0009-0004-6916-3526
+- GitHub: https://github.com/mantisdarling
+- LinkedIn: https://www.linkedin.com/in/mantisdarling/
+- X: https://x.com/mantisxdarling
+- Bluesky: https://bsky.app/profile/mantisdarling.bsky.social
+- Email: admin@mantisdarling.in
+
+## Site Pages
+
+- [Home](https://mantisdarling.in/): Overview, interactive Chrome guide (Darling), Bento showcase, and rotary affiliation dial.
+- [Selected Work](https://mantisdarling.in/work): 5 core engineering and systems projects.
+- [Research & Policy](https://mantisdarling.in/research): UT Austin HETDEX/TACC, NASA Dark Energy Explorers, Rubin Observatory, DoD VDP, and AI ethics writing.
+- [Archive](https://mantisdarling.in/gallery): Mission passes, Model UN credentials, and visual artifacts.
+- [About](https://mantisdarling.in/about): Education, experience highlights, and certifications.
+- [Contact](https://mantisdarling.in/contact): Rate-limited, idempotent inquiry intake.
+
+## Research & Affiliations
+
+- The University of Texas at Austin (TACC): Affiliated Researcher & HETDEX Consortium Collaborator
+- Indian Institute of Technology, Madras: B.S. in Data Science (May 2026 to May 2030)
+- U.S. Army / Department of Defense VDP: Offensive Security Researcher (public army.mil web assets)
+- NASA & NSF/DOE Vera C. Rubin Observatory: Citizen Scientist (Dark Energy Explorers & Deep-Field tagging)
+- XY Combinator & Stealth Startup: Director & Co-Founder
+
+## Core Systems Projects
+
+- [NeuroSched](https://mantisdarling.in/projects/neurosched): Freestanding 32-bit x86 OS kernel with an embedded MLP neural network scheduler ([GitHub](https://github.com/mantisdarling/NeuroSched), [Live](https://neurosched.vercel.app))
+- [Idiot Box](https://mantisdarling.in/projects/idiot-box): Open-source desktop IDE with Electron, React, CodeMirror, and Android/Linux emulators ([GitHub](https://github.com/TheWonderlandStudio/Idiot_Box), [Live](https://thewonderlandstudio.github.io/Idiot_Box/))
+- [wonderBroadcast](https://mantisdarling.in/projects/wonderbroadcast): Browser-based OBS-style live streaming studio with scenes, audio mixer, and RTMP output ([GitHub](https://github.com/TheWonderlandStudio/wonderBroadcast), [Live](https://thewonderlandstudio.github.io/wonderBroadcast/))
+- [Techfest Parallax](https://mantisdarling.in/projects/techfest-iitb-parallax): Interactive 3D WebGL experience in strict Japanese manga monochrome ([GitHub](https://github.com/mantisdarling/Techfest-IITB-Parallax), [Live](https://techfest.mantisdarling.workers.dev/))
+- [her-story](https://mantisdarling.in/projects/her-story): Open-source interactive evidence investigation game ([GitHub](https://github.com/Iksura-Nomoi/her-story), [Live](https://her-stori.pages.dev/))

@@ -1,0 +1,69 @@
+# Harshit (Mantis Dave) K | Full Profile Record
+
+> Data Science major at IIT Madras by degree, with a self-directed Computer Science track through OSSU. Empirical researcher exploring where AI systems, cybersecurity, privacy, and policy collide, working long term toward building a proprietary operating system.
+
+## Canonical Coordinates
+
+- Primary Site: https://mantisdarling.in
+- Contact Email: admin@mantisdarling.in
+- Alternate Emails: mantisdarling@proton.me, harshitzmishraa@gmail.com
+- ORCID: https://orcid.org/0009-0004-6916-3526
+- GitHub: https://github.com/mantisdarling
+- LinkedIn: https://www.linkedin.com/in/mantisdarling/
+- X: https://x.com/mantisxdarling
+- Bluesky: https://bsky.app/profile/mantisdarling.bsky.social
+- Google Developer Program: https://me.developers.google.com/u/mantisdarling
+
+## Research, Leadership & Engineering Experience
+
+- **Co-Founder, Stealth** (Jul 2026 to Present, Greater Seattle Area / Hybrid): Recasting 5,000+ years of intellectual inheritance for 950M+ digital India through intellectual tradition and transformative intent.
+- **Affiliated Researcher & HETDEX Consortium Collaborator, The University of Texas at Austin** (Oct 2026 to Present, Austin, TX / Remote): Research in association with UT Austin's TACC supercomputing facility spanning HETDEX spectral data, NASA's Dark Energy Explorers, and autonomous research.
+- **Director, XY COMBINATOR** (May 2023 to Present, San Francisco Bay Area / Hybrid): Spearheading operations, strategic growth, and cross-functional design/engineering teams shipping custom software and AI workflows.
+- **AI Research Specialist, Alignerr** (Nov 2026 to Present, Remote): Stress-testing frontier LLMs on complex multi-step reasoning, code generation, and edge-case logic.
+- **AI Engineer Intern, SkillMe** (Nov 2026 to Present, Remote): Shipped end-to-end agentic systems across tool-calling LLM integrations, multi-tool triage routing, policy-grounded RAG pipelines, and live API evals with safety guardrails.
+- **AI & Security Researcher, Stealth AI Startup** (Jan 2026 to Present, Remote): Security research and vulnerability assessments across proprietary systems, web apps, and AI workflows under NDA.
+- **Quality Assurance Engineer, The Wonderland Studio** (Sep 2026 to Present, Bengaluru / Remote): Exploratory testing and root-cause defect isolation across active product builds.
+- **Open Source Contributor, Open Source Connect** (Aug 2026 to Nov 2026): Feature implementations, bug fixes, and performance tuning across collaborative open-source repositories.
+- **Sandbox Systems Administrator, Multiplayer Infrastructure** (Apr 2019 to Jun 2025): Administered multiplayer server configurations, permissions, latency troubleshooting, and moderation.
+
+## Volunteering & Civic Contributions
+
+- **Offensive Security Researcher, US Army (DoD VDP)** (Jun 2026 to Present): Tracing hidden attack surfaces, misconfigurations, and exposed logic across public army.mil web assets through the U.S. Department of Defense Vulnerability Disclosure Program.
+- **Citizen Scientist, NASA** (Oct 2026 to Present): Contributed to NASA's Dark Energy Explorers citizen-science project analyzing astronomical imagery to map distant galaxies.
+- **Citizen Scientist, NSF and DOE Vera C. Rubin Observatory** (Oct 2026 to Present): Analyzed deep-space telescope imagery tagging galaxies and unusual light signals.
+- **Pilot, MultiGP Drone Racing League** (Dec 2026 to Present): Flying under callsign MANTISDARLING (Pilot ID: 50772) in competitive FPV time trials.
+- **Chapter Member, Google Developers Group** (Aug 2026 to Present): Active in GDG chapters (ETH Zurich, TU Munich, CIT) and Google Cloud / NVIDIA GPU-accelerated ML labs (RAPIDS, cuDF, cuML, XGBoost).
+
+## Education & Honors
+
+- **Indian Institute of Technology, Madras**: Bachelor of Science in Data Science (May 2026 to May 2030).
+- **Y Combinator**: Founder Participant, Startup School (Sep 2026 to Present).
+- **Open Source Society University (OSSU)**: Self-directed 4-year Computer Science curriculum focused on algorithms, operating systems, distributed computing, and low-level design.
+- **Replicathon Star Performer** (Sep 2026, IIT Madras / Not Your College): Recognized for deconstructing and rebuilding production-grade systems under tight sprint constraints.
+
+## Published Writing
+
+- "Ethical Implications and Human Agency in the Age of Artificial Intelligence" (Jul 17, 2026): https://www.linkedin.com/pulse/ethical-implications-human-agency-age-artificial-intelligence--joo2f/
+
+## Core Systems Projects
+
+1. **NeuroSched** (https://mantisdarling.in/projects/neurosched)
+   - Repo: https://github.com/mantisdarling/NeuroSched
+   - Demo: https://neurosched.vercel.app
+   - Summary: Freestanding 32-bit x86 operating system kernel replacing static scheduling heuristics with an embedded MLP neural network inference engine to optimize process wait times at hardware speed.
+2. **Idiot Box** (https://mantisdarling.in/projects/idiot-box)
+   - Repo: https://github.com/TheWonderlandStudio/Idiot_Box
+   - Demo: https://thewonderlandstudio.github.io/Idiot_Box/
+   - Summary: Free, open-source desktop IDE built with Electron, React, and CodeMirror with integrated Android and Linux emulators, terminal, Git, and built-in browser.
+3. **Techfest IITB Parallax** (https://mantisdarling.in/projects/techfest-iitb-parallax)
+   - Repo: https://github.com/mantisdarling/Techfest-IITB-Parallax
+   - Demo: https://techfest.mantisdarling.workers.dev/
+   - Summary: Interactive 3D WebGL festival experience built in TypeScript in strict Japanese manga monochrome (halftone screentones, crosshatching, zero gradients).
+4. **her-story** (https://mantisdarling.in/projects/her-story)
+   - Repo: https://github.com/Iksura-Nomoi/her-story
+   - Demo: https://her-stori.pages.dev/
+   - Summary: Open-source interactive evidence investigation game deployed on Cloudflare Pages.
+5. **wonderBroadcast** (https://mantisdarling.in/projects/wonderbroadcast)
+   - Repo: https://github.com/TheWonderlandStudio/wonderBroadcast
+   - Demo: https://thewonderlandstudio.github.io/wonderBroadcast/
+   - Summary: Browser-based OBS-style live streaming studio with scenes, sources, audio mixer, and RTMP output.
