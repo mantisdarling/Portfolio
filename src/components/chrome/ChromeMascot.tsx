@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useSound } from "@/components/chrome/SoundProvider";
 import { ThreeChromeMascot } from "@/components/chrome/ThreeChromeMascot";
 import { WebGLErrorBoundary } from "@/components/chrome/WebGLErrorBoundary";
@@ -22,8 +23,30 @@ interface BuddySeatProps {
   className?: string;
 }
 
+function ScrollMinecraftWord({
+  word,
+  progress,
+  range,
+}: {
+  word: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+}) {
+  const opacity = useTransform(progress, range, [0.22, 1]);
+  const y = useTransform(progress, range, [4, 0]);
+  return (
+    <motion.span
+      style={{ opacity, y }}
+      className="mr-[0.26em] inline-block text-[#161615]"
+    >
+      {word}
+    </motion.span>
+  );
+}
+
 /**
  * Inline editorial seat where the persistent Darling mascot docks on scroll.
+ * Non-hero seats scrub their Minecraft words directly with scroll progress.
  */
 export function BuddySeat({
   id,
@@ -33,79 +56,61 @@ export function BuddySeat({
   textClassName = "",
   className = "",
 }: BuddySeatProps) {
-  const [active, setActive] = useState(false);
-  const [inView, setInView] = useState(false);
+  const [hasQuip, setHasQuip] = useState(false);
   const [displayLine, setDisplayLine] = useState(line);
   const [revealedCount, setRevealedCount] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const seatRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setInView(true);
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-              setRevealedCount(displayLine.split(" ").length);
-            }
-          }
-        }
-      },
-      { threshold: 0.25 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [displayLine]);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 0.92", "center 0.56"],
+  });
 
   useEffect(() => {
     const onActiveChange = (e: Event) => {
       const detail = (e as CustomEvent<{ id: string; quip?: string }>).detail;
-      const isNowActive = detail.id === id;
-      setActive(isNowActive);
-      if (isNowActive) {
-        setInView(true);
-        const nextLine = detail.quip ?? line;
+      if (detail.id !== id) return;
+
+      if (detail.quip) {
+        const nextLine = detail.quip;
+        setHasQuip(true);
         setDisplayLine(nextLine);
         const prefersReduced = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
-        if (prefersReduced) {
-          setRevealedCount(nextLine.split(" ").length);
-        } else if (detail.quip) {
-          setRevealedCount(0);
-        }
+        setRevealedCount(prefersReduced ? nextLine.split(" ").length : 0);
+      } else {
+        setHasQuip(false);
+        setDisplayLine(line);
       }
     };
     window.addEventListener("buddy:seat-change", onActiveChange);
     return () => window.removeEventListener("buddy:seat-change", onActiveChange);
   }, [id, line]);
 
-  const shouldReveal = active || inView;
+  const useTimedReveal = id === "hero" || hasQuip;
 
   useEffect(() => {
-    if (!shouldReveal) return;
+    if (!useTimedReveal) return;
+    const total = displayLine.split(" ").length;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    if (prefersReduced) {
+      const t = window.setTimeout(() => setRevealedCount(total), 0);
+      return () => window.clearTimeout(t);
+    }
 
-    const total = displayLine.split(" ").length;
     const timer = window.setInterval(() => {
       setRevealedCount((prev) => {
         const next = prev + 1;
         if (next >= total) window.clearInterval(timer);
         return next;
       });
-    }, 42);
+    }, 38);
     return () => window.clearInterval(timer);
-  }, [shouldReveal, displayLine]);
+  }, [useTimedReveal, displayLine]);
 
   const words = displayLine.split(" ");
 
@@ -118,21 +123,34 @@ export function BuddySeat({
           : "font-darling max-w-[34ch] text-left text-[10.5px] leading-[1.6] sm:text-[11px] sm:leading-[1.65]")
       }
     >
-      {words.map((word, idx) => {
-        const isShown = idx < revealedCount;
-        return (
-          <span
-            key={`${word}-${idx}`}
-            className={`mr-[0.26em] inline-block transition-all duration-300 ease-out ${
-              isShown
-                ? "translate-y-0 text-[#161615] opacity-100"
-                : "translate-y-1 text-[#c6c6c0] opacity-35"
-            }`}
-          >
-            {word}
-          </span>
-        );
-      })}
+      {useTimedReveal
+        ? words.map((word, idx) => {
+            const isShown = idx < revealedCount;
+            return (
+              <span
+                key={`${word}-${idx}`}
+                className={`mr-[0.26em] inline-block transition-all duration-300 ease-out ${
+                  isShown
+                    ? "translate-y-0 text-[#161615] opacity-100"
+                    : "translate-y-1 text-[#c6c6c0] opacity-35"
+                }`}
+              >
+                {word}
+              </span>
+            );
+          })
+        : words.map((word, idx) => {
+            const start = idx / words.length;
+            const end = Math.min(1, start + 1.5 / words.length);
+            return (
+              <ScrollMinecraftWord
+                key={`${word}-${idx}`}
+                word={word}
+                progress={scrollYProgress}
+                range={[start, end]}
+              />
+            );
+          })}
     </p>
   );
 
