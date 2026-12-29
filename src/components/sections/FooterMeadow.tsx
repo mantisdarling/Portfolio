@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/data/portfolio";
 
 interface FooterMeadowProps {
-  onReplay: () => void;
+  onOpenPalette: () => void;
 }
 
 const VIDEO_SRC = "/videos/footer-meadow.mp4";
@@ -16,7 +16,7 @@ const CROSSFADE_LEAD_SEC = 1.6;
  * A soft luminous dark veil runs evenly across the entire video so the full
  * glowing scenery shines through while all footer text stays sharp and readable.
  */
-export function FooterMeadow({ onReplay }: FooterMeadowProps) {
+export function FooterMeadow({ onOpenPalette }: FooterMeadowProps) {
   const videoARef = useRef<HTMLVideoElement>(null);
   const videoBRef = useRef<HTMLVideoElement>(null);
   const [activeLayer, setActiveLayer] = useState<"a" | "b">("a");
@@ -147,7 +147,8 @@ export function FooterMeadow({ onReplay }: FooterMeadowProps) {
           </a>
           <button
             type="button"
-            onClick={onReplay}
+            onClick={onOpenPalette}
+            aria-label="Open interactive command palette (Cmd+K or Ctrl+K)"
             className="rounded-full border border-white/25 bg-black/30 px-3.5 py-1.5 font-mono text-[12px] text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#161615]"
           >
             $ npx start @mantisdarling

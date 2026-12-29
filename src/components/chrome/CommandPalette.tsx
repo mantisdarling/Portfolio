@@ -1,0 +1,421 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  CornerDownLeft,
+  Search,
+  Terminal,
+  X,
+} from "lucide-react";
+import { PROJECTS, SITE } from "@/data/portfolio";
+import { useSound } from "@/components/chrome/SoundProvider";
+
+interface CommandPaletteProps {
+  open: boolean;
+  onClose: () => void;
+  onOpenContact?: () => void;
+}
+
+interface PaletteItem {
+  id: string;
+  group: "Case Studies" | "Navigate" | "Copy & Identity" | "Terminal";
+  label: string;
+  hint: string;
+  keywords: string;
+  action: () => void;
+}
+
+const TERMINAL_OUTPUTS: Record<string, string[]> = {
+  whoami: [
+    "user      : Harshit (Mantis Dave) K",
+    "handle    : @mantisdarling",
+    "role      : Empirical Researcher & Systems Builder",
+    "affil     : IIT Madras DS | UT Austin (HETDEX / TACC) | YC SUS",
+    "security  : US Army DoD VDP (army.mil) | NDA AI Assessments",
+    "callsign  : MultiGP FPV Pilot #50772",
+    "guide     : Darling, Keeper of Records & Research",
+  ],
+  neofetch: [
+    "        _   _                 ",
+    "  _ __ | |_| |__  _ __   ___  ",
+    " | '_ \\| __| '_ \\| '_ \\ / _ \\   mantisdarling.in",
+    " | | | | |_| | | | | | | (_) |  ----------------",
+    " |_| |_|\\__|_| |_|_| |_|\\___/   OS: NeuroSched 32-bit x86",
+    "                                Host: Vercel Edge + Next.js 16",
+    "  Stack   : TypeScript, Tailwind v4, Three.js, Framer Motion",
+    "  Data    : Neon Postgres (Drizzle), Upstash Redis, QStash",
+    "  Security: Zod, Idempotency-Key, HMAC-SHA256, CSP",
+  ],
+  specs: [
+    "RUNTIME   : Next.js 16 App Router + React 19 + Strict TypeScript",
+    "GRAPHICS  : Three.js WebGL GLSL Chrome Mascot + CSS Bento Grid",
+    "QUEUE     : Upstash QStash (retries + DLQ) -> HMAC-SHA256 webhook",
+    "CACHE/RL  : Upstash Redis sliding window (5 req / 10 min / IP)",
+    "DATABASE  : Neon Serverless Postgres (HTTP pooled, B-tree indexed)",
+    "DELIVERY  : Resend API with AbortController timeout + exp backoff",
+  ],
+};
+
+/**
+ * Interactive Command Palette modal triggered by `$ npx start @mantisdarling`
+ * in the footer or `Cmd+K` / `Ctrl+K` anywhere on the site.
+ */
+export function CommandPalette({
+  open,
+  onClose,
+  onOpenContact,
+}: CommandPaletteProps) {
+  const router = useRouter();
+  const { playTick, playChime, playPop } = useSound();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [terminalLines, setTerminalLines] = useState<string[] | null>(null);
+  const [terminalCmd, setTerminalCmd] = useState<string>("");
+
+  const items: PaletteItem[] = useMemo(() => {
+    const copyValue = (id: string, value: string) => {
+      void navigator.clipboard?.writeText(value);
+      playChime();
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId(null), 1800);
+    };
+
+    const runTerm = (cmd: string, lines: string[]) => {
+      playPop();
+      setTerminalCmd(cmd);
+      setTerminalLines(lines);
+    };
+
+    const go = (href: string) => {
+      playTick();
+      onClose();
+      router.push(href);
+    };
+
+    const projectItems: PaletteItem[] = PROJECTS.map((p) => ({
+      id: `proj-${p.slug}`,
+      group: "Case Studies",
+      label: p.title,
+      hint: p.subtitle,
+      keywords: `${p.title} ${p.category} ${p.stack.join(" ")}`,
+      action: () => go(`/projects/${p.slug}`),
+    }));
+
+    return [
+      ...projectItems,
+      {
+        id: "nav-research",
+        group: "Navigate",
+        label: "Research & HETDEX",
+        hint: "UT Austin TACC, Rubin Observatory, AI Ethics",
+        keywords: "research hetdex tacc nasa rubin policy",
+        action: () => go("/research"),
+      },
+      {
+        id: "nav-work",
+        group: "Navigate",
+        label: "All Work",
+        hint: "View all 5 engineering & systems tracks",
+        keywords: "work projects portfolio",
+        action: () => go("/work"),
+      },
+      {
+        id: "nav-archive",
+        group: "Navigate",
+        label: "Visual Archive",
+        hint: "NASA Dragonfly, UNICEF, MUN credentials",
+        keywords: "gallery archive nasa unicef mun",
+        action: () => go("/gallery"),
+      },
+      {
+        id: "nav-about",
+        group: "Navigate",
+        label: "About & Credentials",
+        hint: "IIT Madras, OSSU, experience, certifications",
+        keywords: "about bio education certifications",
+        action: () => go("/about"),
+      },
+      {
+        id: "nav-contact",
+        group: "Navigate",
+        label: "Open Contact Form",
+        hint: "Send an inquiry via rate-limited intake",
+        keywords: "contact email message",
+        action: () => {
+          playTick();
+          onClose();
+          if (onOpenContact) onOpenContact();
+          else router.push("/contact");
+        },
+      },
+      {
+        id: "copy-email",
+        group: "Copy & Identity",
+        label: "Copy Primary Email",
+        hint: SITE.email,
+        keywords: "copy email admin mantisdarling",
+        action: () => copyValue("copy-email", SITE.email),
+      },
+      {
+        id: "copy-proton",
+        group: "Copy & Identity",
+        label: "Copy Proton Email",
+        hint: "mantisdarling@proton.me",
+        keywords: "copy proton email pgp",
+        action: () => copyValue("copy-proton", "mantisdarling@proton.me"),
+      },
+      {
+        id: "copy-orcid",
+        group: "Copy & Identity",
+        label: "Copy ORCID Research ID",
+        hint: "0009-0004-6916-3526",
+        keywords: "copy orcid research id",
+        action: () => copyValue("copy-orcid", SITE.orcid),
+      },
+      {
+        id: "copy-github",
+        group: "Copy & Identity",
+        label: "Copy GitHub Profile URL",
+        hint: "github.com/mantisdarling",
+        keywords: "copy github profile",
+        action: () => copyValue("copy-github", SITE.github),
+      },
+      {
+        id: "cmd-whoami",
+        group: "Terminal",
+        label: "$ whoami",
+        hint: "Display identity, research affiliations & callsign",
+        keywords: "whoami terminal command identity",
+        action: () => runTerm("whoami", TERMINAL_OUTPUTS.whoami!),
+      },
+      {
+        id: "cmd-neofetch",
+        group: "Terminal",
+        label: "$ neofetch",
+        hint: "Display system overview & architecture summary",
+        keywords: "neofetch terminal system info",
+        action: () => runTerm("neofetch", TERMINAL_OUTPUTS.neofetch!),
+      },
+      {
+        id: "cmd-specs",
+        group: "Terminal",
+        label: "$ specs",
+        hint: "Inspect runtime, Postgres, Redis & QStash stack",
+        keywords: "specs system architecture stack",
+        action: () => runTerm("specs", TERMINAL_OUTPUTS.specs!),
+      },
+      {
+        id: "cmd-top",
+        group: "Terminal",
+        label: "$ scroll --top",
+        hint: "Return smoothly to Hero & Darling",
+        keywords: "top replay scroll hero",
+        action: () => {
+          playTick();
+          onClose();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+      },
+    ];
+  }, [onClose, onOpenContact, playChime, playPop, playTick, router]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) ||
+        item.hint.toLowerCase().includes(q) ||
+        item.keywords.toLowerCase().includes(q),
+    );
+  }, [items, query]);
+
+  useEffect(() => {
+    if (!open) return;
+    const t = window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => window.clearTimeout(t);
+  }, [open]);
+
+  const handleClose = () => {
+    setQuery("");
+    setActiveIdx(0);
+    setTerminalLines(null);
+    onClose();
+  };
+
+  if (!open) return null;
+
+  const safeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      handleClose();
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIdx((i) => (filtered.length ? (i + 1) % filtered.length : 0));
+      return;
+    }
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIdx((i) =>
+        filtered.length ? (i - 1 + filtered.length) % filtered.length : 0,
+      );
+      return;
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const raw = query.trim().toLowerCase();
+      if (raw === "clear") {
+        setTerminalLines(null);
+        setQuery("");
+        return;
+      }
+      if (raw in TERMINAL_OUTPUTS) {
+        playPop();
+        setTerminalCmd(raw);
+        setTerminalLines(TERMINAL_OUTPUTS[raw]!);
+        return;
+      }
+      const target = filtered[safeIdx];
+      if (target) target.action();
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/25 px-4 pt-[12vh] backdrop-blur-[3px]"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      onClick={handleClose}
+    >
+      <div
+        className="w-full max-w-xl overflow-hidden rounded-[1.5rem] border border-black/[0.08] bg-white text-[#161615] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.35)]"
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={onKeyDown}
+      >
+        {/* Search / command input */}
+        <div className="flex items-center gap-3 border-b border-[#ebebe7] px-4 py-3.5">
+          <Search size={16} className="shrink-0 text-[#8a8a85]" />
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIdx(0);
+            }}
+            placeholder="Jump to a project, copy email, or type whoami / neofetch / specs..."
+            className="w-full bg-transparent text-[14px] text-[#161615] outline-none placeholder:text-[#8a8a85]"
+          />
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close command palette"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#8a8a85] transition-colors hover:bg-[#efefeb] hover:text-[#161615]"
+          >
+            <X size={15} />
+          </button>
+        </div>
+
+        {/* Optional terminal output panel */}
+        {terminalLines && (
+          <div className="border-b border-[#ebebe7] bg-[#161615] px-4 py-3.5 font-mono text-[11px] leading-[1.6] text-white/90">
+            <div className="mb-1.5 flex items-center justify-between text-white/50">
+              <span>$ {terminalCmd}</span>
+              <button
+                type="button"
+                onClick={() => setTerminalLines(null)}
+                className="text-[10px] hover:text-white"
+              >
+                clear
+              </button>
+            </div>
+            <pre className="overflow-x-auto whitespace-pre">{terminalLines.join("\n")}</pre>
+          </div>
+        )}
+
+        {/* Filtered results list */}
+        <div className="max-h-[52vh] overflow-y-auto p-2">
+          {filtered.length === 0 ? (
+            <p className="px-4 py-8 text-center text-[13px] text-[#8a8a85]">
+              No matching commands. Try <span className="font-mono text-[#161615]">whoami</span>,{" "}
+              <span className="font-mono text-[#161615]">neofetch</span>, or{" "}
+              <span className="font-mono text-[#161615]">NeuroSched</span>.
+            </p>
+          ) : (
+            filtered.map((item, idx) => {
+              const isSelected = idx === safeIdx;
+              const isCopied = copiedId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onClick={item.action}
+                  className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                    isSelected ? "bg-[#f5f5f2]" : "hover:bg-[#f5f5f2]/60"
+                  }`}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="shrink-0 rounded-md bg-[#efefeb] px-2 py-0.5 font-mono text-[10px] text-[#8a8a85]">
+                      {item.group === "Case Studies"
+                        ? "WORK"
+                        : item.group === "Copy & Identity"
+                          ? "COPY"
+                          : item.group === "Terminal"
+                            ? "CMD"
+                            : "GO"}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-[13px] font-medium text-[#161615]">
+                        {item.label}
+                      </p>
+                      <p className="truncate text-[11px] text-[#8a8a85]">
+                        {item.hint}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="shrink-0 text-[#8a8a85]">
+                    {isCopied ? (
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#161615]">
+                        <Check size={13} /> Copied
+                      </span>
+                    ) : item.group === "Copy & Identity" ? (
+                      <Copy size={13} />
+                    ) : item.group === "Terminal" ? (
+                      <Terminal size={13} />
+                    ) : (
+                      <ArrowUpRight size={14} />
+                    )}
+                  </span>
+                </button>
+              );
+            })
+          )}
+        </div>
+
+        {/* Footer keyboard hints */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ebebe7] bg-[#f5f5f2]/60 px-4 py-2 font-mono text-[10px] text-[#8a8a85]">
+          <div className="flex items-center gap-3">
+            <span>↑↓ navigate</span>
+            <span className="inline-flex items-center gap-1">
+              <CornerDownLeft size={10} /> run
+            </span>
+            <span>esc close</span>
+          </div>
+          <span>Cmd+K / Ctrl+K</span>
+        </div>
+      </div>
+    </div>
+  );
+}

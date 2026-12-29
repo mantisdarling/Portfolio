@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { BuddySeat, ChromeMascot } from "@/components/chrome/ChromeMascot";
+import { CommandPalette } from "@/components/chrome/CommandPalette";
 import { ContactModal } from "@/components/chrome/ContactModal";
 import { MetalButton } from "@/components/ui/MetalButton";
 import { ScrubStatement } from "@/components/ui/ScrubStatement";
@@ -60,17 +61,25 @@ const EXPLORE_CARDS = [
 
 export function PortfolioHome() {
   const [contactOpen, setContactOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [noteIdx, setNoteIdx] = useState(0);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const activeNote = FIELD_NOTES[noteIdx] ?? FIELD_NOTES[0]!;
 
   const prevNote = () =>
     setNoteIdx((i) => (i - 1 + FIELD_NOTES.length) % FIELD_NOTES.length);
   const nextNote = () => setNoteIdx((i) => (i + 1) % FIELD_NOTES.length);
-
-  const replayTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
@@ -493,9 +502,14 @@ export function PortfolioHome() {
       </main>
 
       {/* Footer */}
-      <FooterMeadow onReplay={replayTop} />
+      <FooterMeadow onOpenPalette={() => setPaletteOpen(true)} />
 
       <ChromeMascot />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onOpenContact={() => setContactOpen(true)}
+      />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
