@@ -352,11 +352,12 @@ export function RotaryDial() {
                       loading="lazy"
                       sizes="(max-width: 768px) 90vw, 440px"
                       className={
-                        active.name === "NASA" ||
-                        active.name === "UNICEF MUN" ||
-                        active.name === "New Zealand CSW"
-                          ? "bg-[#fafaf8] object-contain p-4"
-                          : "object-cover object-center"
+                        active.name === "IIT Madras" ||
+                        active.name === "UT Austin" ||
+                        active.name === "Rubin Observatory" ||
+                        active.name === "MultiGP FPV"
+                          ? "object-cover object-center"
+                          : "bg-[#fafaf8] object-contain p-3"
                       }
                     />
                   ) : (
