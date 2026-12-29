@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Inter, Geist_Mono, Silkscreen } from "next/font/google";
 import { MotionProvider } from "@/components/chrome/MotionProvider";
 import { SoundProvider } from "@/components/chrome/SoundProvider";
@@ -41,11 +42,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -106,7 +108,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable} ${silkscreen.variable}`}>
       <body className="antialiased">
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <script type="application/ld+json" nonce={nonce}>
+          {JSON.stringify(jsonLd)}
+        </script>
         <MotionProvider>
           <SoundProvider>
             <WebVitalsReporter />

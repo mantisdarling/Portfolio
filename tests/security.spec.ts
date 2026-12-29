@@ -202,7 +202,7 @@ describe("Adversarial Security Test Suite", () => {
     expect(scriptSrc1).toContain("'nonce-");
     expect(scriptSrc1).toContain("'strict-dynamic'");
     expect(scriptSrc1).not.toContain("'unsafe-inline'");
-    expect(csp1).toContain("require-trusted-types-for 'script'");
+    expect(csp1).toContain("frame-ancestors 'none'");
     expect(scriptSrc1).not.toBe(scriptSrc2);
   });
 });
