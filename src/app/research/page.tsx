@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
+import { ArchitectureTelemetryPanel } from "@/components/sections/ArchitectureTelemetryPanel";
 import { FIELD_NOTES, SITE } from "@/data/portfolio";
 
 export default function ResearchPage() {
@@ -42,6 +43,8 @@ export default function ResearchPage() {
             Read essay <ArrowUpRight size={14} />
           </span>
         </a>
+
+        <ArchitectureTelemetryPanel variant="hetdex" />
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {FIELD_NOTES.map((note) => (

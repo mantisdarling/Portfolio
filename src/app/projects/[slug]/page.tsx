@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
+import { ArchitectureTelemetryPanel } from "@/components/sections/ArchitectureTelemetryPanel";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
 import { PROJECTS } from "@/data/portfolio";
 
@@ -145,6 +146,10 @@ export default async function ProjectDetailPage({
             </div>
           </div>
         </div>
+
+        {project.slug === "neurosched" && (
+          <ArchitectureTelemetryPanel variant="neurosched" />
+        )}
 
         <section className="mt-20 border-t border-[#ebebe7] pt-12">
           <p className="mb-5 text-[13px] font-medium text-[#8a8a85]">
