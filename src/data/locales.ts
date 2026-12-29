@@ -6,6 +6,19 @@ export function isSupportedLocale(value: string): value is Locale {
   return value === "en" || value === "hi" || value === "ru";
 }
 
+export function localizeHref(href: string, locale: Locale): string {
+  if (locale === "en") return href;
+  if (!href.startsWith("/")) return href;
+  if (href === "/") return `/${locale}`;
+  if (
+    href === `/${locale}` ||
+    href.startsWith(`/${locale}/`)
+  ) {
+    return href;
+  }
+  return `/${locale}${href}`;
+}
+
 export interface LocaleCopy {
   hero: {
     greeting: string;
@@ -87,6 +100,55 @@ export interface LocaleCopy {
     archive: string;
     about: string;
     contact: string;
+  };
+  pages: {
+    work: {
+      pill: string;
+      heading: string;
+      intro: string;
+    };
+    research: {
+      pill: string;
+      heading: string;
+      intro: string;
+      essayMeta: string;
+      essayTitle: string;
+      readEssay: string;
+    };
+    gallery: {
+      pill: string;
+      heading: string;
+      intro: string;
+    };
+    about: {
+      pill: string;
+      outroBeforeCallsign: string;
+      experienceHeading: string;
+      certsHeading: string;
+    };
+    contact: {
+      pill: string;
+      heading: string;
+      intro: string;
+      openForm: string;
+    };
+    cv: {
+      backToAbout: string;
+      printPdf: string;
+      experienceHeading: string;
+      projectsHeading: string;
+      educationHeading: string;
+      credentialsHeading: string;
+    };
+    projectDetail: {
+      backToWork: string;
+      visit: string;
+      source: string;
+      problem: string;
+      approach: string;
+      highlights: string;
+      continueExploring: string;
+    };
   };
 }
 
@@ -196,6 +258,61 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
       about: "About",
       contact: "Contact",
     },
+    pages: {
+      work: {
+        pill: "Selected Work",
+        heading: "Research, ventures & systems built in the open.",
+        intro:
+          "Five core systems built in the open: NeuroSched, Idiot Box, Techfest IITB Parallax, her-story, and wonderBroadcast.",
+      },
+      research: {
+        pill: "Research & Policy",
+        heading: "Empirical research where AI, security, and policy collide.",
+        intro:
+          "Affiliated with UT Austin's TACC supercomputing facility (HETDEX & NASA Dark Energy Explorers), NSF and DOE Vera C. Rubin Observatory, and responsible vulnerability research under the U.S. DoD VDP.",
+        essayMeta: "Featured Essay · LinkedIn Pulse · Jul 17, 2026",
+        essayTitle:
+          "Ethical Implications and Human Agency in the Age of Artificial Intelligence",
+        readEssay: "Read essay",
+      },
+      gallery: {
+        pill: "Archive",
+        heading: "Mission passes, MUN credentials & visual artifacts.",
+        intro:
+          "Collected artifacts across space exploration, policy debates, empirical research, and systems engineering.",
+      },
+      about: {
+        pill: "About",
+        outroBeforeCallsign:
+          "Long term, I'm working toward building a proprietary operating system. Outside of code and research, I fly FPV drones in the MultiGP Drone Racing League under callsign",
+        experienceHeading: "Experience highlights",
+        certsHeading: "Licenses & certifications",
+      },
+      contact: {
+        pill: "Contact",
+        heading: "Let's connect.",
+        intro:
+          "Open to conversations on open source, empirical research, AI security, or fundamental computational problems. Messages run through a Zod-validated, rate-limited, idempotent intake queue.",
+        openForm: "Open inquiry form",
+      },
+      cv: {
+        backToAbout: "Back to About",
+        printPdf: "Save / Print PDF",
+        experienceHeading: "Experience & Research",
+        projectsHeading: "Selected Systems Projects",
+        educationHeading: "Education",
+        credentialsHeading: "Selected Credentials",
+      },
+      projectDetail: {
+        backToWork: "Back to work",
+        visit: "Visit",
+        source: "Source",
+        problem: "Problem",
+        approach: "Approach & Architecture",
+        highlights: "Highlights",
+        continueExploring: "Continue exploring",
+      },
+    },
   },
   hi: {
     hero: {
@@ -302,6 +419,61 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
       about: "परिचय",
       contact: "संपर्क",
     },
+    pages: {
+      work: {
+        pill: "चयनित कार्य",
+        heading: "खुले में निर्मित शोध, उपक्रम और सिस्टम।",
+        intro:
+          "पाँच प्रमुख ओपन-सोर्स सिस्टम: NeuroSched, Idiot Box, Techfest IITB Parallax, her-story और wonderBroadcast।",
+      },
+      research: {
+        pill: "शोध और नीति",
+        heading: "अनुभवात्मक शोध जहाँ AI, सुरक्षा और नीति टकराते हैं।",
+        intro:
+          "UT Austin के TACC सुपरकंप्यूटिंग केंद्र (HETDEX और NASA Dark Energy Explorers), NSF/DOE Vera C. Rubin Observatory और U.S. DoD VDP के अंतर्गत सुरक्षा शोध से संबद्ध।",
+        essayMeta: "विशेष निबंध · LinkedIn Pulse · 17 जुलाई 2026",
+        essayTitle:
+          "कृत्रिम बुद्धिमत्ता के युग में नैतिक प्रभाव और मानवीय स्वायत्तता",
+        readEssay: "लेख पढ़ें",
+      },
+      gallery: {
+        pill: "संग्रह",
+        heading: "मिशन पास, MUN प्रमाणपत्र और दृश्य अभिलेख।",
+        intro:
+          "अंतरिक्ष अन्वेषण, नीति विमर्श, अनुभवात्मक शोध और सिस्टम इंजीनियरिंग से जुड़े संकलित अभिलेख।",
+      },
+      about: {
+        pill: "परिचय",
+        outroBeforeCallsign:
+          "दीर्घकाल में मैं एक स्वदेशी ऑपरेटिंग सिस्टम बनाने की दिशा में कार्यरत हूँ। कोड और शोध के अलावा, मैं MultiGP ड्रोन रेसिंग लीग में FPV ड्रोन उड़ाता हूँ, कॉलसाइन",
+        experienceHeading: "प्रमुख अनुभव",
+        certsHeading: "लाइसेंस और प्रमाणपत्र",
+      },
+      contact: {
+        pill: "संपर्क",
+        heading: "आइए जुड़ें।",
+        intro:
+          "ओपन सोर्स, अनुभवात्मक शोध, AI सुरक्षा या मूलभूत संगणना समस्याओं पर संवाद के लिए खुला हूँ। संदेश Zod-सत्यापित, रेट-लिमिटेड और इडेम्पोटेंट कतार से होकर जाते हैं।",
+        openForm: "संदेश फ़ॉर्म खोलें",
+      },
+      cv: {
+        backToAbout: "परिचय पर लौटें",
+        printPdf: "PDF सहेजें / प्रिंट करें",
+        experienceHeading: "अनुभव और शोध",
+        projectsHeading: "चयनित सिस्टम प्रोजेक्ट्स",
+        educationHeading: "शिक्षा",
+        credentialsHeading: "चयनित प्रमाणपत्र",
+      },
+      projectDetail: {
+        backToWork: "कार्य पर लौटें",
+        visit: "वेबसाइट देखें",
+        source: "सोर्स कोड",
+        problem: "समस्या",
+        approach: "दृष्टिकोण और आर्किटेक्चर",
+        highlights: "मुख्य बिंदु",
+        continueExploring: "अन्य प्रोजेक्ट्स देखें",
+      },
+    },
   },
   ru: {
     hero: {
@@ -407,6 +579,61 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
       archive: "Архив",
       about: "Обо мне",
       contact: "Контакты",
+    },
+    pages: {
+      work: {
+        pill: "Избранные проекты",
+        heading: "Исследования, инициативы и открытые системы.",
+        intro:
+          "Пять ключевых систем в открытом доступе: NeuroSched, Idiot Box, Techfest IITB Parallax, her-story и wonderBroadcast.",
+      },
+      research: {
+        pill: "Исследования и политика",
+        heading: "Эмпирические исследования на стыке ИИ, безопасности и права.",
+        intro:
+          "Аффилирован с суперкомпьютерным центром TACC в UT Austin (HETDEX и NASA Dark Energy Explorers), обсерваторией Vera C. Rubin (NSF/DOE) и программой U.S. DoD VDP.",
+        essayMeta: "Избранное эссе · LinkedIn Pulse · 17 июля 2026",
+        essayTitle:
+          "Этические последствия и субъектность человека в эпоху искусственного интеллекта",
+        readEssay: "Читать эссе",
+      },
+      gallery: {
+        pill: "Архив",
+        heading: "Пропуска миссий, мандаты MUN и визуальные артефакты.",
+        intro:
+          "Собранные материалы из космических проектов, политических дебатов, исследований и системной инженерии.",
+      },
+      about: {
+        pill: "Обо мне",
+        outroBeforeCallsign:
+          "В долгосрочной перспективе я работаю над собственной операционной системой. Вне кода и исследований я летаю на FPV-дронах в лиге MultiGP под позывным",
+        experienceHeading: "Ключевой опыт",
+        certsHeading: "Лицензии и сертификаты",
+      },
+      contact: {
+        pill: "Контакты",
+        heading: "Давайте свяжемся.",
+        intro:
+          "Открыт к диалогу об open source, эмпирических исследованиях, безопасности ИИ и фундаментальных задачах. Запросы проходят через очередь с валидацией Zod, rate limiting и идемпотентностью.",
+        openForm: "Открыть форму",
+      },
+      cv: {
+        backToAbout: "Назад к Обо мне",
+        printPdf: "Сохранить / Печать PDF",
+        experienceHeading: "Опыт и исследования",
+        projectsHeading: "Избранные системные проекты",
+        educationHeading: "Образование",
+        credentialsHeading: "Избранные сертификаты",
+      },
+      projectDetail: {
+        backToWork: "Назад к проектам",
+        visit: "Открыть",
+        source: "Исходный код",
+        problem: "Задача",
+        approach: "Подход и архитектура",
+        highlights: "Ключевые особенности",
+        continueExploring: "Смотреть дальше",
+      },
     },
   },
 };

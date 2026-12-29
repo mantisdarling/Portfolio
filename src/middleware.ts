@@ -138,17 +138,19 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
-  // Redirect Devanagari Hindi paths (/हिन्दी or /हिंदी) cleanly to /hi
+  // Redirect Devanagari Hindi paths (/हिन्दी/* or /हिंदी/*) cleanly to /hi/*
   let decodedPath = pathname;
   try {
     decodedPath = decodeURIComponent(pathname);
   } catch {
     decodedPath = pathname;
   }
-  if (decodedPath === "/हिन्दी" || decodedPath === "/हिंदी") {
-    const url = request.nextUrl.clone();
-    url.pathname = "/hi";
-    return NextResponse.redirect(url, 308);
+  for (const prefix of ["/हिन्दी", "/हिंदी"]) {
+    if (decodedPath === prefix || decodedPath.startsWith(`${prefix}/`)) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/hi${decodedPath.slice(prefix.length)}`;
+      return NextResponse.redirect(url, 308);
+    }
   }
 
   const fp = await computeClientFingerprint(

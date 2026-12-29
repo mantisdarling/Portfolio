@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, FileDown, Quote } from "lucide-react";
 import { PROFILE_CITATION, SPEAKER_BIO } from "@/data/portfolio";
+import { localizeHref, type Locale } from "@/data/locales";
 import { useSound } from "@/components/chrome/SoundProvider";
 
 /**
  * Subtle quick-action bar for downloading a formatted one-page CV PDF
  * or copying the short speaker bio and BibTeX/ORCID citation.
  */
-export function AboutActions() {
+export function AboutActions({ locale = "en" }: { locale?: Locale }) {
   const { playChime, playTick } = useSound();
   const [copied, setCopied] = useState<"bio" | "citation" | null>(null);
   const copyTimerRef = useRef<number | null>(null);
@@ -44,7 +45,7 @@ export function AboutActions() {
   return (
     <div className="flex flex-wrap items-center gap-2.5 pt-2">
       <Link
-        href="/cv?print=1"
+        href={localizeHref("/cv?print=1", locale)}
         onClick={() => playTick()}
         className="inline-flex items-center gap-1.5 rounded-full bg-[#161615] px-4 py-2 text-[12px] font-medium text-white transition-opacity hover:opacity-85"
       >

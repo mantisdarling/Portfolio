@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/data/portfolio";
 
-import { LOCALE_COPY, type Locale } from "@/data/locales";
+import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 
 interface FooterMeadowProps {
   onOpenPalette: () => void;
@@ -125,13 +125,13 @@ export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps
       <div className="wrap relative z-10 flex flex-wrap items-center justify-between gap-4 text-[13px] text-white/90">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
           <span className="font-medium text-white">© 2026 {SITE.name}</span>
-          <Link href="/about" className="transition-colors hover:text-white">
+          <Link href={localizeHref("/about", locale)} className="transition-colors hover:text-white">
             {copy.about}
           </Link>
-          <Link href="/research" className="transition-colors hover:text-white">
+          <Link href={localizeHref("/research", locale)} className="transition-colors hover:text-white">
             {copy.research}
           </Link>
-          <Link href="/contact" className="transition-colors hover:text-white">
+          <Link href={localizeHref("/contact", locale)} className="transition-colors hover:text-white">
             {copy.contact}
           </Link>
         </div>

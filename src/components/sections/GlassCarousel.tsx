@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
-import { LOCALE_COPY, type Locale } from "@/data/locales";
+import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 import { useSound } from "@/components/chrome/SoundProvider";
 
 /**
@@ -61,7 +61,7 @@ export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
 
         {/* Center active glass tile with subtle #c6c6c0 corner brackets */}
         <Link
-          href={`/projects/${active.slug}`}
+          href={localizeHref(`/projects/${active.slug}`, locale)}
           className="group relative flex w-full max-w-md flex-col items-center justify-between overflow-hidden rounded-[2rem] border border-black/[0.08] bg-white p-7 text-center shadow-[0_24px_60px_-28px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:-translate-y-1 sm:p-9"
         >
           <span aria-hidden="true" className="pointer-events-none absolute left-4 top-4 h-3 w-3 border-l border-t border-[#c6c6c0]" />

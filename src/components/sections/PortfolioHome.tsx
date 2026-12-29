@@ -17,7 +17,7 @@ import { RotaryDial } from "@/components/sections/RotaryDial";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FooterMeadow } from "@/components/sections/FooterMeadow";
 import { FIELD_NOTES, SITE } from "@/data/portfolio";
-import { LOCALE_COPY, type Locale } from "@/data/locales";
+import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 
 export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale];
@@ -35,7 +35,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
       subtitle: copy.explore.cards.work.subtitle,
       desc: copy.explore.cards.work.desc,
       tags: ["NeuroSched", "Idiot Box", "wonderBroadcast"],
-      href: "/work",
+      href: localizeHref("/work", locale),
       image: "/images/nasa-dragonfly.jpg",
     },
     {
@@ -43,7 +43,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
       subtitle: copy.explore.cards.archive.subtitle,
       desc: copy.explore.cards.archive.desc,
       tags: ["NASA", "UNICEF", "MUN"],
-      href: "/gallery",
+      href: localizeHref("/gallery", locale),
       image: "/images/unicef-ungds-mun-2026.jpg",
     },
     {
@@ -51,7 +51,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
       subtitle: copy.explore.cards.research.subtitle,
       desc: copy.explore.cards.research.desc,
       tags: ["TACC", "AI Ethics", "Rubin"],
-      href: "/research",
+      href: localizeHref("/research", locale),
       image: "/images/genz-mun-delegate-badge.jpg",
     },
     {
@@ -59,7 +59,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
       subtitle: copy.explore.cards.about.subtitle,
       desc: copy.explore.cards.about.desc,
       tags: ["IITM", "OSSU", "FPV"],
-      href: "/about",
+      href: localizeHref("/about", locale),
       image: "/images/portrait.png",
     },
   ];
@@ -139,7 +139,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 {copy.hero.contactCta}
               </MetalButton>
               <Link
-                href="/work"
+                href={localizeHref("/work", locale)}
                 className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#161615] transition-colors hover:text-[#8a8a85]"
               >
                 {copy.hero.seeWork} <ArrowRight size={15} />

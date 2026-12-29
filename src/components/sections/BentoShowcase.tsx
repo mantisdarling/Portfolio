@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { LOCALE_COPY, type Locale } from "@/data/locales";
+import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 
 /**
  * Full-bleed Bento visual showcase using project screenshots, public-domain
@@ -34,7 +34,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           <Link
-            href="/projects/techfest-iitb-parallax"
+            href={localizeHref("/projects/techfest-iitb-parallax", locale)}
             className="group relative aspect-[4/5] overflow-hidden rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3"
           >
             <div className="relative h-full w-full overflow-hidden rounded-xl">
@@ -90,7 +90,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           <Link
-            href="/projects/idiot-box"
+            href={localizeHref("/projects/idiot-box", locale)}
             className="group relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3"
           >
             <div className="relative h-full w-full overflow-hidden rounded-xl">
@@ -143,7 +143,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
 
           {/* Wide signature white card with barcode/spectrum graphic */}
           <Link
-            href="/projects/neurosched"
+            href={localizeHref("/projects/neurosched", locale)}
             className="group flex flex-1 flex-col items-center justify-between rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-6 text-center transition-colors hover:bg-[#efefeb]"
           >
             <div className="flex w-full items-center justify-between font-mono text-[10px] text-[#8a8a85]">
@@ -187,7 +187,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
           </Link>
 
           <Link
-            href="/projects/wonderbroadcast"
+            href={localizeHref("/projects/wonderbroadcast", locale)}
             className="group relative aspect-[16/10] overflow-hidden rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3"
           >
             <div className="relative h-full w-full overflow-hidden rounded-xl">
@@ -246,7 +246,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
         {/* Column 5 */}
         <div className="hidden flex-col gap-3.5 lg:flex lg:gap-4">
           <Link
-            href="/projects/her-story"
+            href={localizeHref("/projects/her-story", locale)}
             className="group relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3"
           >
             <div className="relative h-full w-full overflow-hidden rounded-xl">
@@ -295,7 +295,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
         <div className="inline-flex items-center gap-3 rounded-full border border-black/[0.06] bg-white/95 px-5 py-2.5 text-[13px] text-[#161615] shadow-[0_14px_34px_-14px_rgba(0,0,0,0.2)] backdrop-blur-xl">
           <span>{copy.archivePill}</span>
           <Link
-            href="/gallery"
+            href={localizeHref("/gallery", locale)}
             className="rounded-full bg-[#f5f5f2] px-3 py-1 text-[12px] font-medium text-[#161615] transition-colors hover:bg-[#161615] hover:text-white"
           >
             {copy.openArchive}

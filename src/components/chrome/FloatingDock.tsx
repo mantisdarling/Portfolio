@@ -7,7 +7,7 @@ import { SITE } from "@/data/portfolio";
 import { useSound } from "@/components/chrome/SoundProvider";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 
-import { LOCALE_COPY, type Locale } from "@/data/locales";
+import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 
 interface FloatingDockProps {
   onOpenContact?: () => void;
@@ -17,12 +17,12 @@ interface FloatingDockProps {
 export function FloatingDock({ onOpenContact, locale = "en" }: FloatingDockProps) {
   const copy = LOCALE_COPY[locale].dock;
   const MENU_ITEMS = [
-    { index: "01", label: copy.home, href: locale === "en" ? "/" : `/${locale}` },
-    { index: "02", label: copy.work, href: "/work" },
-    { index: "03", label: copy.research, href: "/research" },
-    { index: "04", label: copy.archive, href: "/gallery" },
-    { index: "05", label: copy.about, href: "/about" },
-    { index: "06", label: copy.contact, href: "/contact" },
+    { index: "01", label: copy.home, href: localizeHref("/", locale) },
+    { index: "02", label: copy.work, href: localizeHref("/work", locale) },
+    { index: "03", label: copy.research, href: localizeHref("/research", locale) },
+    { index: "04", label: copy.archive, href: localizeHref("/gallery", locale) },
+    { index: "05", label: copy.about, href: localizeHref("/about", locale) },
+    { index: "06", label: copy.contact, href: localizeHref("/contact", locale) },
   ];
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -48,8 +48,8 @@ export function FloatingDock({ onOpenContact, locale = "en" }: FloatingDockProps
           aria-label="Global navigation"
         >
           <Link
-            href="/"
-            aria-label="Home"
+            href={localizeHref("/", locale)}
+            aria-label={copy.home}
             className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
           >
             <Home size={14} strokeWidth={1.9} />
