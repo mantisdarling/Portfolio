@@ -258,56 +258,69 @@ export function RotaryDial() {
 
           {/* Center preview flanked by clean frosted-glass wings and pure water splash */}
           <div className="relative flex w-full max-w-[780px] items-stretch justify-center gap-0">
-            {/* Pure crystal water splash wave + concentric liquid ripples on each dial snap */}
+            {/* Pure crystal water splash wave + 3 concentric liquid ripples on each dial snap */}
             <motion.div
               key={`water-wave-${activeIdx}`}
-              initial={{ scale: 0.58, opacity: 0.9 }}
-              animate={{ scale: 1.85, opacity: 0 }}
-              transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ scale: 0.52, opacity: 0.95 }}
+              animate={{ scale: 2.35, opacity: 0 }}
+              transition={{ duration: 0.88, ease: [0.16, 1, 0.3, 1] }}
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 -z-10 rounded-full"
+              className="pointer-events-none absolute -inset-14 -z-10 rounded-full"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(214,232,248,0.55) 38%, rgba(235,244,252,0.28) 65%, transparent 100%)",
-                filter: "blur(10px)",
+                  "radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(196,225,246,0.68) 38%, rgba(226,240,252,0.36) 66%, transparent 100%)",
+                filter: "blur(12px)",
               }}
             />
 
             <motion.div
               key={`ripple-1-${activeIdx}`}
-              initial={{ scale: 0.72, opacity: 0.85 }}
-              animate={{ scale: 1.62, opacity: 0 }}
-              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ scale: 0.68, opacity: 0.92 }}
+              animate={{ scale: 1.95, opacity: 0 }}
+              transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-3 -z-10 rounded-[2.5rem] border-2 border-[#c8dce8]/85 shadow-[0_0_24px_rgba(255,255,255,0.95),inset_0_0_18px_rgba(210,230,245,0.55)]"
+              className="pointer-events-none absolute -inset-4 -z-10 rounded-[2.5rem] border-2 border-[#b4d4ea]/90 shadow-[0_0_32px_rgba(255,255,255,0.95),inset_0_0_24px_rgba(195,224,245,0.65)]"
             />
 
             <motion.div
               key={`ripple-2-${activeIdx}`}
-              initial={{ scale: 0.8, opacity: 0.7 }}
-              animate={{ scale: 1.92, opacity: 0 }}
-              transition={{ duration: 0.9, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ scale: 0.76, opacity: 0.82 }}
+              animate={{ scale: 2.25, opacity: 0 }}
+              transition={{ duration: 0.95, delay: 0.07, ease: [0.16, 1, 0.3, 1] }}
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] border border-[#dce8f2]/75"
+              className="pointer-events-none absolute -inset-5 -z-10 rounded-[3rem] border-2 border-[#cfe4f3]/80"
             />
 
-            {/* Crisp crystal water droplets bursting outward */}
+            <motion.div
+              key={`ripple-3-${activeIdx}`}
+              initial={{ scale: 0.84, opacity: 0.68 }}
+              animate={{ scale: 2.55, opacity: 0 }}
+              transition={{ duration: 1.08, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-[3.5rem] border border-[#dceaf5]/75"
+            />
+
+            {/* Crisp crystal water droplets bursting well past the card & glass wings */}
             {[
-              { x: -165, y: -62, s: 10 },
-              { x: -195, y: 12, s: 7 },
-              { x: -145, y: 74, s: 9 },
-              { x: 165, y: -58, s: 9 },
-              { x: 198, y: 18, s: 7 },
-              { x: 148, y: 72, s: 10 },
+              { x: -245, y: -115, s: 12 },
+              { x: -295, y: -22, s: 9 },
+              { x: -260, y: 98, s: 11 },
+              { x: -120, y: -148, s: 8 },
+              { x: 125, y: -145, s: 9 },
+              { x: 248, y: -108, s: 12 },
+              { x: 298, y: 18, s: 9 },
+              { x: 252, y: 104, s: 11 },
+              { x: -115, y: 146, s: 8 },
+              { x: 118, y: 148, s: 8 },
             ].map((drop, i) => (
               <motion.span
                 key={`drop-${activeIdx}-${i}`}
-                initial={{ x: 0, y: 0, scale: 0.4, opacity: 0.95 }}
-                animate={{ x: drop.x, y: drop.y, scale: 1, opacity: 0 }}
-                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ x: 0, y: 0, scale: 0.45, opacity: 0.98 }}
+                animate={{ x: drop.x, y: drop.y, scale: 1.1, opacity: 0 }}
+                transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
                 aria-hidden="true"
                 style={{ width: drop.s, height: drop.s }}
-                className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/95 bg-gradient-to-br from-white via-[#e6f1fa]/80 to-[#c9dfef]/60 shadow-[0_2px_8px_rgba(140,175,205,0.35)]"
+                className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-gradient-to-br from-white via-[#dff0fc]/85 to-[#b8d7ee]/70 shadow-[0_2px_10px_rgba(130,170,205,0.45)]"
               />
             ))}
 
