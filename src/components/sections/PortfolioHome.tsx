@@ -14,6 +14,7 @@ import { GlassCarousel } from "@/components/sections/GlassCarousel";
 import { BentoShowcase } from "@/components/sections/BentoShowcase";
 import { OrgsLogoWall } from "@/components/sections/OrgsLogoWall";
 import { RotaryDial } from "@/components/sections/RotaryDial";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FooterMeadow } from "@/components/sections/FooterMeadow";
 import { FIELD_NOTES, SITE } from "@/data/portfolio";
 
@@ -478,27 +479,7 @@ export function PortfolioHome() {
         </section>
 
         {/* Section 08: Closing CTA */}
-        <section className="wrap py-20 sm:py-28">
-          <div className="flex flex-col items-start gap-6 border-t border-[#ebebe7] pt-14">
-            <BuddySeat
-              id="cta"
-              size={64}
-              line="Let's talk. The form is rate-limited and very polite."
-            />
-            <h2 className="max-w-[16ch] text-[clamp(2.25rem,5vw,4rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#161615]">
-              Let&apos;s build something real.
-            </h2>
-            <p className="max-w-[44ch] text-[15px] leading-relaxed text-[#8a8a85]">
-              If you care about open source, empirical research, AI security, or
-              fundamental computational problems. Send a message.
-            </p>
-            <div className="pt-2">
-              <MetalButton onClick={() => setContactOpen(true)}>
-                Contact
-              </MetalButton>
-            </div>
-          </div>
-        </section>
+        <ClosingCta onOpenContact={() => setContactOpen(true)} />
       </main>
 
       {/* Footer */}
