@@ -4,12 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { LOCALE_COPY, type Locale } from "@/data/locales";
 
 /**
  * Full-bleed Bento visual showcase using project screenshots, public-domain
  * NASA media, and custom UI tiles.
  */
-export function BentoShowcase() {
+export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
+  const copy = LOCALE_COPY[locale].bento;
   return (
     <section
       className="relative w-full overflow-hidden bg-white py-10"
@@ -26,7 +28,7 @@ export function BentoShowcase() {
                 OSSU · IITM
               </span>
               <p className="mt-1.5 text-lg font-semibold tracking-[-0.02em] text-[#161615]">
-                OS from scratch
+                {copy.osFromScratch}
               </p>
             </div>
           </div>
@@ -83,7 +85,7 @@ export function BentoShowcase() {
               </p>
             </div>
             <div className="rounded-full bg-[#161615] py-2 text-center text-[11px] font-medium text-white">
-              Empirical Research
+              {copy.empiricalResearch}
             </div>
           </div>
 
@@ -126,7 +128,7 @@ export function BentoShowcase() {
                 MANTISDARLING · JUST NOW
               </p>
               <p className="mt-1 text-[13px] font-medium text-[#161615]">
-                Embedded MLP scheduler inside 32-bit x86 kernel
+                {copy.kernelNote}
               </p>
               <div className="mt-2.5 flex gap-1.5">
                 <span className="rounded bg-[#f5f5f2] px-2 py-0.5 font-mono text-[10px] text-[#161615]">
@@ -291,12 +293,12 @@ export function BentoShowcase() {
       {/* Bottom floating pill caption */}
       <div className="mt-6 flex justify-center px-4">
         <div className="inline-flex items-center gap-3 rounded-full border border-black/[0.06] bg-white/95 px-5 py-2.5 text-[13px] text-[#161615] shadow-[0_14px_34px_-14px_rgba(0,0,0,0.2)] backdrop-blur-xl">
-          <span>All projects, credentials &amp; public-domain artifacts</span>
+          <span>{copy.archivePill}</span>
           <Link
             href="/gallery"
             className="rounded-full bg-[#f5f5f2] px-3 py-1 text-[12px] font-medium text-[#161615] transition-colors hover:bg-[#161615] hover:text-white"
           >
-            Open archive →
+            {copy.openArchive}
           </Link>
         </div>
       </div>

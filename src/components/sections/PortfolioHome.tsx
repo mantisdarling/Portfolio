@@ -17,50 +17,52 @@ import { RotaryDial } from "@/components/sections/RotaryDial";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FooterMeadow } from "@/components/sections/FooterMeadow";
 import { FIELD_NOTES, SITE } from "@/data/portfolio";
+import { LOCALE_COPY, type Locale } from "@/data/locales";
 
-const HERO_STATS = [
-  { label: "Years administering systems", value: "6+" },
-  { label: "Active research & roles", value: "06" },
-  { label: "Licenses & certifications", value: "10" },
-  { label: "MultiGP FPV callsign", value: "#50772" },
-];
+export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
+  const copy = LOCALE_COPY[locale];
 
-const EXPLORE_CARDS = [
-  {
-    title: "Work",
-    subtitle: "5 systems · 30 affiliations",
-    desc: "Case studies across NeuroSched, Idiot Box, Techfest IITB Parallax, her-story, and wonderBroadcast.",
-    tags: ["NeuroSched", "Idiot Box", "wonderBroadcast"],
-    href: "/work",
-    image: "/images/nasa-dragonfly.jpg",
-  },
-  {
-    title: "Archive",
-    subtitle: "Mission passes & credentials",
-    desc: "Visual archive of NASA Dragonfly, UNICEF UNGDS MUN 2026, Delegate of New Zealand CSW, and research artifacts.",
-    tags: ["NASA", "UNICEF", "MUN"],
-    href: "/gallery",
-    image: "/images/unicef-ungds-mun-2026.jpg",
-  },
-  {
-    title: "Research",
-    subtitle: "AI, security & policy",
-    desc: "Empirical research, published writing on human agency in AI, and ongoing explorations toward a proprietary OS.",
-    tags: ["TACC", "AI Ethics", "Rubin"],
-    href: "/research",
-    image: "/images/genz-mun-delegate-badge.jpg",
-  },
-  {
-    title: "About",
-    subtitle: "Education, awards & FPV",
-    desc: "IIT Madras Data Science, OSSU CS track, Replicathon Star Performer, certifications, and MultiGP drone racing.",
-    tags: ["IITM", "OSSU", "FPV"],
-    href: "/about",
-    image: "/images/portrait.png",
-  },
-];
+  const HERO_STATS = [
+    { label: copy.hero.stats.years, value: "6+" },
+    { label: copy.hero.stats.roles, value: "06" },
+    { label: copy.hero.stats.certs, value: "10" },
+    { label: copy.hero.stats.callsign, value: "#50772" },
+  ];
 
-export function PortfolioHome() {
+  const EXPLORE_CARDS = [
+    {
+      title: copy.explore.cards.work.title,
+      subtitle: copy.explore.cards.work.subtitle,
+      desc: copy.explore.cards.work.desc,
+      tags: ["NeuroSched", "Idiot Box", "wonderBroadcast"],
+      href: "/work",
+      image: "/images/nasa-dragonfly.jpg",
+    },
+    {
+      title: copy.explore.cards.archive.title,
+      subtitle: copy.explore.cards.archive.subtitle,
+      desc: copy.explore.cards.archive.desc,
+      tags: ["NASA", "UNICEF", "MUN"],
+      href: "/gallery",
+      image: "/images/unicef-ungds-mun-2026.jpg",
+    },
+    {
+      title: copy.explore.cards.research.title,
+      subtitle: copy.explore.cards.research.subtitle,
+      desc: copy.explore.cards.research.desc,
+      tags: ["TACC", "AI Ethics", "Rubin"],
+      href: "/research",
+      image: "/images/genz-mun-delegate-badge.jpg",
+    },
+    {
+      title: copy.explore.cards.about.title,
+      subtitle: copy.explore.cards.about.subtitle,
+      desc: copy.explore.cards.about.desc,
+      tags: ["IITM", "OSSU", "FPV"],
+      href: "/about",
+      image: "/images/portrait.png",
+    },
+  ];
   const [contactOpen, setContactOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [noteIdx, setNoteIdx] = useState(0);
@@ -84,7 +86,7 @@ export function PortfolioHome() {
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
-      <FloatingDock onOpenContact={() => setContactOpen(true)} />
+      <FloatingDock locale={locale} onOpenContact={() => setContactOpen(true)} />
 
       <main>
         {/* Hero */}
@@ -103,14 +105,14 @@ export function PortfolioHome() {
             </div>
             <div>
               <h1 className="text-[clamp(1.25rem,2.1vw,1.6rem)] font-medium leading-[1.2] tracking-[-0.022em] text-[#161615]">
-                Hello, I&apos;m Mantis Dave.
+                {copy.hero.greeting}
                 <br />
                 <span className="text-[#8a8a85]">
-                  I research and build systems.
+                  {copy.hero.roleLine}
                 </span>
               </h1>
               <p className="mt-1.5 text-[12px] text-[#8a8a85]">
-                Also known as {SITE.brand} · {SITE.location}
+                {copy.hero.akaPrefix} {SITE.brand} · {SITE.location}
               </p>
             </div>
           </div>
@@ -123,26 +125,24 @@ export function PortfolioHome() {
               id="hero"
               size={148}
               align="stack"
-              line="Namaste, I'm Darling, Keeper of Records & Research! A guardian of memory and inquiry alike, I walk with you from page to page, because wisdom deepens only when it is witnessed together!"
+              line={copy.hero.darlingIntro}
             />
           </div>
 
           {/* Bottom-left: bio + liquid-metal Contact CTA */}
           <div className="max-w-[36ch] space-y-5 self-end">
             <p className="text-[14px] leading-[1.6] text-[#161615]">
-              Data Science major at IIT Madras with a self-directed CS track
-              through OSSU. Affiliated Researcher at UT Austin (HETDEX &amp; TACC),
-              exploring where AI, cybersecurity, privacy, and law meet.
+              {copy.hero.bio}
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <MetalButton onClick={() => setContactOpen(true)}>
-                Contact
+                {copy.hero.contactCta}
               </MetalButton>
               <Link
                 href="/work"
                 className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#161615] transition-colors hover:text-[#8a8a85]"
               >
-                See the work <ArrowRight size={15} />
+                {copy.hero.seeWork} <ArrowRight size={15} />
               </Link>
             </div>
           </div>
@@ -157,10 +157,10 @@ export function PortfolioHome() {
             >
               <div>
                 <p className="text-[11px] font-medium text-[#8a8a85]">
-                  Featured writing · Jul 2026
+                  {copy.hero.featuredEyebrow}
                 </p>
                 <p className="mt-1 text-[13px] font-medium leading-snug text-[#161615]">
-                  Ethical Implications &amp; Human Agency in the Age of AI
+                  {copy.hero.featuredTitle}
                 </p>
               </div>
               <ArrowUpRight size={16} className="mt-0.5 shrink-0 text-[#8a8a85]" />
@@ -188,27 +188,25 @@ export function PortfolioHome() {
             <BuddySeat
               id="work"
               size={66}
-              line="NeuroSched, Idiot Box, wonderBroadcast. He sleeps... theoretically."
+              line={copy.workSection.buddyLine}
               className="mb-8"
             />
 
             <div className="metal-orb mb-6 h-16 w-16 rounded-[1.25rem]" />
 
             <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
-              <span>Research &amp; building</span>
+              <span>{copy.workSection.pill}</span>
             </div>
 
-            <GlassCarousel />
+            <GlassCarousel locale={locale} />
 
             <p className="mt-10 max-w-[46ch] text-[15px] leading-[1.65] text-[#8a8a85]">
-              From a freestanding 32-bit x86 neural kernel and Electron desktop
-              IDEs to 3D WebGL worlds and browser-based broadcast studios. Most
-              of what I build lives out in the open as a working notebook.
+              {copy.workSection.summary}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <span className="rounded-full bg-[#f2e6fc] px-3.5 py-1.5 text-[12px] font-medium text-[#9b4bdb]">
-                Replicathon Star Performer · IIT Madras · NASA &amp; Rubin Citizen Scientist
+                {copy.workSection.badge}
               </span>
             </div>
           </div>
@@ -217,7 +215,7 @@ export function PortfolioHome() {
         {/* Section 02: Scroll-scrubbed statement */}
         <section className="moment flex min-h-[85svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
           <div className="wrap flex flex-col items-center gap-10">
-            <ScrubStatement text="Long term, I'm working toward building a proprietary operating system where AI, security, and human agency stay under the hood and in your hands." />
+            <ScrubStatement text={copy.statementSection.statement} />
 
             <a
               href={SITE.articleUrl}
@@ -237,10 +235,10 @@ export function PortfolioHome() {
               </div>
               <div className="text-left">
                 <p className="text-[13px] font-medium text-[#161615]">
-                  Ethical Implications and Human Agency in AI
+                  {copy.statementSection.essayTitle}
                 </p>
                 <p className="text-[12px] text-[#8a8a85]">
-                  Published on LinkedIn Pulse · Read essay ↗
+                  {copy.statementSection.essaySubtitle}
                 </p>
               </div>
             </a>
@@ -248,10 +246,10 @@ export function PortfolioHome() {
         </section>
 
         {/* Section 03: Bento showcase */}
-        <BentoShowcase />
+        <BentoShowcase locale={locale} />
 
         {/* Section 04: Rotary dial */}
-        <RotaryDial />
+        <RotaryDial locale={locale} />
 
         {/* Section 05: Organizations wall */}
         <section className="moment border-t border-[#ebebe7]" data-mascot-seat="orgs">
@@ -261,12 +259,12 @@ export function PortfolioHome() {
               id="orgs"
               size={70}
               align="right"
-              line="Thirty organizations & technologies. He'd like you to know he's very humble about it."
+              line={copy.orgs.buddyLine}
               className="mb-12"
             />
 
             <p className="text-[12px] font-medium text-[#8a8a85]">
-              Everyone &amp; everywhere I&apos;ve contributed
+              {copy.orgs.heading}
             </p>
 
             <OrgsLogoWall />
@@ -279,12 +277,12 @@ export function PortfolioHome() {
             <BuddySeat
               id="notes"
               size={64}
-              line="NASA Dragonfly, UNICEF, New Zealand CSW. Busy guy."
+              line={copy.notes.buddyLine}
               className="mb-10"
             />
 
             <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
-              <span>Recognition &amp; notes</span>
+              <span>{copy.notes.pill}</span>
             </div>
 
             <div className="mt-10 flex w-full max-w-5xl items-center justify-center gap-5 sm:gap-8">
@@ -343,7 +341,7 @@ export function PortfolioHome() {
                       rel="noopener noreferrer"
                       className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-[#161615] underline decoration-[#c6c6c0] underline-offset-4 hover:decoration-[#161615]"
                     >
-                      Read article <ArrowUpRight size={13} />
+                      {copy.notes.readArticle} <ArrowUpRight size={13} />
                     </a>
                   )}
                 </div>
@@ -397,15 +395,14 @@ export function PortfolioHome() {
                 id="explore"
                 size={64}
                 align="right"
-                line="Pick a card, any card. Portability is my one skill."
+                line={copy.explore.buddyLine}
                 className="mb-8"
               />
               <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
-                <span>Explore</span>
+                <span>{copy.explore.pill}</span>
               </div>
               <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.55] text-[#8a8a85]">
-                Everything from empirical research to security disclosures,
-                open-source builds, and FPV racing.
+                {copy.explore.subtitle}
               </p>
             </div>
 
@@ -470,11 +467,11 @@ export function PortfolioHome() {
         </section>
 
         {/* Section 08: Closing CTA */}
-        <ClosingCta onOpenContact={() => setContactOpen(true)} />
+        <ClosingCta locale={locale} onOpenContact={() => setContactOpen(true)} />
       </main>
 
       {/* Footer */}
-      <FooterMeadow onOpenPalette={() => setPaletteOpen(true)} />
+      <FooterMeadow locale={locale} onOpenPalette={() => setPaletteOpen(true)} />
 
       <ChromeMascot />
       <CommandPalette

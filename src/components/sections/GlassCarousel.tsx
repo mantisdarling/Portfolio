@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
+import { LOCALE_COPY, type Locale } from "@/data/locales";
 import { useSound } from "@/components/chrome/SoundProvider";
 
 /**
  * Horizontal showcase carousel with frosted flanking previews.
  */
-export function GlassCarousel() {
+export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
+  const copy = LOCALE_COPY[locale].workSection;
   const { playTick } = useSound();
   const [index, setIndex] = useState(0);
 
@@ -104,7 +106,7 @@ export function GlassCarousel() {
           </div>
 
           <div className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f2] px-4 py-2 text-[13px] font-medium text-[#161615] transition-colors group-hover:bg-[#161615] group-hover:text-white">
-            Open case study <ArrowUpRight size={14} />
+            {copy.openCaseStudy} <ArrowUpRight size={14} />
           </div>
         </Link>
 

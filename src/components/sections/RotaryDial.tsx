@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import { BuddySeat } from "@/components/chrome/ChromeMascot";
 import { useSound } from "@/components/chrome/SoundProvider";
+import { LOCALE_COPY, type Locale } from "@/data/locales";
 
 interface DialItem {
   name: string;
@@ -112,7 +113,8 @@ const TOTAL_TICKS = 144;
  * Giant horizon-arc Rotary Dial with spring-damped rotation, tactile pin snap,
  * and a dramatic chromatic splash wave whenever the dial lands on a new item.
  */
-export function RotaryDial() {
+export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
+  const copy = LOCALE_COPY[locale].dial;
   const { playTick } = useSound();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -252,7 +254,7 @@ export function RotaryDial() {
           <BuddySeat
             id="dial"
             size={68}
-            line="Keep scrolling and watch it spin! I'll shout the names. Professionally."
+            line={copy.buddyLine}
             className="mb-8"
           />
 
@@ -445,7 +447,7 @@ export function RotaryDial() {
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             className="mt-7 text-center"
           >
-            <p className="text-[12px] text-[#8a8a85]">Select research &amp; work</p>
+            <p className="text-[12px] text-[#8a8a85]">{copy.selectLabel}</p>
             <h3 className="mt-1.5 text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold tracking-[-0.03em] text-[#161615]">
               {active.name}
             </h3>

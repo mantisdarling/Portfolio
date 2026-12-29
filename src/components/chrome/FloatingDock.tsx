@@ -7,20 +7,23 @@ import { SITE } from "@/data/portfolio";
 import { useSound } from "@/components/chrome/SoundProvider";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 
+import { LOCALE_COPY, type Locale } from "@/data/locales";
+
 interface FloatingDockProps {
   onOpenContact?: () => void;
+  locale?: Locale;
 }
 
-const MENU_ITEMS = [
-  { index: "01", label: "Home", href: "/" },
-  { index: "02", label: "Work", href: "/work" },
-  { index: "03", label: "Research", href: "/research" },
-  { index: "04", label: "Archive", href: "/gallery" },
-  { index: "05", label: "About", href: "/about" },
-  { index: "06", label: "Contact", href: "/contact" },
-];
-
-export function FloatingDock({ onOpenContact }: FloatingDockProps) {
+export function FloatingDock({ onOpenContact, locale = "en" }: FloatingDockProps) {
+  const copy = LOCALE_COPY[locale].dock;
+  const MENU_ITEMS = [
+    { index: "01", label: copy.home, href: locale === "en" ? "/" : `/${locale}` },
+    { index: "02", label: copy.work, href: "/work" },
+    { index: "03", label: copy.research, href: "/research" },
+    { index: "04", label: copy.archive, href: "/gallery" },
+    { index: "05", label: copy.about, href: "/about" },
+    { index: "06", label: copy.contact, href: "/contact" },
+  ];
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const { muted, toggleMute, playTick } = useSound();
@@ -109,7 +112,7 @@ export function FloatingDock({ onOpenContact }: FloatingDockProps) {
               <div className="flex items-center gap-2.5">
                 <span className="metal-orb h-5 w-5 rounded-full" aria-hidden="true" />
                 <span className="text-[13px] font-medium text-[#8a8a85]">
-                  Right then. Where to next?
+                  {copy.prompt}
                 </span>
               </div>
               <span className="font-mono text-[11px] text-[#8a8a85]">
@@ -119,7 +122,7 @@ export function FloatingDock({ onOpenContact }: FloatingDockProps) {
 
             <nav className="flex flex-col" aria-label="Primary pages">
               {MENU_ITEMS.map((item) => {
-                if (item.label === "Contact" && onOpenContact) {
+                if (item.index === "06" && onOpenContact) {
                   return (
                     <button
                       key={item.href}

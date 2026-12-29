@@ -40,6 +40,15 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://mantisdarling.in",
   },
+  alternates: {
+    canonical: "https://mantisdarling.in",
+    languages: {
+      en: "https://mantisdarling.in/en",
+      hi: "https://mantisdarling.in/hi",
+      ru: "https://mantisdarling.in/ru",
+      "x-default": "https://mantisdarling.in",
+    },
+  },
 };
 
 export default async function RootLayout({
@@ -47,7 +56,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const hdrs = await headers();
+  const nonce = hdrs.get("x-nonce") ?? undefined;
+  const rawLocale = hdrs.get("x-locale");
+  const htmlLang =
+    rawLocale === "hi" || rawLocale === "ru" || rawLocale === "en"
+      ? rawLocale
+      : "en";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -106,7 +121,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable} ${silkscreen.variable}`}>
+    <html lang={htmlLang} className={`${inter.variable} ${geistMono.variable} ${silkscreen.variable}`}>
       <body className="antialiased">
         <script type="application/ld+json" nonce={nonce}>
           {JSON.stringify(jsonLd)}

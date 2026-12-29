@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/data/portfolio";
 
+import { LOCALE_COPY, type Locale } from "@/data/locales";
+
 interface FooterMeadowProps {
   onOpenPalette: () => void;
+  locale?: Locale;
 }
 
 const VIDEO_SRC = "/videos/footer-meadow.mp4";
@@ -16,7 +19,8 @@ const CROSSFADE_LEAD_SEC = 1.6;
  * A soft luminous dark veil runs evenly across the entire video so the full
  * glowing scenery shines through while all footer text stays sharp and readable.
  */
-export function FooterMeadow({ onOpenPalette }: FooterMeadowProps) {
+export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps) {
+  const copy = LOCALE_COPY[locale].footer;
   const videoARef = useRef<HTMLVideoElement>(null);
   const videoBRef = useRef<HTMLVideoElement>(null);
   const [activeLayer, setActiveLayer] = useState<"a" | "b">("a");
@@ -122,13 +126,13 @@ export function FooterMeadow({ onOpenPalette }: FooterMeadowProps) {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
           <span className="font-medium text-white">© 2026 {SITE.name}</span>
           <Link href="/about" className="transition-colors hover:text-white">
-            About
+            {copy.about}
           </Link>
           <Link href="/research" className="transition-colors hover:text-white">
-            Research
+            {copy.research}
           </Link>
           <Link href="/contact" className="transition-colors hover:text-white">
-            Contact
+            {copy.contact}
           </Link>
         </div>
 

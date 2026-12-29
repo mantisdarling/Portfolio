@@ -11,19 +11,21 @@ import {
 } from "framer-motion";
 import { BuddySeat } from "@/components/chrome/ChromeMascot";
 import { MetalButton } from "@/components/ui/MetalButton";
+import { LOCALE_COPY, type Locale } from "@/data/locales";
 
 interface ClosingCtaProps {
   onOpenContact: () => void;
+  locale?: Locale;
 }
-
-const LINE_ONE = ["Let's", "build"] as const;
-const LINE_TWO = ["something", "real."] as const;
 
 /**
  * Awwwards-style closing CTA combining scroll-driven parallax drift,
  * 3D perspective masked word reveals, and a cursor-tracking ambient sheen.
  */
-export function ClosingCta({ onOpenContact }: ClosingCtaProps) {
+export function ClosingCta({ onOpenContact, locale = "en" }: ClosingCtaProps) {
+  const copy = LOCALE_COPY[locale].closing;
+  const LINE_ONE = copy.lineOne;
+  const LINE_TWO = copy.lineTwo;
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(contentRef, { once: true, amount: 0.2 });
@@ -81,7 +83,7 @@ export function ClosingCta({ onOpenContact }: ClosingCtaProps) {
         <BuddySeat
           id="cta"
           size={64}
-          line="Let's talk. The form is rate-limited and very polite."
+          line={copy.buddyLine}
         />
 
         {/* Scroll-parallax + 3D perspective masked kinetic headline */}
@@ -144,7 +146,7 @@ export function ClosingCta({ onOpenContact }: ClosingCtaProps) {
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   className={`inline-block origin-bottom will-change-transform ${
-                    word === "real."
+                    idx === LINE_TWO.length - 1
                       ? "bg-gradient-to-r from-[#161615] via-[#5a5a56] to-[#161615] bg-clip-text text-transparent"
                       : ""
                   }`}
@@ -162,8 +164,7 @@ export function ClosingCta({ onOpenContact }: ClosingCtaProps) {
           transition={{ duration: 0.7, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-[44ch] text-[15px] leading-relaxed text-[#8a8a85]"
         >
-          If you care about open source, empirical research, AI security, or
-          fundamental computational problems. Send a message.
+          {copy.subcopy}
         </motion.p>
 
         <motion.div
@@ -176,7 +177,7 @@ export function ClosingCta({ onOpenContact }: ClosingCtaProps) {
           transition={{ duration: 0.65, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
           className="pt-2"
         >
-          <MetalButton onClick={onOpenContact}>Contact</MetalButton>
+          <MetalButton onClick={onOpenContact}>{copy.cta}</MetalButton>
         </motion.div>
       </div>
     </section>
