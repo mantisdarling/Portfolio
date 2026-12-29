@@ -22,6 +22,7 @@ export default function CvPage() {
       const t = window.setTimeout(() => window.print(), 250);
       return () => window.clearTimeout(t);
     }
+    return undefined;
   }, []);
 
   return (

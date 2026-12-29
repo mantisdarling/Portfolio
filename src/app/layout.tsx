@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Geist_Mono, Silkscreen } from "next/font/google";
 import { MotionProvider } from "@/components/chrome/MotionProvider";
 import { SoundProvider } from "@/components/chrome/SoundProvider";
+import { WebVitalsReporter } from "@/components/chrome/WebVitalsReporter";
 import { SITE } from "@/data/portfolio";
 import "./globals.css";
 
@@ -110,7 +111,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <MotionProvider>
-          <SoundProvider>{children}</SoundProvider>
+          <SoundProvider>
+            <WebVitalsReporter />
+            {children}
+          </SoundProvider>
         </MotionProvider>
       </body>
     </html>

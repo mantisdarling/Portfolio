@@ -11,6 +11,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
+import { TERMINAL_OUTPUTS } from "@/data/commands";
 import { PROJECTS, PROFILE_CITATION, SITE, SPEAKER_BIO } from "@/data/portfolio";
 import { useSound } from "@/components/chrome/SoundProvider";
 
@@ -29,37 +30,6 @@ interface PaletteItem {
   action: () => void;
 }
 
-const TERMINAL_OUTPUTS: Record<string, string[]> = {
-  whoami: [
-    "user      : Harshit (Mantis Dave) K",
-    "handle    : @mantisdarling",
-    "role      : Empirical Researcher & Systems Builder",
-    "affil     : IIT Madras DS | UT Austin (HETDEX / TACC) | YC SUS",
-    "security  : US Army DoD VDP (army.mil) | NDA AI Assessments",
-    "callsign  : MultiGP FPV Pilot #50772",
-    "guide     : Darling, Keeper of Records & Research",
-  ],
-  neofetch: [
-    "        _   _                 ",
-    "  _ __ | |_| |__  _ __   ___  ",
-    " | '_ \\| __| '_ \\| '_ \\ / _ \\   mantisdarling.in",
-    " | | | | |_| | | | | | | (_) |  ----------------",
-    " |_| |_|\\__|_| |_|_| |_|\\___/   OS: NeuroSched 32-bit x86",
-    "                                Host: Vercel Edge + Next.js 16",
-    "  Stack   : TypeScript, Tailwind v4, Three.js, Framer Motion",
-    "  Data    : Neon Postgres (Drizzle), Upstash Redis, QStash",
-    "  Security: Zod, Idempotency-Key, HMAC-SHA256, CSP",
-  ],
-  specs: [
-    "RUNTIME   : Next.js 16 App Router + React 19 + Strict TypeScript",
-    "GRAPHICS  : Three.js WebGL GLSL Chrome Mascot + CSS Bento Grid",
-    "QUEUE     : Upstash QStash (retries + DLQ) -> HMAC-SHA256 webhook",
-    "CACHE/RL  : Upstash Redis sliding window (5 req / 10 min / IP)",
-    "DATABASE  : Neon Serverless Postgres (HTTP pooled, B-tree indexed)",
-    "DELIVERY  : Resend API with AbortController timeout + exp backoff",
-  ],
-};
-
 /**
  * Interactive Command Palette modal triggered by `$ npx start @mantisdarling`
  * in the footer or `Cmd+K` / `Ctrl+K` anywhere on the site.
@@ -75,7 +45,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [terminalLines, setTerminalLines] = useState<string[] | null>(null);
+  const [terminalLines, setTerminalLines] = useState<readonly string[] | null>(null);
   const [terminalCmd, setTerminalCmd] = useState<string>("");
 
   const items: PaletteItem[] = useMemo(() => {
@@ -86,7 +56,7 @@ export function CommandPalette({
       window.setTimeout(() => setCopiedId(null), 1800);
     };
 
-    const runTerm = (cmd: string, lines: string[]) => {
+    const runTerm = (cmd: string, lines: readonly string[]) => {
       playPop();
       setTerminalCmd(cmd);
       setTerminalLines(lines);

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSound } from "@/components/chrome/SoundProvider";
 import { ThreeChromeMascot } from "@/components/chrome/ThreeChromeMascot";
+import { WebGLErrorBoundary } from "@/components/chrome/WebGLErrorBoundary";
 
 const TAP_QUIPS = [
   "Careful! You'll smudge the chrome.",
@@ -275,13 +276,15 @@ export function ChromeMascot() {
           bouncing ? "-translate-y-2 scale-95" : ""
         }`}
       >
-        <ThreeChromeMascot
-          size={156}
-          showFace
-          gazeX={gaze.x}
-          gazeY={gaze.y}
-          blink={blinking}
-        />
+        <WebGLErrorBoundary size={156}>
+          <ThreeChromeMascot
+            size={156}
+            showFace
+            gazeX={gaze.x}
+            gazeY={gaze.y}
+            blink={blinking}
+          />
+        </WebGLErrorBoundary>
       </button>
     </div>
   );
