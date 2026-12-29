@@ -219,7 +219,7 @@ export function BentoShowcase() {
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 aria-label="Futuristic space city reflections"
                 className="h-full w-full object-cover opacity-95"
               >
