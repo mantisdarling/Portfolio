@@ -251,46 +251,62 @@ export function RotaryDial() {
           />
 
           {/* Center preview flanked by prismatic chromatic-glass splash wings */}
-          <div className="relative flex w-full max-w-[780px] items-stretch justify-center gap-0">
-            {/* Expanding chromatic splash shockwave on each dial snap */}
+          <div className="relative flex w-full max-w-[820px] items-stretch justify-center gap-0">
+            {/* Primary high-energy chromatic splash shockwave on each dial snap */}
             <motion.div
               key={`splash-${activeIdx}`}
-              initial={{ scale: 0.72, opacity: 0.75 }}
-              animate={{ scale: 1.38, opacity: 0 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ scale: 0.55, opacity: 0.95 }}
+              animate={{ scale: 1.95, opacity: 0 }}
+              transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 rounded-[2rem]"
+              className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(0,157,255,0.22) 0%, rgba(155,75,219,0.16) 45%, rgba(255,140,80,0.12) 70%, transparent 100%)",
-                filter: "blur(18px)",
+                  "radial-gradient(circle, rgba(0,157,255,0.52) 0%, rgba(155,75,219,0.42) 38%, rgba(255,115,45,0.34) 68%, transparent 100%)",
+                filter: "blur(26px)",
               }}
+            />
+
+            {/* Secondary crisp prismatic ripple ring */}
+            <motion.div
+              key={`ring-${activeIdx}`}
+              initial={{ scale: 0.78, opacity: 0.9 }}
+              animate={{ scale: 1.48, opacity: 0 }}
+              transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-2 -z-10 rounded-[2rem] border-2 border-[#009dff]/55 shadow-[0_0_45px_12px_rgba(155,75,219,0.32)]"
             />
 
             {/* Left chromatic glass wing */}
             <motion.div
               key={`wing-l-${activeIdx}`}
-              initial={{ opacity: 0.65, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0.35, scale: 0.9, x: 26 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
               aria-hidden="true"
-              className="relative hidden w-36 overflow-hidden rounded-l-[1.25rem] border border-r-0 border-white/80 bg-white/75 shadow-[inset_0_0_24px_rgba(255,255,255,0.9)] backdrop-blur-xl sm:block"
+              className="relative hidden w-40 overflow-hidden rounded-l-[1.35rem] border border-r-0 border-white/90 bg-white/80 shadow-[inset_0_0_28px_rgba(255,255,255,0.95)] backdrop-blur-xl sm:block md:w-44"
               style={{
                 background:
-                  "linear-gradient(125deg, rgba(255,255,255,0.85) 0%, rgba(168,216,255,0.34) 28%, rgba(255,255,255,0.95) 50%, rgba(255,214,170,0.36) 72%, rgba(210,180,255,0.34) 100%)",
+                  "linear-gradient(125deg, rgba(255,255,255,0.9) 0%, rgba(0,157,255,0.42) 26%, rgba(255,255,255,0.96) 48%, rgba(255,140,60,0.42) 72%, rgba(155,75,219,0.4) 100%)",
               }}
             >
-              <div className="h-full w-full rounded-[3rem] border-[6px] border-white/90 shadow-[inset_0_0_28px_rgba(0,157,255,0.26),inset_0_0_42px_rgba(255,140,80,0.2)]" />
+              <div className="h-full w-full rounded-[3rem] border-[6px] border-white/95 shadow-[inset_0_0_36px_rgba(0,157,255,0.42),inset_0_0_48px_rgba(255,120,50,0.34)]" />
             </motion.div>
 
             {/* Crisp center media frame with fluid splash reveal */}
-            <div className="relative aspect-[16/10] w-full max-w-[440px] overflow-hidden border border-black/[0.06] bg-white shadow-[0_24px_60px_-28px_rgba(0,0,0,0.22)]">
+            <motion.div
+              key={`frame-${activeIdx}`}
+              initial={{ scale: 0.94, boxShadow: "0 0 0 6px rgba(0,157,255,0.35), 0 28px 70px -18px rgba(155,75,219,0.45)" }}
+              animate={{ scale: 1, boxShadow: "0 0 0 0px rgba(0,157,255,0), 0 24px 60px -28px rgba(0,0,0,0.22)" }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="relative aspect-[16/10] w-full max-w-[440px] overflow-hidden border border-black/[0.06] bg-white"
+            >
               <AnimatePresence mode="popLayout">
                 <motion.div
                   key={active.name}
-                  initial={{ scale: 0.88, opacity: 0, filter: "blur(8px)" }}
+                  initial={{ scale: 0.84, opacity: 0, filter: "blur(10px)" }}
                   animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
-                  exit={{ scale: 1.08, opacity: 0, filter: "blur(6px)" }}
+                  exit={{ scale: 1.1, opacity: 0, filter: "blur(8px)" }}
                   transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
                   className="relative h-full w-full"
                 >
@@ -319,22 +335,22 @@ export function RotaryDial() {
                   )}
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </motion.div>
 
             {/* Right chromatic glass wing */}
             <motion.div
               key={`wing-r-${activeIdx}`}
-              initial={{ opacity: 0.65, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0.35, scale: 0.9, x: -26 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
               aria-hidden="true"
-              className="relative hidden w-36 overflow-hidden rounded-r-[1.25rem] border border-l-0 border-white/80 bg-white/75 shadow-[inset_0_0_24px_rgba(255,255,255,0.9)] backdrop-blur-xl sm:block"
+              className="relative hidden w-40 overflow-hidden rounded-r-[1.35rem] border border-l-0 border-white/90 bg-white/80 shadow-[inset_0_0_28px_rgba(255,255,255,0.95)] backdrop-blur-xl sm:block md:w-44"
               style={{
                 background:
-                  "linear-gradient(235deg, rgba(255,255,255,0.85) 0%, rgba(210,180,255,0.36) 28%, rgba(255,255,255,0.95) 50%, rgba(168,216,255,0.34) 72%, rgba(255,214,170,0.34) 100%)",
+                  "linear-gradient(235deg, rgba(255,255,255,0.9) 0%, rgba(155,75,219,0.42) 26%, rgba(255,255,255,0.96) 48%, rgba(0,157,255,0.42) 72%, rgba(255,140,60,0.4) 100%)",
               }}
             >
-              <div className="h-full w-full rounded-[3rem] border-[6px] border-white/90 shadow-[inset_0_0_28px_rgba(155,75,219,0.24),inset_0_0_42px_rgba(0,157,255,0.2)]" />
+              <div className="h-full w-full rounded-[3rem] border-[6px] border-white/95 shadow-[inset_0_0_36px_rgba(155,75,219,0.4),inset_0_0_48px_rgba(0,157,255,0.34)]" />
             </motion.div>
           </div>
 

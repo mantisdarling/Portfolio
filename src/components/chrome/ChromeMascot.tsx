@@ -34,9 +34,35 @@ export function BuddySeat({
   className = "",
 }: BuddySeatProps) {
   const [active, setActive] = useState(false);
+  const [inView, setInView] = useState(false);
   const [displayLine, setDisplayLine] = useState(line);
-  const [revealedCount, setRevealedCount] = useState(99);
+  const [revealedCount, setRevealedCount] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
   const seatRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              setRevealedCount(displayLine.split(" ").length);
+            }
+          }
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [displayLine]);
 
   useEffect(() => {
     const onActiveChange = (e: Event) => {
@@ -44,34 +70,42 @@ export function BuddySeat({
       const isNowActive = detail.id === id;
       setActive(isNowActive);
       if (isNowActive) {
+        setInView(true);
         const nextLine = detail.quip ?? line;
         setDisplayLine(nextLine);
         const prefersReduced = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
-        setRevealedCount(prefersReduced ? nextLine.split(" ").length : 0);
+        if (prefersReduced) {
+          setRevealedCount(nextLine.split(" ").length);
+        } else if (detail.quip) {
+          setRevealedCount(0);
+        }
       }
     };
     window.addEventListener("buddy:seat-change", onActiveChange);
     return () => window.removeEventListener("buddy:seat-change", onActiveChange);
   }, [id, line]);
 
+  const shouldReveal = active || inView;
+
   useEffect(() => {
-    if (!active) return;
+    if (!shouldReveal) return;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
     const total = displayLine.split(" ").length;
-    let count = 0;
     const timer = window.setInterval(() => {
-      count += 1;
-      setRevealedCount(count);
-      if (count >= total) window.clearInterval(timer);
-    }, 65);
+      setRevealedCount((prev) => {
+        const next = prev + 1;
+        if (next >= total) window.clearInterval(timer);
+        return next;
+      });
+    }, 42);
     return () => window.clearInterval(timer);
-  }, [active, displayLine]);
+  }, [shouldReveal, displayLine]);
 
   const words = displayLine.split(" ");
 
@@ -84,16 +118,21 @@ export function BuddySeat({
           : "font-darling max-w-[34ch] text-left text-[10.5px] leading-[1.6] sm:text-[11px] sm:leading-[1.65]")
       }
     >
-      {words.map((word, idx) => (
-        <span
-          key={`${word}-${idx}`}
-          className={`mr-[0.26em] inline-block transition-colors duration-200 ${
-            !active || idx < revealedCount ? "text-[#161615]" : "text-[#c6c6c0]"
-          }`}
-        >
-          {word}
-        </span>
-      ))}
+      {words.map((word, idx) => {
+        const isShown = idx < revealedCount;
+        return (
+          <span
+            key={`${word}-${idx}`}
+            className={`mr-[0.26em] inline-block transition-all duration-300 ease-out ${
+              isShown
+                ? "translate-y-0 text-[#161615] opacity-100"
+                : "translate-y-1 text-[#c6c6c0] opacity-35"
+            }`}
+          >
+            {word}
+          </span>
+        );
+      })}
     </p>
   );
 
@@ -111,6 +150,7 @@ export function BuddySeat({
   if (align === "stack") {
     return (
       <div
+        ref={containerRef}
         className={`flex flex-col items-center gap-5 text-center ${className}`.trim()}
       >
         {anchorSlot}
@@ -120,7 +160,10 @@ export function BuddySeat({
   }
 
   return (
-    <div className={`inline-flex max-w-full items-center gap-3.5 sm:gap-6 ${className}`.trim()}>
+    <div
+      ref={containerRef}
+      className={`inline-flex max-w-full items-center gap-3.5 sm:gap-6 ${className}`.trim()}
+    >
       {align === "right" ? (
         <>
           {textBlock}
