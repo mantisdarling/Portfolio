@@ -108,14 +108,11 @@ export function BentoShowcase() {
               loop
               playsInline
               preload="metadata"
-              aria-label="Arctic landform drone footage"
+              aria-label="MultiGP FPV aerial flight footage"
               className="h-full w-full object-cover opacity-95"
             >
               <source src="/videos/arctic-drone.mp4" type="video/mp4" />
             </video>
-            <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 font-mono text-[10px] text-[#161615]">
-              ARCTIC FPV · PEXELS
-            </span>
           </div>
         </div>
 
@@ -220,14 +217,11 @@ export function BentoShowcase() {
                 loop
                 playsInline
                 preload="auto"
-                aria-label="Futuristic space city reflections"
+                aria-label="Autonomous systems visual study"
                 className="h-full w-full object-cover opacity-95"
               >
                 <source src="/videos/space-city.mp4" type="video/mp4" />
               </video>
-              <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 font-mono text-[10px] text-[#161615]">
-                SPACE CITY · PEXELS
-              </span>
             </div>
 
             <div className="relative mt-3 aspect-[16/10] w-full overflow-hidden rounded-xl bg-white">
@@ -278,14 +272,11 @@ export function BentoShowcase() {
               loop
               playsInline
               preload="metadata"
-              aria-label="Featured motion reel"
+              aria-label="FPV drone racing time trial footage"
               className="h-full w-full object-cover opacity-95"
             >
               <source src="/videos/clip-jumpshare.mp4" type="video/mp4" />
             </video>
-            <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 font-mono text-[10px] text-[#161615]">
-              MOTION REEL
-            </span>
           </div>
         </div>
       </div>
