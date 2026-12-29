@@ -14,10 +14,7 @@ export default function ContactPage() {
       <FloatingDock onOpenContact={() => setOpen(true)} />
       <main className="wrap flex min-h-[100svh] flex-col justify-center pb-20 pt-28">
         <div className="max-w-xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-2 py-1 pr-3 text-[13px] font-medium">
-            <span className="rounded-full bg-[#efefeb] px-2 py-0.5 font-mono text-[11px] tabular-nums">
-              06
-            </span>
+          <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
             <span>Contact</span>
           </div>
           <h1 className="text-[clamp(2.25rem,5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.03em]">

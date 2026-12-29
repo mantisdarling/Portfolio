@@ -194,10 +194,7 @@ export function PortfolioHome() {
 
             <div className="metal-orb mb-6 h-16 w-16 rounded-[1.25rem]" />
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-2 py-1 pr-3 text-[13px] font-medium">
-              <span className="rounded-full bg-[#efefeb] px-2 py-0.5 font-mono text-[11px] text-[#161615] tabular-nums">
-                01
-              </span>
+            <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
               <span>Research &amp; building</span>
             </div>
 
@@ -286,10 +283,7 @@ export function PortfolioHome() {
               className="mb-10"
             />
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-2 py-1 pr-3 text-[13px] font-medium">
-              <span className="rounded-full bg-[#efefeb] px-2 py-0.5 font-mono text-[11px] text-[#161615] tabular-nums">
-                02
-              </span>
+            <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
               <span>Recognition &amp; notes</span>
             </div>
 
@@ -406,10 +400,7 @@ export function PortfolioHome() {
                 line="Pick a card, any card. Portability is my one skill."
                 className="mb-8"
               />
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-2 py-1 pr-3 text-[13px] font-medium">
-                <span className="rounded-full bg-[#efefeb] px-2 py-0.5 font-mono text-[11px] text-[#161615] tabular-nums">
-                  03
-                </span>
+              <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
                 <span>Explore</span>
               </div>
               <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.55] text-[#8a8a85]">

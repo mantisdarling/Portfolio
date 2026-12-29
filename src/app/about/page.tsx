@@ -22,10 +22,7 @@ export default function AboutPage() {
           </div>
 
           <div className="space-y-6 lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-2 py-1 pr-3 text-[13px] font-medium">
-              <span className="rounded-full bg-[#efefeb] px-2 py-0.5 font-mono text-[11px] tabular-nums">
-                05
-              </span>
+            <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
               <span>About</span>
             </div>
 
