@@ -200,5 +200,10 @@ html[data-reduced] *,html[data-reduced] *::before,html[data-reduced] *::after {
   transition-duration: 0s !important; animation: none !important;
 }
 @media (max-width: 639px) {
-  .moment { padding-block: 3rem; }
+  .moment { padding-block: 2rem; }
 }
+
+.site-dock { transition: transform 220ms ease; }
+.site-dock[data-away]:not(:has(:focus-visible)):not(:hover) {transform:translateY(calc(-100% - 2rem))}
+.dial-frame { animation: settle-image .24s ease-out; }
+@keyframes settle-image { from { transform: scale(1.025); } }

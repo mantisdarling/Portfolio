@@ -213,7 +213,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 02: Scroll-scrubbed statement */}
-        <section className="moment flex min-h-[55svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
+        <section className="moment flex md:min-h-[55svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
           <div className="wrap flex flex-col items-center gap-10">
             <ScrubStatement text={copy.statementSection.statement} />
 
@@ -406,7 +406,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-5 grid gap-2 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {EXPLORE_CARDS.map((card) => (
                 <Link
                   key={card.title}
@@ -444,13 +444,13 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                           className="mt-1 text-[#c6c6c0] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#161615]"
                         />
                       </div>
-                      <p className="mt-3 text-[13px] leading-relaxed text-[#686864]">
+                      <p className="max-sm:hidden mt-3 text-[13px] leading-relaxed text-[#686864]">
                         {card.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 px-2 pb-2 pt-3">
+                  <div className="hidden sm:flex flex-wrap gap-1.5 px-2 pb-2 pt-3">
                     {card.tags.map((tag) => (
                       <span
                         key={tag}

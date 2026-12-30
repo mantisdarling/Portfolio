@@ -223,10 +223,10 @@ export function OrgsLogoWall({ locale }: { locale: Locale }) {
       {groups.map((group) => (
         <div
           key={group.label.en}
-          className="rounded-3xl border border-black/10 p-5"
+          className="rounded-3xl border border-black/10 p-3 md:p-5"
         >
-          <h3 className="mb-5 text-sm font-medium">{group.label[locale]}</h3>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+          <h3 className="mb-3 text-sm font-medium">{group.label[locale]}</h3>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:gap-x-6 md:gap-y-4">
             {ORGS.filter((org) => group.names.includes(org.name)).map((org) => (
               <div
                 key={org.name}

@@ -38,6 +38,27 @@ export function FloatingDock({ onSearch, onOpenContact, locale = "en" }: Floatin
   const { muted, toggleMute, playTick } = useSound();
 
   useFocusTrap(menuOpen, menuRef);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = header.current;
+    if (!bar || menuOpen) return;
+    let last = window.scrollY;
+    let delta = 0;
+    function scroll() {
+      const y = Math.max(0, window.scrollY);
+      const dy = y - last;
+      last = y;
+      if (delta * dy < 0) delta = 0;
+      delta += dy;
+      if (y < 76 || delta < -12) bar?.removeAttribute("data-away");
+      else if (delta > 36) bar?.setAttribute("data-away", "");
+    }
+    window.addEventListener("scroll", scroll, {passive: true});
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      bar.removeAttribute("data-away");
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -51,7 +72,7 @@ export function FloatingDock({ onSearch, onOpenContact, locale = "en" }: Floatin
     <>
       <motion.div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-[#527387]" style={{ scaleX: scrollYProgress }} />
       {/* Minimal icon-only frosted glass pill dock */}
-      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+      <header ref={header} className="site-dock pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
         <div
           className="pointer-events-auto inline-flex items-center gap-0.5 rounded-full border border-black/[0.06] bg-white/85 px-1.5 py-1 shadow-[0_8px_28px_-10px_rgba(0,0,0,0.14)] backdrop-blur-xl"
           role="navigation"

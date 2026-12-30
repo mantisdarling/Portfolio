@@ -18,22 +18,25 @@ export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
   const projects = caseStudies(locale);
   const copy = LOCALE_COPY[locale].workSection;
   const { playTick } = useSound();
+  const [paused, setPaused] = useState(false);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || paused) return;
 
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % projects.length);
     }, 4500);
     return () => window.clearInterval(id);
-  }, [index, reduced, projects.length]);
+  }, [index, reduced, paused, projects.length]);
 
   const prev = () => {
+    setPaused(true);
     playTick();
     setIndex((i) => (i - 1 + projects.length) % projects.length);
   };
   const next = () => {
+    setPaused(true);
     playTick();
     setIndex((i) => (i + 1) % projects.length);
   };
@@ -62,6 +65,7 @@ export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
 
         {/* Center active glass tile with subtle #c6c6c0 corner brackets */}
         <Link
+          onFocus={() => setPaused(true)} onPointerEnter={() => setPaused(true)}
           href={localizeHref(`/projects/${active.slug}`, locale)}
           className="group relative flex w-full max-w-md flex-col items-center justify-between overflow-hidden rounded-[2rem] border border-black/[0.08] bg-white p-7 text-center shadow-[0_24px_60px_-28px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:-translate-y-1 sm:p-9"
         >
@@ -87,7 +91,7 @@ export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
           {active.image && (
             <div className="mat relative z-10 mt-5 aspect-[16/10] w-full bg-[#f5f5f2]">
               <Image
-                src={active.image}
+                key={active.slug} src={active.image}
                 alt={`${active.title} live preview`}
                 fill
                 loading="lazy"

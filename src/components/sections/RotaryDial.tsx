@@ -146,13 +146,13 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
     <section
       ref={wrapperRef}
       id="dial"
-      className={reduced ? "relative h-[100svh] bg-white" : "relative h-[255svh] bg-white md:h-[320svh]"}
+      className={reduced ? "relative h-[max(36rem,78svh,min(100vw,48rem))] md:h-[100svh] bg-white" : "relative h-[225svh] bg-white md:h-[320svh]"}
       aria-label="Select research, ventures and client work"
     >
       <a href="#after-dial" className="absolute left-3 top-3 z-30 rounded-full bg-white px-3 py-2 text-xs shadow-sm">
         {{ en: "Skip dial ↓", hi: "आगे बढ़ें ↓", ru: "Пропустить ↓" }[locale]}
       </a>
-      <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:40px] max-md:[--clearance:30px] max-md:[--radius:min(39cqw,50cqw_-_47px,max(120px,29svh))] max-md:[--rim:clamp(118px,calc(50svh_-_44cqw_-_48px),22svh)] md:[--rim:clamp(134px,12.5svh,148px)]">
+      <div ref={stageRef} className="sticky top-0 h-[max(36rem,78svh,min(100vw,48rem))] md:h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:40px] max-md:[--clearance:30px] max-md:[--radius:min(39cqw,50cqw_-_47px,max(120px,29svh))] max-md:[--rim:clamp(118px,calc(50svh_-_44cqw_-_48px),18svh)] md:[--rim:clamp(134px,12.5svh,148px)]">
         <div
           ref={wheelRef}
           role="slider"
@@ -268,14 +268,8 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                 const visible = idx === activeIdx;
                 const cover = ["IIT Madras", "UT Austin", "Rubin Observatory", "MultiGP FPV"].includes(org.name);
                 return (
-                  <motion.div
-                    key={org.name}
-                    aria-hidden={!visible}
-                    initial={false}
-                    animate={{ opacity: visible ? 1 : 0 }}
-                    transition={{ duration: 0.26, ease: [0.22, 0.65, 0.28, 1] }}
-                    className="absolute inset-0"
-                  >
+                  <div key={org.name} aria-hidden={!visible}
+                    className={visible ? "dial-frame absolute inset-0" : "invisible absolute inset-0"}>
                     {org.image ? (
                       <Image
                         src={org.image}
@@ -287,7 +281,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                     ) : (
                       <div className="grid h-full place-items-center">{org.name}</div>
                     )}
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
@@ -309,7 +303,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
             <h3 className="mt-1.5 text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold tracking-[-0.03em] text-[#161615]">
               {active.name}
             </h3>
-            <p className="mt-1 text-[12px] text-[#686864]">{active.role}</p>
+            <p className="mt-1 text-[13px] text-[#686864]">{active.role}</p>
           </div>
         </div>
       </div>
