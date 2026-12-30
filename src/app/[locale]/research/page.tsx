@@ -1,3 +1,4 @@
+import { PageSchema } from "@/lib/PageSchema";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { ResearchPageView } from "@/components/pages/ResearchPageView";
@@ -15,7 +16,12 @@ export default async function LocalizedResearchPage({
   const { locale } = await params;
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
-  return <ResearchPageView locale={normalized} />;
+  return (
+    <>
+      <PageSchema path="/research" locale={normalized} />
+      <ResearchPageView locale={normalized} />
+    </>
+  );
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {

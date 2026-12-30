@@ -1,3 +1,4 @@
+import { PageSchema } from "@/lib/PageSchema";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { ProjectDetailView } from "@/components/pages/ProjectDetailView";
@@ -18,7 +19,12 @@ export default async function LocalizedProjectDetailPage({
   const { locale, slug } = await params;
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
-  return <ProjectDetailView slug={slug} locale={normalized} />;
+  return (
+    <>
+      <PageSchema path={"/projects/" + slug} locale={normalized} />
+      <ProjectDetailView slug={slug} locale={normalized} />
+    </>
+  );
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {

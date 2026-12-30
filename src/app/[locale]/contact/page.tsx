@@ -1,3 +1,4 @@
+import { PageSchema } from "@/lib/PageSchema";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { ContactPageView } from "@/components/pages/ContactPageView";
@@ -15,7 +16,12 @@ export default async function LocalizedContactPage({
   const { locale } = await params;
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
-  return <ContactPageView locale={normalized} />;
+  return (
+    <>
+      <PageSchema path="/contact" locale={normalized} />
+      <ContactPageView locale={normalized} />
+    </>
+  );
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {

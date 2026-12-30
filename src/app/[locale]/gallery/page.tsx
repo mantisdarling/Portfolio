@@ -1,3 +1,4 @@
+import { PageSchema } from "@/lib/PageSchema";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { GalleryPageView } from "@/components/pages/GalleryPageView";
@@ -15,7 +16,12 @@ export default async function LocalizedGalleryPage({
   const { locale } = await params;
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
-  return <GalleryPageView locale={normalized} />;
+  return (
+    <>
+      <PageSchema path="/gallery" locale={normalized} />
+      <GalleryPageView locale={normalized} />
+    </>
+  );
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {

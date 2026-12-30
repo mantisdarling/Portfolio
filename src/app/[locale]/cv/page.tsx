@@ -1,3 +1,4 @@
+import { PageSchema } from "@/lib/PageSchema";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { CvPageView } from "@/components/pages/CvPageView";
@@ -15,7 +16,12 @@ export default async function LocalizedCvPage({
   const { locale } = await params;
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
-  return <CvPageView locale={normalized} />;
+  return (
+    <>
+      <PageSchema path="/cv" locale={normalized} />
+      <CvPageView locale={normalized} />
+    </>
+  );
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {

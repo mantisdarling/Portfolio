@@ -1,10 +1,40 @@
 import { LOCALE_COPY, type Locale } from "@/data/locales";
-import { SITE } from "@/data/portfolio";
+import { caseStudies } from "@/data/caseStudies";
+import { FIELD_NOTES, GALLERY_ITEMS, SITE } from "@/data/portfolio";
 import { languages, pageMetadata } from "./pageMetadata";
 import { origin } from "./siteOrigin";
 
 const personId = origin + "/#person";
 const websiteId = origin + "/#website";
+// Credit is independent of the language used to display a role.
+const creatorSlugs = new Set(["neurosched", "techfest-iitb-parallax"]);
+
+function collectionItems(path: string, locale: Locale) {
+  if (path === "/work") {
+    return caseStudies(locale).map(project => ({
+      "@type": "WebPage",
+      name: project.title,
+      url: languages("/projects/" + project.slug)[locale],
+    }));
+  }
+  if (path === "/research") {
+    return FIELD_NOTES.map(note => ({
+      "@type": "CreativeWork",
+      name: note.name,
+      description: note.quote,
+      url: note.href,
+    }));
+  }
+  if (path === "/gallery") {
+    return GALLERY_ITEMS.map(item => {
+      const image = item.image ?? item.coverPhoto;
+      return image
+        ? { "@type": "ImageObject", name: item.title, contentUrl: origin + image }
+        : { "@type": "CreativeWork", name: item.title };
+    });
+  }
+  return undefined;
+}
 
 export function pageGraph(path: string, locale: Locale): Record<string, unknown>[] {
   const url = languages(path)[locale];
@@ -16,8 +46,27 @@ export function pageGraph(path: string, locale: Locale): Record<string, unknown>
     description,
     inLanguage: locale,
     isPartOf: { "@id": websiteId },
+    breadcrumb: path === "/" ? undefined : { "@id": url + "#breadcrumbs" },
   };
   const graph: Record<string, unknown>[] = [];
+  const project = caseStudies(locale).find(p => path === "/projects/" + p.slug);
+  if (path.startsWith("/projects/") && !project) return [];
+  if (path !== "/") {
+    const { dock } = LOCALE_COPY[locale];
+    const trail = [{ name: dock.home, item: languages("/")[locale] }];
+    if (project) trail.push({ name: dock.work, item: languages("/work")[locale] });
+    const label = String(title).replace(" | " + SITE.name, "");
+    trail.push({ name: project?.title ?? label, item: url });
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": url + "#breadcrumbs",
+      itemListElement: trail.map((step, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        ...step,
+      })),
+    });
+  }
   if (path === "/" && locale === "en") {
     graph.push({
       "@type": "WebSite",
@@ -44,6 +93,43 @@ export function pageGraph(path: string, locale: Locale): Record<string, unknown>
       ...page,
       "@type": path === "/about" ? "ProfilePage" : "WebPage",
       mainEntity: { "@id": personId },
+    });
+    return graph;
+  }
+
+  const items = collectionItems(path, locale);
+  if (items) {
+    graph.push({
+      ...page,
+      "@type": "CollectionPage",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: items.map((item, index) => ({
+          "@type": "ListItem", position: index + 1, item,
+        })),
+      },
+    });
+  } else if (project) {
+    const credit = { "@type": "Person", "@id": personId, name: SITE.name };
+    graph.push({
+      ...page,
+      "@type": "WebPage",
+      mainEntity: {
+        "@type": "SoftwareSourceCode",
+        "@id": origin + path + "#code",
+        name: project.title,
+        description: project.subtitle,
+        codeRepository: project.repoUrl,
+        url: project.liveUrl,
+        image: project.image && origin + project.image,
+        ...(creatorSlugs.has(project.slug) ? { creator: credit } : { contributor: credit }),
+      },
+    });
+  } else {
+    graph.push({
+      ...page,
+      "@type": path === "/contact" ? "ContactPage" : "WebPage",
+      about: { "@id": personId },
     });
   }
   return graph;
