@@ -3,11 +3,9 @@ import { caseStudies } from "@/data/caseStudies";
 import { FIELD_NOTES, GALLERY_ITEMS, SITE } from "@/data/portfolio";
 import { languages, pageMetadata } from "./pageMetadata";
 import { origin } from "./siteOrigin";
+import { personId, profiles, projectCredit } from "./identity";
 
-const personId = origin + "/#person";
 const websiteId = origin + "/#website";
-// Credit is independent of the language used to display a role.
-const creatorSlugs = new Set(["neurosched", "techfest-iitb-parallax"]);
 
 function collectionItems(path: string, locale: Locale) {
   if (path === "/work") {
@@ -87,7 +85,7 @@ export function pageGraph(path: string, locale: Locale): Record<string, unknown>
       email: "mailto:" + SITE.email,
       jobTitle: SITE.role,
       description: LOCALE_COPY[locale].hero.bio,
-      sameAs: [SITE.orcid, SITE.github, SITE.linkedin, SITE.x, SITE.bluesky, SITE.googleDev],
+      sameAs: Object.values(profiles),
     });
     graph.push({
       ...page,
@@ -122,7 +120,7 @@ export function pageGraph(path: string, locale: Locale): Record<string, unknown>
         codeRepository: project.repoUrl,
         url: project.liveUrl,
         image: project.image && origin + project.image,
-        ...(creatorSlugs.has(project.slug) ? { creator: credit } : { contributor: credit }),
+        [projectCredit(project.slug)]: credit,
       },
     });
   } else {

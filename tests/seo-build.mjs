@@ -21,12 +21,46 @@ async function get(path) {
   return response;
 }
 
+async function auditProfile(urls) {
+  const response = await get("/profile.json");
+  assert.match(response.headers.get("content-type"), /^application\/json/);
+  const profile = await response.json();
+  const projects = [...urls].filter(url => url.startsWith(origin + "/projects/"));
+  assert.deepEqual(profile.projects.map(item => item.url).sort(), projects.sort());
+  assert(profile.research.some(item => item.org === "The University of Texas at Austin"));
+  assert(profile.community.some(item => item.org.includes("VDP")));
+  assert(!profile.professionalExperience.some(item => /VDP|NASA|Rubin/.test(item.org)));
+  const hackathon = profile.projects.find(item => item.slug === "wonderbroadcast");
+  assert.equal(hackathon.credit, "contributor");
+  assert.equal(hackathon.role, "Core Contributor");
+  assert.match(hackathon.context, /hackathon/i);
+  for (const path of ["/llms.txt", "/llms-full.txt"]) {
+    const document = await get(path);
+    assert.match(document.headers.get("content-type"), /^text\/plain/);
+    const text = await document.text();
+    assert(text.startsWith("# " + profile.name));
+    assert(text.includes(profile.description));
+    assert(!text.includes("https://mantisdarling.in"));
+    assert(text.includes(origin + "/profile.json"));
+    for (const url of Object.values(profile.profiles)) assert(text.includes(url));
+    for (const url of Object.values(profile.pages)) assert(urls.has(url) && text.includes(url));
+    for (const project of profile.projects) {
+      const line = text.split("\n").find(line => line.includes("(" + project.url + ")"));
+      assert(line?.includes(project.role), "Missing credit for " + project.title);
+      if (project.context) assert(line.includes(project.context));
+      if (path === "/llms-full.txt") assert(text.includes(project.repository) && text.includes(project.demo));
+    }
+  }
+  return profile;
+}
+
 async function audit() {
   const xml = await (await get("/sitemap.xml")).text();
   const entries = html.parse(xml).querySelectorAll("url");
   const urls = new Set(entries.map(entry => entry.querySelector("loc").text));
   assert(urls.size > 0 && urls.size === entries.length, "Empty or duplicate sitemap entries");
   const linked = new Set();
+  const profile = await auditProfile(urls);
   const images = new Set();
   const titles = new Set();
   const descriptions = new Set();
@@ -51,6 +85,19 @@ async function audit() {
     assert.equal(scripts.length, 1, url);
     const graph = JSON.parse(scripts[0].rawText)["@graph"];
     const current = graph.find(node => node["@id"] === url + "#page");
+    if (pathname === "/" || pathname === "/about") {
+      const person = graph.find(node => node["@id"] === profile.id);
+      assert.equal(person.name, profile.name);
+      assert.equal(person.description, profile.description);
+      assert.deepEqual(person.sameAs, Object.values(profile.profiles));
+    }
+    const project = profile.projects.find(item => item.url === url);
+    if (project) {
+      const code = current.mainEntity;
+      assert.equal(code[project.credit]?.["@id"], profile.id);
+      assert.equal(code.codeRepository, project.repository);
+      assert.equal(code.url, project.demo);
+    }
     assert.equal(current?.url, url);
     assert.equal(current.inLanguage, attr("html", "lang"));
     assert.equal(current.name, title);
@@ -81,7 +128,7 @@ async function audit() {
   assert.match(pdf.headers.get("content-type"), /^application\/pdf/);
   assert.equal(pdf.headers.get("link"), '<' + origin + '/cv>; rel="canonical"');
   await pdf.body.cancel();
-  console.log("Verified", urls.size, "pages,", linked.size, "internal targets,", images.size, "preview images and CV canonical.");
+  console.log("Verified", urls.size, "pages,", linked.size, "internal targets,", images.size, "preview images, CV canonical and public profiles.");
 }
 
 try {
