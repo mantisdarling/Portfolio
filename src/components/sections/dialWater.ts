@@ -82,18 +82,21 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const reflectedWake = Math.sin(9 * theta + phase * 4 - 0.65 * wave);
     const rolling = 7.4 + 1.05 * reflectedWake + 2.9 * wave + 1.25 * chop + 0.44 * capillary;
 
-    // The crest steepens on the leading side and fans out behind the flow.
-    const along = distance(theta - crestPhase);
-    const front = Math.tanh(flow * 4) * Math.tanh(along / 52);
-    const spread = Math.min(168, width * 0.15) * (1 - 0.35 * front);
-    // A slower secondary wave trails the crest and catches light in its trough.
-    const trail = along + Math.tanh(flow * 4) * Math.min(108, width * 0.18);
-    const wake = Math.exp(-((trail / (spread * 0.72)) ** 2));
-    const crest = Math.exp(-((along / (spread * 0.76)) ** 2));
-    const breaking = Math.max(0, Math.abs(flow) - 0.42);
-    const current = 0.48 + 0.52 * swell;
-    const turbulence = 0.062 * capillary + 0.105 * breaking * Math.sin(71 * local + travel * 4);
-    let depth = 1.3 + current * rolling + lift * (crest * (1 + turbulence) + 0.38 * wake * (0.8 + 0.2 * chop));
+    let depth = 1.3 + (0.48 + 0.52 * swell) * rolling;
+    // Skip the breaking wave calculations when only the ambient current is visible.
+    if (lift > 0.001) {
+      // The crest steepens on the leading side and fans out behind the flow.
+      const along = distance(theta - crestPhase);
+      const front = Math.tanh(flow * 4) * Math.tanh(along / 52);
+      const spread = Math.min(168, width * 0.15) * (1 - 0.35 * front);
+      // A slower secondary wave trails the crest and catches light in its trough.
+      const trail = along + Math.tanh(flow * 4) * Math.min(108, width * 0.18);
+      const wake = Math.exp(-((trail / (spread * 0.72)) ** 2));
+      const crest = Math.exp(-((along / (spread * 0.76)) ** 2));
+      const breaking = Math.max(0, Math.abs(flow) - 0.42);
+      const turbulence = 0.062 * capillary + 0.105 * breaking * Math.sin(71 * local + travel * 4);
+      depth += lift * (crest * (1 + turbulence) + 0.38 * wake * (0.8 + 0.2 * chop));
+    }
     for (const ripple of ripples) {
       const offset = Math.abs(distance(theta - ripple.angle)) - ripple.age * 145;
       if (Math.abs(offset) < 32) {

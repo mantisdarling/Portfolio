@@ -317,7 +317,7 @@ html:has(dialog[open]) {overflow:hidden}
   #dial .dial-preview > [aria-hidden] { display: none; }
   #dial .dial-info { margin: 0; width: min(56vw, 22rem); }
   #dial h3 { width: auto; flex: 1; font-size: clamp(1rem, 3vw, 1.5rem); }
-  #dial [role=slider] { width: max(150vw, 1200px); height: max(150vw, 1200px); }
+  #dial [data-wheel] { width: max(150vw, 1200px); height: max(150vw, 1200px); }
 }
 @media (max-width: 500px) and (max-height: 500px), (max-height: 359px) {
   #dial .dial-content { top: 165px; }
@@ -371,3 +371,21 @@ html[data-full-motion] .intro-lens:active svg > g { rotate: 22deg; }
   }
   .case-facts > div { border: 0; }
 }
+
+@media screen and (max-width: 767px) {
+  .cv-sheet { padding: 1.25rem; overflow-wrap: anywhere; }
+  .cv-sheet :is(p,ul) { font-size: .9rem; line-height: 1.55; }
+  .cv-sheet :is(h2,span) { font-size: .78rem; }
+  .site-dock { top: .5rem; }
+  #dial .sticky { --rim: max(128px, min(18svh, 164px)); }
+}
+@media screen and (max-width: 767px) and (max-height: 650px) {
+  #dial .sticky { --rim: 128px; }
+}
+.site-dock :focus-visible, #dial :focus-visible, #after-dial summary:focus-visible {
+  outline: 2px solid #29607d;
+  outline-offset: 2px;
+}
+html[data-reduced] .site-dock { transition: none; }
+#dial .dial-info > p { color: #515551; }
+#dial .dial-info > p:last-child { font-size: .875rem; }

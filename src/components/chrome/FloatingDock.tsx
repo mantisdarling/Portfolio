@@ -50,8 +50,8 @@ export function FloatingDock({ onSearch, onOpenContact, locale = "en" }: Floatin
       last = y;
       if (delta * dy < 0) delta = 0;
       delta += dy;
-      if (y < 76 || delta < -12) bar?.removeAttribute("data-away");
-      else if (delta > 36) bar?.setAttribute("data-away", "");
+      if (y < 76 || delta < -12) bar?.toggleAttribute("data-away", false);
+      else if (delta > 36) bar?.toggleAttribute("data-away", true);
     }
     window.addEventListener("scroll", scroll, {passive: true});
     return () => {
@@ -81,7 +81,7 @@ export function FloatingDock({ onSearch, onOpenContact, locale = "en" }: Floatin
           <Link
             href={localizeHref("/", locale)}
             aria-label={copy.home}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
+            className="inline-flex size-10 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
           >
             <Home size={14} strokeWidth={1.9} />
           </Link>
@@ -92,7 +92,7 @@ export function FloatingDock({ onSearch, onOpenContact, locale = "en" }: Floatin
             aria-pressed={!muted}
             aria-label="Guide audio"
             title={muted ? "Enable subtle UI & mascot sounds" : "Mute UI sounds"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
+            className="inline-flex size-10 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
           >
             {muted ? (
               <VolumeX size={14} strokeWidth={1.9} />
@@ -110,7 +110,7 @@ export function FloatingDock({ onSearch, onOpenContact, locale = "en" }: Floatin
             aria-expanded={menuOpen}
             aria-controls="site-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
+            className="inline-flex size-10 items-center justify-center rounded-full text-[#161615] transition-colors hover:bg-[#efefeb]"
           >
             {menuOpen ? (
               <X size={14} strokeWidth={1.9} />

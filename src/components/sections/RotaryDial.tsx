@@ -155,16 +155,20 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
       <div ref={stageRef} className="sticky top-0 h-[max(36rem,78svh,min(100vw,48rem))] md:h-[max(40rem,100svh)] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:40px] max-md:[--clearance:30px] max-md:[--radius:min(39cqw,50cqw_-_47px,max(110px,27svh),218px)] max-md:[--rim:clamp(118px,calc(50svh_-_44cqw_-_48px),min(18svh,164px))] md:[--rim:clamp(134px,12.5svh,148px)]">
         <div
           ref={wheelRef}
-          role="slider"
-          tabIndex={0}
-          aria-label={copy.selectLabel}
-          aria-valuemin={1}
-          aria-valuemax={DIAL_ORGS.length}
-          aria-valuenow={activeIdx + 1}
-          aria-valuetext={active.name}
+          data-wheel=""
           // Keep the rotation origin at the true center and leave room for spray above the rim.
           className="absolute left-1/2 top-[var(--rim)] size-[calc(2*var(--radius))] md:size-[clamp(1200px,140vw,1480px)] -translate-x-1/2 [clip-path:inset(-112px_-112px_50%)] bg-[#f5f5f2] cursor-grab touch-pan-y select-none rounded-full focus-visible:outline-2 focus-visible:outline-[#6e8998] active:cursor-grabbing"
         >
+          <div
+            role="slider"
+            tabIndex={0}
+            aria-label={copy.selectLabel}
+            aria-valuemin={1}
+            aria-valuemax={DIAL_ORGS.length}
+            aria-valuenow={activeIdx + 1}
+            aria-valuetext={active.name}
+            className="pointer-events-none absolute left-1/2 -top-4 z-10 size-8 -translate-x-1/2 rounded-full"
+          />
           <canvas
             ref={canvasRef}
             aria-hidden="true"

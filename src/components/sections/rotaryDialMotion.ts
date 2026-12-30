@@ -149,7 +149,7 @@ export function mountRotaryDial({
     pointer = { id: event.pointerId, theta, time: event.timeStamp };
     draggedSpeed = speed = 0;
     lastScroll = -Infinity;
-    wheel.focus({ preventScroll: true });
+    wheel.querySelector<HTMLElement>('[role="slider"]')?.focus({ preventScroll: true });
     wheel.setPointerCapture(event.pointerId);
   }
 

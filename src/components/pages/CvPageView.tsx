@@ -47,7 +47,7 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
         </button>
       </div>
 
-      <article className="mx-auto max-w-[820px] rounded-2xl border border-black/[0.08] bg-white p-8 shadow-sm sm:p-12 print:max-w-none print:rounded-none print:border-0 print:p-6 print:shadow-none">
+      <article className="cv-sheet mx-auto max-w-[820px] rounded-2xl border border-black/[0.08] bg-white p-8 shadow-sm sm:p-12 print:max-w-none print:rounded-none print:border-0 print:p-6 print:shadow-none">
         <header className="border-b border-[#ebebe7] pb-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#161615]">
