@@ -219,8 +219,10 @@ export function ChromeMascot() {
     if (prefersReduced) return;
 
     const onMove = (e: MouseEvent) => {
-      const x = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
-      const y = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+      const rect = moverRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const x = Math.tanh((e.clientX-rect.left-rect.width/2)/170);
+      const y = Math.tanh((e.clientY-rect.top-rect.height/2)/170);
       setGaze({ x, y });
     };
     window.addEventListener("mousemove", onMove, { passive: true });
@@ -260,6 +262,21 @@ export function ChromeMascot() {
     let currentY = window.innerHeight / 2 - 70;
     let currentSize = 140;
     let initialized = false;
+    const shell = mover.querySelector("button");
+    let lastY = window.scrollY;
+    let lastTime = performance.now();
+    let lastSplash = -Infinity;
+    let returning = false;
+    try {
+      returning = localStorage.getItem("darling-seen") === "yes" && !sessionStorage.getItem("darling-session");
+      localStorage.setItem("darling-seen","yes");
+      sessionStorage.setItem("darling-session","yes");
+    } catch {}
+    function react(frames: Keyframe[], duration:number) {
+      if (!shell || document.documentElement.hasAttribute("data-reduced")) return;
+      shell.animate(frames,{duration,easing:"cubic-bezier(.2,.68,.25,1)"});
+    }
+    react([{transform:"translateY(22%) scale(.15,.06)"},{transform:"translateY(-3%) scale(.94,1.09)",offset:.6},{transform:"none"}],930);
     let rafId = 0;
 
     const pickTargetAnchor = (): HTMLElement | null => {
@@ -295,7 +312,17 @@ export function ChromeMascot() {
         const targetY = rect.top;
         const targetId = target.dataset.buddySeatAnchor || "hero";
 
+        const now = performance.now();
+        const velocity = (window.scrollY-lastY)/Math.max(8,now-lastTime);
+        lastTime = now;
+        lastY = window.scrollY;
+        if (targetId === "dial" && Math.abs(velocity)>1.1 && now-lastSplash>960) {
+          lastSplash=now;
+          const lean = 14*Math.sign(velocity);
+          react([{transform:"none"},{transform:"rotate("+lean+"deg) scale(1.09,.91)"},{transform:"rotate("+(-lean)+"deg)"},{transform:"rotate(5deg)"},{transform:"none"}],520);
+        }
         if (targetId !== activeIdRef.current) {
+          if(targetId === "cta") react([0,-14,12,-9,6,0].map(deg=>({transform:"rotate("+deg+"deg) translateY("+(-Math.abs(deg)/2)+"%)"})),1100);
           activeIdRef.current = targetId;
           window.dispatchEvent(
             new CustomEvent("buddy:seat-change", { detail: { id: targetId } }),
@@ -317,7 +344,7 @@ export function ChromeMascot() {
         mover.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
         mover.style.width = `${currentSize.toFixed(1)}px`;
         mover.style.height = `${currentSize.toFixed(1)}px`;
-        const flying = Math.hypot(targetX - currentX, targetY - currentY) > 42;
+        const flying = Math.hypot(targetX - currentX, targetY - currentY) > 24 || targetY + targetSize < 0 || targetY > window.innerHeight;
         mover.style.opacity = flying ? "0" : "1";
         mover.style.visibility = flying ? "hidden" : "visible";
       }
@@ -327,7 +354,7 @@ export function ChromeMascot() {
 
     // Trigger initial seat activation
     window.dispatchEvent(
-      new CustomEvent("buddy:seat-change", { detail: { id: "hero" } }),
+      new CustomEvent("buddy:seat-change", { detail: { id: "hero", quip: returning ? ({en:"Welcome back. Where shall we pick up?", hi:"फिर स्वागत है। कहाँ से शुरू करें?", ru:"С возвращением! Продолжим?"} as Record<string,string>)[document.documentElement.lang] : undefined } }),
     );
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
