@@ -1,0 +1,29 @@
+.entry {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  white-space: nowrap;
+  color: #161615;
+  opacity: .55;
+  transition: color .2s ease, opacity .2s ease;
+}
+
+.mark {
+  flex-shrink: 0;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: var(--brand);
+  filter: brightness(0) opacity(.91);
+  transition: filter .2s ease;
+}
+
+/* Keep small type legible even for lime, gold and cyan marks. */
+.entry:is(:hover, :active) {
+  color: color-mix(in srgb, var(--brand) 73%, #161615);
+  opacity: 1;
+}
+
+.entry:is(:hover, :active) .mark {
+  filter: none;
+}

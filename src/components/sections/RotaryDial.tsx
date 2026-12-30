@@ -262,13 +262,10 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                 const visible = idx === activeIdx;
                 const cover = ["IIT Madras", "UT Austin", "Rubin Observatory", "MultiGP FPV"].includes(org.name);
                 return (
-                  <motion.div
+                  <div
                     key={org.name}
                     aria-hidden={!visible}
-                    initial={false}
-                    animate={{ opacity: visible ? 1 : 0 }}
-                    transition={{ duration: 0.26, ease: [0.22, 0.65, 0.28, 1] }}
-                    className="absolute inset-0"
+                    className="dial-photo absolute inset-0"
                   >
                     {org.image ? (
                       <Image
@@ -281,7 +278,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                     ) : (
                       <div className="grid h-full place-items-center">{org.name}</div>
                     )}
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>

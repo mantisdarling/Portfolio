@@ -193,3 +193,24 @@ body {
     animation: none;
   }
 }
+
+.dial-photo[aria-hidden="true"] { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .dial-photo {
+    transition: opacity 220ms cubic-bezier(.16,1,.3,1),
+                transform 220ms cubic-bezier(.16,1,.3,1),
+                filter 220ms ease-out;
+  }
+  .dial-photo[aria-hidden="true"] {
+    transform: scale(1.04);
+    filter: blur(6px);
+  }
+  .dial-photo[aria-hidden="false"] {
+    z-index: 1;
+    animation: dial-focus 220ms cubic-bezier(.16,1,.3,1);
+  }
+  @keyframes dial-focus {
+    from { transform: scale(.94); filter: blur(7px); }
+    to { transform: scale(1); filter: blur(0); }
+  }
+}
