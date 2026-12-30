@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { SceneVideo } from "@/components/ui/SceneVideo";
+
 import { SITE } from "@/data/portfolio";
 
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
@@ -11,46 +11,47 @@ interface FooterMeadowProps {
   locale?: Locale;
 }
 
-export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps) {
+export function FooterMeadow({
+  onOpenPalette,
+  locale = "en",
+}: FooterMeadowProps) {
   const copy = LOCALE_COPY[locale].footer;
   return (
-    <footer className="relative overflow-hidden border-t border-black/[0.06] bg-[#141714] py-11 sm:py-12">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <SceneVideo name="footer-meadow" className="absolute inset-0 h-full w-full object-cover brightness-75" />
-        {/* Even dark-frosted fading veil across the whole scenery */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.14) 0%, rgba(18,22,18,0.44) 55%, rgba(10,12,10,0.68) 100%)",
-          }}
-        />
-        {/* Soft luminous white glow kissing the edges */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(12,14,12,0.18) 38%, rgba(8,10,8,0.42) 100%)",
-          }}
-        />
-      </div>
-
+    <footer className="relative bg-[#101919] py-8">
       {/* Clean minimal footer row matching the previous layout */}
       <div className="wrap relative z-10 flex flex-wrap items-center justify-between gap-4 text-[13px] text-white/90">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
           <span className="font-medium text-white">© 2026 {SITE.name}</span>
-          <Link href={localizeHref("/about", locale)} className="transition-colors hover:text-white">
+          <Link
+            href={localizeHref("/about", locale)}
+            className="transition-colors hover:text-white"
+          >
             {copy.about}
           </Link>
-          <Link href={localizeHref("/research", locale)} className="transition-colors hover:text-white">
+          <Link
+            href={localizeHref("/research", locale)}
+            className="transition-colors hover:text-white"
+          >
             {copy.research}
           </Link>
-          <Link href={localizeHref("/contact", locale)} className="transition-colors hover:text-white">
+          <Link
+            href={localizeHref("/contact", locale)}
+            className="transition-colors hover:text-white"
+          >
             {copy.contact}
           </Link>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="#portfolio-top"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/50 text-xl hover:bg-white hover:text-black"
+            aria-label={
+              { en: "Back to top", hi: "शीर्ष पर जाएँ", ru: "Наверх" }[locale]
+            }
+          >
+            ↑
+          </a>
           <a
             href={SITE.github}
             target="_blank"

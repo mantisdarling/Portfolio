@@ -86,23 +86,48 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
-      <FloatingDock locale={locale} onOpenContact={() => setContactOpen(true)} onSearch={() => setPaletteOpen(true)} />
+      <FloatingDock
+        locale={locale}
+        onOpenContact={() => setContactOpen(true)}
+        onSearch={() => setPaletteOpen(true)}
+      />
 
-      <main>
-        <section className="wrap first-view" data-mascot-seat="hero"
-          onPointerMove={event=>{
-            if(event.pointerType!=="mouse")return;
-            const box=event.currentTarget.getBoundingClientRect();
-            event.currentTarget.style.setProperty("--light-x",((event.clientX-box.left)/box.width*100)+"%");
-            event.currentTarget.style.setProperty("--light-y",((event.clientY-box.top)/box.height*100)+"%");
-          }}>
+      <main id="portfolio-top" tabIndex={-1}>
+        <section
+          className="wrap first-view"
+          data-mascot-seat="hero"
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse") return;
+            const box = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty(
+              "--light-x",
+              ((event.clientX - box.left) / box.width) * 100 + "%",
+            );
+            event.currentTarget.style.setProperty(
+              "--light-y",
+              ((event.clientY - box.top) / box.height) * 100 + "%",
+            );
+          }}
+        >
           <div className="intro-copy">
             <div className="mb-6 flex items-center gap-3 font-mono text-xs tracking-wide">
-              <Image src="/images/portrait.png" alt={SITE.name} width={44} height={44} className="size-11 rounded-full object-cover object-top grayscale" priority />
+              <Image
+                src="/images/portrait.png"
+                alt={SITE.name}
+                width={44}
+                height={44}
+                className="size-11 rounded-full object-cover object-top grayscale"
+                priority
+              />
               {SITE.brand} <span aria-hidden="true">/</span> {SITE.location}
             </div>
-            <h1 className="intro-title">{copy.hero.greeting}<span>{copy.hero.roleLine}</span></h1>
-            <p className="mt-6 max-w-[54ch] text-[15px] leading-relaxed text-[#414949]">{copy.hero.bio}</p>
+            <h1 className="intro-title">
+              {copy.hero.greeting}
+              <span>{copy.hero.roleLine}</span>
+            </h1>
+            <p className="mt-6 max-w-[54ch] text-[15px] leading-relaxed text-[#414949]">
+              {copy.hero.bio}
+            </p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <MetalButton onClick={() => setContactOpen(true)}>
                 {copy.hero.contactCta}
@@ -117,15 +142,33 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           <div className="intro-lens">
-            <svg viewBox="0 0 500 500" aria-hidden="true" className="absolute inset-0 size-full">
+            <svg
+              viewBox="0 0 500 500"
+              aria-hidden="true"
+              className="absolute inset-0 size-full"
+            >
               <g fill="none" stroke="#638899">
-                {Array.from({length:26},(_,i)=><ellipse key={i} cx="250" cy="250"
-                  rx={226-i*2.9} ry={151-i*1.7} transform={`rotate(${i*5-40} 250 250)`}
-                  strokeWidth={i%5 ? .7 : 1.25} opacity={.22+i*.009} />)}
+                {Array.from({ length: 26 }, (_, i) => (
+                  <ellipse
+                    key={i}
+                    cx="250"
+                    cy="250"
+                    rx={226 - i * 2.9}
+                    ry={151 - i * 1.7}
+                    transform={`rotate(${i * 5 - 40} 250 250)`}
+                    strokeWidth={i % 5 ? 0.7 : 1.25}
+                    opacity={0.22 + i * 0.009}
+                  />
+                ))}
               </g>
             </svg>
-            <BuddySeat id="hero" size={175} align="stack" line={copy.hero.darlingIntro}
-              textClassName="font-darling max-w-[28ch] text-center text-[11px] leading-relaxed text-[#28434c]"/>
+            <BuddySeat
+              id="hero"
+              size={175}
+              align="stack"
+              line={copy.hero.darlingIntro}
+              textClassName="font-darling max-w-[28ch] text-center text-[11px] leading-relaxed text-[#28434c]"
+            />
           </div>
           <div className="intro-facts">
             <a
@@ -142,7 +185,10 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                   {copy.hero.featuredTitle}
                 </p>
               </div>
-              <ArrowUpRight size={16} className="mt-0.5 shrink-0 text-[#686864]" />
+              <ArrowUpRight
+                size={16}
+                className="mt-0.5 shrink-0 text-[#686864]"
+              />
             </a>
 
             <div className="intro-stats">
@@ -171,8 +217,6 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               className="mb-8"
             />
 
-
-
             <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
               <span>{copy.workSection.pill}</span>
             </div>
@@ -192,7 +236,10 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 02: Scroll-scrubbed statement */}
-        <section className="moment flex md:min-h-[55svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
+        <section
+          className="moment flex md:min-h-[55svh] flex-col items-center justify-center bg-white"
+          data-mascot-seat="statement"
+        >
           <div className="wrap flex flex-col items-center gap-10">
             <ScrubStatement text={copy.statementSection.statement} />
 
@@ -231,7 +278,12 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         <RotaryDial locale={locale} />
 
         {/* Section 05: Organizations wall */}
-        <section id="after-dial" tabIndex={-1} className="moment border-t border-[#ebebe7]" data-mascot-seat="orgs">
+        <section
+          id="after-dial"
+          tabIndex={-1}
+          className="moment border-t border-[#ebebe7]"
+          data-mascot-seat="orgs"
+        >
           <div className="wrap flex flex-col items-center text-center">
             {/* Buddy seat above the logo wall */}
             <BuddySeat
@@ -251,7 +303,10 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 06: Recognition and notes */}
-        <section className="moment border-t border-[#ebebe7]" data-mascot-seat="notes">
+        <section
+          className="moment border-t border-[#ebebe7]"
+          data-mascot-seat="notes"
+        >
           <div className="wrap flex flex-col items-center">
             <BuddySeat
               id="notes"
@@ -273,10 +328,18 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 className="hidden h-56 w-40 shrink-0 flex-col justify-between rounded-[1.75rem] border border-black/[0.05] bg-[#f5f5f2]/75 p-5 text-left opacity-50 blur-[1.5px] transition-all duration-300 hover:opacity-80 hover:blur-0 lg:flex"
               >
                 <span className="font-mono text-[10px] text-[#686864]">
-                  {FIELD_NOTES[(noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length]?.project}
+                  {
+                    FIELD_NOTES[
+                      (noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length
+                    ]?.project
+                  }
                 </span>
                 <p className="line-clamp-4 text-[12px] leading-snug text-[#161615]">
-                  {FIELD_NOTES[(noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length]?.name}
+                  {
+                    FIELD_NOTES[
+                      (noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length
+                    ]?.name
+                  }
                 </p>
               </button>
 
@@ -312,7 +375,9 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                   <p className="text-[14px] font-medium text-[#161615]">
                     {activeNote.name}
                   </p>
-                  <p className="text-[12px] text-[#686864]">{activeNote.role}</p>
+                  <p className="text-[12px] text-[#686864]">
+                    {activeNote.role}
+                  </p>
                   {activeNote.href && (
                     <a
                       href={activeNote.href}
@@ -367,7 +432,10 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 07: Explore grid */}
-        <section className="moment border-t border-[#ebebe7]" data-mascot-seat="explore">
+        <section
+          className="moment border-t border-[#ebebe7]"
+          data-mascot-seat="explore"
+        >
           <div className="wrap">
             <div className="flex flex-col items-center text-center">
               <BuddySeat
@@ -446,19 +514,30 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 08: Closing CTA */}
-        <ClosingCta locale={locale} onOpenContact={() => setContactOpen(true)} />
+        <ClosingCta
+          locale={locale}
+          onOpenContact={() => setContactOpen(true)}
+        />
       </main>
 
       {/* Footer */}
-      <FooterMeadow locale={locale} onOpenPalette={() => setPaletteOpen(true)} />
+      <FooterMeadow
+        locale={locale}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
 
       <ChromeMascot />
-      <CommandPalette locale={locale}
+      <CommandPalette
+        locale={locale}
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         onOpenContact={() => setContactOpen(true)}
       />
-      <ContactModal locale={locale} open={contactOpen} onClose={() => setContactOpen(false)} />
+      <ContactModal
+        locale={locale}
+        open={contactOpen}
+        onClose={() => setContactOpen(false)}
+      />
     </div>
   );
 }

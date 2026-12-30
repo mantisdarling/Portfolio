@@ -38,7 +38,7 @@ function ScrollMinecraftWord({
   return (
     <motion.span
       style={{ opacity, y }}
-      className="mr-[0.26em] inline-block text-[#161615]"
+      className="mr-[0.26em] inline-block text-inherit"
     >
       {word}
     </motion.span>
@@ -130,7 +130,7 @@ export function BuddySeat({
                 key={`${word}-${idx}`}
                 className={`mr-[0.26em] inline-block transition-all duration-300 ease-out ${
                   isShown
-                    ? "translate-y-0 text-[#161615] opacity-100"
+                    ? "translate-y-0 text-inherit opacity-100"
                     : "translate-y-1 text-[#c6c6c0] opacity-35"
                 }`}
               >
