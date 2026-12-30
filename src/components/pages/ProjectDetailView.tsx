@@ -1,3 +1,4 @@
+import { ProjectLab } from "@/components/sections/ProjectLab";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +8,6 @@ import { ArchitectureTelemetryPanel } from "@/components/sections/ArchitectureTe
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
 import { caseStudies } from "@/data/caseStudies";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
-
 
 export function ProjectDetailView({
   slug,
@@ -101,6 +101,7 @@ export function ProjectDetailView({
           ))}
         </div>
 
+        <ProjectLab slug={slug} locale={locale} />
         <div className="mt-14 grid gap-12 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-7">
             <section className="space-y-2.5">
@@ -120,7 +121,13 @@ export function ProjectDetailView({
               </p>
             </section>
             <section className="space-y-2.5">
-              <h2 className="text-[13px] font-medium text-[#686864]">{{en:"Design lesson",hi:"डिज़ाइन से सीख",ru:"Вывод"}[locale]}</h2>
+              <h2 className="text-[13px] font-medium text-[#686864]">
+                {
+                  { en: "Design lesson", hi: "डिज़ाइन से सीख", ru: "Вывод" }[
+                    locale
+                  ]
+                }
+              </h2>
               <p className="leading-relaxed">{project.takeaway}</p>
             </section>
           </div>
@@ -174,7 +181,9 @@ export function ProjectDetailView({
                 <h3 className="mt-2 text-lg font-medium text-[#161615]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-[13px] text-[#686864]">{item.subtitle}</p>
+                <p className="mt-1 text-[13px] text-[#686864]">
+                  {item.subtitle}
+                </p>
               </Link>
             ))}
           </div>
