@@ -1,3 +1,4 @@
+import { PageSchema } from "@/lib/PageSchema";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { PortfolioHome } from "@/components/sections/PortfolioHome";
@@ -19,7 +20,12 @@ export default async function LocalizedHomePage({
     notFound();
   }
 
-  return <PortfolioHome locale={normalized} />;
+  return (
+    <>
+      <PageSchema path="/" locale={normalized} />
+      <PortfolioHome locale={normalized} />
+    </>
+  );
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {

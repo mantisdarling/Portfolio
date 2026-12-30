@@ -1,3 +1,4 @@
+import { PageSchema } from "@/lib/PageSchema";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { AboutPageView } from "@/components/pages/AboutPageView";
@@ -15,7 +16,12 @@ export default async function LocalizedAboutPage({
   const { locale } = await params;
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
-  return <AboutPageView locale={normalized} />;
+  return (
+    <>
+      <PageSchema path="/about" locale={normalized} />
+      <AboutPageView locale={normalized} />
+    </>
+  );
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
