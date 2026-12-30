@@ -89,52 +89,21 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
       <FloatingDock locale={locale} onOpenContact={() => setContactOpen(true)} onSearch={() => setPaletteOpen(true)} />
 
       <main>
-        {/* Hero */}
-        <section className="wrap grid grid-cols-1 gap-6 pb-10 pt-24 md:min-h-[88svh] md:grid-cols-[1fr_auto] md:grid-rows-[auto_1fr_auto] md:gap-8 md:pt-28">
-          {/* Top-left: circular portrait + greeting */}
-          <div className="flex items-start gap-4" data-mascot-seat="hero">
-            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-black/[0.06] bg-[#efefeb]">
-              <Image
-                src="/images/portrait.png"
-                alt={SITE.name}
-                fill
-                sizes="48px"
-                className="object-cover object-top grayscale"
-                priority
-              />
+        <section className="wrap first-view" data-mascot-seat="hero"
+          onPointerMove={event=>{
+            if(event.pointerType!=="mouse")return;
+            const box=event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty("--light-x",((event.clientX-box.left)/box.width*100)+"%");
+            event.currentTarget.style.setProperty("--light-y",((event.clientY-box.top)/box.height*100)+"%");
+          }}>
+          <div className="intro-copy">
+            <div className="mb-6 flex items-center gap-3 font-mono text-xs tracking-wide">
+              <Image src="/images/portrait.png" alt={SITE.name} width={44} height={44} className="size-11 rounded-full object-cover object-top grayscale" priority />
+              {SITE.brand} <span aria-hidden="true">/</span> {SITE.location}
             </div>
-            <div>
-              <h1 className="max-w-[30ch] text-[clamp(1.55rem,3.1vw,3rem)] font-medium leading-[1.2] tracking-[-0.022em] text-[#161615]">
-                {copy.hero.greeting}
-                <br />
-                <span className="text-[#686864]">
-                  {copy.hero.roleLine}
-                </span>
-              </h1>
-              <p className="mt-1.5 text-[12px] text-[#686864]">
-                {copy.hero.akaPrefix} {SITE.brand} · {SITE.location}
-              </p>
-            </div>
-          </div>
-
-          <div className="hidden md:block" />
-
-          {/* Middle row: Hero seat where Darling introduces himself */}
-          <div className="flex flex-col items-center justify-center py-1 md:col-span-2 md:py-4">
-            <BuddySeat
-              id="hero"
-              size={148}
-              align="stack"
-              line={copy.hero.darlingIntro}
-            />
-          </div>
-
-          {/* Bottom-left: bio + liquid-metal Contact CTA */}
-          <div className="max-w-[45ch] space-y-5 self-end max-md:row-start-2">
-            <p className="text-[14px] leading-[1.6] text-[#161615]">
-              {copy.hero.bio}
-            </p>
-            <div className="flex flex-wrap items-center gap-4">
+            <h1 className="intro-title">{copy.hero.greeting}<span>{copy.hero.roleLine}</span></h1>
+            <p className="mt-6 max-w-[54ch] text-[15px] leading-relaxed text-[#414949]">{copy.hero.bio}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-5">
               <MetalButton onClick={() => setContactOpen(true)}>
                 {copy.hero.contactCta}
               </MetalButton>
@@ -147,13 +116,23 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
             </div>
           </div>
 
-          {/* Bottom-right: feature card + tabular-nums stats */}
-          <div className="w-full space-y-4 self-end md:w-[20rem]">
+          <div className="intro-lens">
+            <svg viewBox="0 0 500 500" aria-hidden="true" className="absolute inset-0 size-full">
+              <g fill="none" stroke="#638899">
+                {Array.from({length:26},(_,i)=><ellipse key={i} cx="250" cy="250"
+                  rx={226-i*2.9} ry={151-i*1.7} transform={`rotate(${i*5-40} 250 250)`}
+                  strokeWidth={i%5 ? .7 : 1.25} opacity={.22+i*.009} />)}
+              </g>
+            </svg>
+            <BuddySeat id="hero" size={175} align="stack" line={copy.hero.darlingIntro}
+              textClassName="font-darling max-w-[28ch] text-center text-[11px] leading-relaxed text-[#28434c]"/>
+          </div>
+          <div className="intro-facts">
             <a
               href={SITE.articleUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bounce-card flex items-start justify-between gap-3 rounded-2xl p-4"
+              className="flex items-center justify-between gap-4 py-3 hover:underline underline-offset-4"
             >
               <div>
                 <p className="text-[11px] font-medium text-[#686864]">
@@ -166,7 +145,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               <ArrowUpRight size={16} className="mt-0.5 shrink-0 text-[#686864]" />
             </a>
 
-            <div className="divide-y divide-[#ebebe7] border-y border-[#ebebe7] text-[13px]">
+            <div className="intro-stats">
               {HERO_STATS.map((stat) => (
                 <div
                   key={stat.label}
