@@ -220,10 +220,10 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const x = Math.sin(theta);
     const y = -Math.cos(theta);
     const offset = radius + surface(theta) + 1.4;
-    const mass = Math.random() ** 1.45;
+    const mass = Math.random() ** (width < 768 ? 1.12 : 1.45);
     const tangent = Math.sign(flow) * (75 + strength * (106 + 90 * Math.random() - 65 * mass));
     const outward = Math.sqrt(sprayLimit / 31) * (89 + strength * (36 + Math.random() * 84 - 35 * mass));
-    const size = 1.2 + mass * (1.25 + strength * 1.65);
+    const size = 1.2 + mass * (1.25 + strength * 1.65) + (width < 768 ? 0.75 * strength : 0);
     drops.push({
       x: x * offset, y: y * offset,
       vx: -y * tangent + x * outward,
@@ -252,8 +252,10 @@ export function createDialWater(canvas: HTMLCanvasElement) {
       // Surface tension draws the spray back to the curved sheet. Gravity
       // breaks the symmetry between the ascending and descending sides.
       const distanceToCenter = Math.hypot(drop.x, drop.y);
-      const ax = -1150 * drop.x / distanceToCenter;
-      const ay = 385 - 1150 * drop.y / distanceToCenter;
+      // Let the spray hang briefly above the smaller mobile arc. The radial cap still protects labels.
+      const tension = width < 768 ? 950 : 1150;
+      const ax = -tension * drop.x / distanceToCenter;
+      const ay = 385 - tension * drop.y / distanceToCenter;
       drop.x += (drop.vx + 0.5 * ax * dt) * dt;
       drop.y += (drop.vy + 0.5 * ay * dt) * dt;
       drop.vx += ax * dt;
@@ -299,11 +301,13 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     lift += (desiredLift - lift) * -Math.expm1(-dt / (desiredLift > lift ? 0.052 : 0.35));
 
     updateDrops(dt);
-    const strength = clamp01((energy - 0.28) / 0.72);
+    // A short flick can finish before the slower body of water catches up.
+    const impact = Math.max(energy, Math.abs(input) * 0.78);
+    const strength = clamp01((impact - 0.28) / 0.72);
     // Integrate emission over time so fast flicks release a short, uneven spray.
     // Let the breaking wave shed droplets as it coasts, even after the dial stops.
-    if (strength > 0 && lift > 2.5 && flow * input >= 0) {
-      const rate = (32 + 84 * strength) * strength * clamp01(lift / 6);
+    if (strength > 0 && lift > 1.8 && flow * input >= 0) {
+      const rate = (32 + 84 * strength) * strength * clamp01(lift / 4.5);
       sprayAmount += dt * rate;
       while (sprayAmount >= 1 && drops.length < 60) {
         emit(strength);
