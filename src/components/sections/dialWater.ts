@@ -247,7 +247,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
   function paint(now: number, velocity: number) {
     const dt = Math.min(0.05, Math.max(0, (now - previous) / 1000));
     previous = now;
-    const input = Math.tanh(velocity * radius / 1800);
+    const input = Math.tanh(velocity * Math.max(radius, 480) / 1800);
     const response = input * flow < 0 ? 0.052 : Math.abs(input) > Math.abs(flow) ? 0.046 : 0.24;
     flow += (input - flow) * -Math.expm1(-dt / response);
     const energy = Math.abs(flow);
@@ -262,7 +262,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     }
     // Carry the last spin into a gentle current, independent of the selection.
     if (energy > 0.11) currentDirection = Math.sign(flow);
-    const drift = currentDirection * 44 / radius;
+    const drift = currentDirection * Math.min(0.16, 44 / radius);
     const advance = dt * (flow * Math.min(1.62, width / radius * 0.91) + drift * (1 - energy));
     phase += advance;
     crestPhase += advance;

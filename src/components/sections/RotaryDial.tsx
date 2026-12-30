@@ -146,7 +146,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
       className="relative h-[380vh] bg-white"
       aria-label="Select research, ventures and client work"
     >
-      <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-clip bg-white [--rim:clamp(106px,12.5svh,148px)]">
+      <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] max-md:[--radius:min(39cqw,max(120px,29svh))] max-md:[--rim:clamp(106px,calc(50svh_-_44cqw_-_48px),22svh)] md:[--rim:clamp(106px,12.5svh,148px)]">
         <div
           ref={wheelRef}
           role="slider"
@@ -157,7 +157,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
           aria-valuenow={activeIdx + 1}
           aria-valuetext={active.name}
           // Keep the rotation origin at the true center and leave room for spray above the rim.
-          className="absolute left-1/2 top-[var(--rim)] size-[clamp(1200px,140vw,1480px)] -translate-x-1/2 [clip-path:inset(-112px_-112px_50%)] bg-[#f5f5f2] cursor-grab touch-pan-y select-none rounded-full focus-visible:outline-2 focus-visible:outline-[#6e8998] active:cursor-grabbing"
+          className="absolute left-1/2 top-[var(--rim)] size-[calc(2*var(--radius))] md:size-[clamp(1200px,140vw,1480px)] -translate-x-1/2 [clip-path:inset(-112px_-112px_50%)] bg-[#f5f5f2] cursor-grab touch-pan-y select-none rounded-full focus-visible:outline-2 focus-visible:outline-[#6e8998] active:cursor-grabbing"
         >
           <canvas
             ref={canvasRef}
@@ -171,7 +171,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
             {/* Perimeter ticks aligned with each project */}
             <svg
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full"
+              className="pointer-events-none absolute inset-0 h-full w-full max-md:scale-[0.975]"
               viewBox="0 0 1000 1000"
             >
               {Array.from({ length: TOTAL_TICKS }).map((_, i) => {
@@ -192,6 +192,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                     y2={y2}
                     stroke="#d2d2cc"
                     strokeWidth="1"
+                    className="max-md:[stroke-width:2.75]"
                   />
                 );
               })}
@@ -208,9 +209,9 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                   style={{ transform: `rotate(${angle + 180}deg)` }}
                 >
                   <div
-                    className="flex flex-col items-center gap-1.5"
+                    className="flex flex-col items-center gap-1.5 max-md:gap-0.5 max-md:[--label-offset:clamp(32px,9vw,40px)]"
                     style={{
-                      transform: "translateY(44px) rotate(180deg)",
+                      transform: "translateY(var(--label-offset, 44px)) rotate(180deg)",
                     }}
                   >
                     <span
@@ -219,7 +220,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                       }`}
                     />
                     <span
-                      className={`whitespace-nowrap text-[12px] tracking-[-0.01em] transition-colors duration-200 sm:text-[13px] ${
+                      className={`whitespace-nowrap text-[clamp(9px,2.65vw,12px)] tracking-[-0.01em] transition-colors duration-200 md:text-[13px] ${
                         isSelected
                           ? "font-medium text-[#161615]"
                           : "font-normal text-[#8a8a85]"
@@ -235,19 +236,19 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         {/* Stationary center stage floating over the upper half of the dome */}
-        <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--rim)+clamp(42px,8svh,96px))] z-20 flex flex-col items-center px-4">
+        <div className="pointer-events-none absolute inset-x-0 top-[var(--rim)] md:top-[calc(var(--rim)+clamp(42px,8svh,96px))] z-20 flex flex-col items-center px-4">
           {/* Inline Buddy seat inside the dome */}
           <BuddySeat
             id="dial"
             size={68}
             line={copy.buddyLine}
-            className="mb-[clamp(12px,3svh,32px)]"
+            className="max-md:h-[var(--radius)] max-md:w-[calc(1.63*var(--radius))] max-md:justify-center max-md:pt-[calc(0.25*var(--radius))] max-md:[&>p]:text-[clamp(8px,calc(var(--radius)*0.06),11px)] md:mb-[clamp(12px,3svh,32px)]"
           />
 
-          <div className="relative flex w-full max-w-[780px] items-stretch justify-center gap-0">
+          <div className="relative flex w-full max-md:w-[calc(2*var(--radius))] max-w-[780px] items-stretch justify-center gap-0">
             <div
               aria-hidden="true"
-              className="relative hidden w-36 overflow-hidden rounded-l-[1.25rem] border border-r-0 border-white/80 bg-white/75 shadow-[inset_0_0_24px_rgba(255,255,255,0.9)] backdrop-blur-xl sm:block"
+              className="relative hidden w-36 overflow-hidden rounded-l-[1.25rem] border border-r-0 border-white/80 bg-white/75 shadow-[inset_0_0_24px_rgba(255,255,255,0.9)] backdrop-blur-xl md:block"
               style={{
                 background:
                   "linear-gradient(125deg, rgba(255,255,255,0.85) 0%, rgba(168,216,255,0.34) 28%, rgba(255,255,255,0.95) 50%, rgba(255,214,170,0.36) 72%, rgba(210,180,255,0.34) 100%)",
@@ -256,7 +257,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
               <div className="h-full w-full rounded-[3rem] border-[6px] border-white/90 shadow-[inset_0_0_28px_rgba(0,157,255,0.26),inset_0_0_42px_rgba(255,140,80,0.2)]" />
             </div>
 
-            <div className="relative aspect-[16/10] w-full max-w-[min(440px,53svh)] overflow-hidden border border-black/[0.06] bg-[#fafaf8] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.22)]">
+            <div className="relative aspect-[16/10] w-full max-md:rounded-b-2xl md:max-w-[min(440px,53svh)] overflow-hidden border border-black/[0.06] bg-[#fafaf8] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.22)]">
               {DIAL_ORGS.map((org, idx) => {
                 const visible = idx === activeIdx;
                 const cover = ["IIT Madras", "UT Austin", "Rubin Observatory", "MultiGP FPV"].includes(org.name);
@@ -287,7 +288,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
 
             <div
               aria-hidden="true"
-              className="relative hidden w-36 overflow-hidden rounded-r-[1.25rem] border border-l-0 border-white/80 bg-white/75 shadow-[inset_0_0_24px_rgba(255,255,255,0.9)] backdrop-blur-xl sm:block"
+              className="relative hidden w-36 overflow-hidden rounded-r-[1.25rem] border border-l-0 border-white/80 bg-white/75 shadow-[inset_0_0_24px_rgba(255,255,255,0.9)] backdrop-blur-xl md:block"
               style={{
                 background:
                   "linear-gradient(235deg, rgba(255,255,255,0.85) 0%, rgba(210,180,255,0.36) 28%, rgba(255,255,255,0.95) 50%, rgba(168,216,255,0.34) 72%, rgba(255,214,170,0.34) 100%)",
