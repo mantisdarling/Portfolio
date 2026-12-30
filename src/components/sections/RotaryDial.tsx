@@ -146,7 +146,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
       className="relative h-[380vh] bg-white"
       aria-label="Select research, ventures and client work"
     >
-      <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:34px] max-md:[--clearance:22px] max-md:[--radius:min(39cqw,50cqw_-_40px,max(120px,29svh))] max-md:[--rim:clamp(106px,calc(50svh_-_44cqw_-_48px),22svh)] md:[--rim:clamp(128px,12.5svh,148px)]">
+      <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:40px] max-md:[--clearance:30px] max-md:[--radius:min(39cqw,50cqw_-_47px,max(120px,29svh))] max-md:[--rim:clamp(118px,calc(50svh_-_44cqw_-_48px),22svh)] md:[--rim:clamp(134px,12.5svh,148px)]">
         <div
           ref={wheelRef}
           role="slider"

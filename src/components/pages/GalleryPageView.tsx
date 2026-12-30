@@ -47,6 +47,7 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
                     title={item.title}
                     label={`${item.tag} · ${item.year}`}
                     accent={item.accent}
+                    photo={item.coverPhoto}
                     pattern={
                       idx % 5 === 0
                         ? "grid"

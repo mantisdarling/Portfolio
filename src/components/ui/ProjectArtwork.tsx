@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useId } from "react";
 import type { Project } from "@/data/portfolio";
 
@@ -5,18 +6,19 @@ interface ProjectArtworkProps {
   title: string;
   label: string;
   accent: string;
+  photo?: string;
   pattern?: Project["pattern"];
   className?: string;
 }
 
 /**
- * Crisp Swiss-editorial procedural artwork rendered as pure SVG + CSS.
- * Ensures zero broken image links or slow hero media loads out of the box.
+ * Use a supplied cover photo or a procedural SVG background.
  */
 export function ProjectArtwork({
   title,
   label,
   accent,
+  photo,
   pattern = "grid",
   className = "",
 }: ProjectArtworkProps) {
@@ -28,7 +30,13 @@ export function ProjectArtwork({
       role="img"
       aria-label={`${title} · ${label}`}
     >
-      {/* Subtle geometric backdrop */}
+      {photo ? (
+        <>
+          <Image src={photo} alt="" fill sizes="(max-width: 768px) 100vw, 440px"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.8),transparent_31%,transparent_58%,rgba(0,0,0,.88))]" />
+        </>
+      ) : (
       <svg
         className="absolute inset-0 h-full w-full opacity-90"
         viewBox="0 0 640 420"
@@ -115,6 +123,7 @@ export function ProjectArtwork({
           </>
         )}
       </svg>
+      )}
 
       {/* Telemetry overlays */}
       <div className="relative z-10 flex h-full flex-col justify-between p-5">

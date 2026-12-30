@@ -38,6 +38,7 @@ export interface ExperienceItem {
 }
 
 export interface GalleryItem {
+  coverPhoto?: string;
   id: string;
   title: string;
   tag: string;
@@ -398,8 +399,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     image: "/images/genz-mun-delegate-badge.jpg",
   },
   { id: "g1", title: "HETDEX Spectral Mapping", tag: "UT AUSTIN / TACC", year: "2026", aspect: "landscape", accent: "#dc2f02" },
-  { id: "g2", title: "MANTISDARLING · ID 50772", tag: "MULTIGP FPV", year: "2026", aspect: "square", accent: "#1f2937" },
-  { id: "g3", title: "Multi-Tool Triage Agent", tag: "SKILLME AI", year: "2026", aspect: "portrait", accent: "#0f766e" },
+  { id: "g2", coverPhoto: "/images/multigp-night-race.png", title: "MANTISDARLING · ID 50772", tag: "MULTIGP FPV", year: "2026", aspect: "square", accent: "#1f2937" },
+  { id: "g3", coverPhoto: "/images/skillme-drone-lab.png", title: "Multi-Tool Triage Agent", tag: "SKILLME AI", year: "2026", aspect: "portrait", accent: "#0f766e" },
   { id: "g4", title: "Ethical AI & Human Agency", tag: "ARTICLE", year: "2026", aspect: "landscape", accent: "#b45309" },
   { id: "g5", title: "army.mil Attack Surface", tag: "DOD VDP", year: "2026", aspect: "square", accent: "#4338ca" },
   { id: "g6", title: "Rubin Deep-Field Footprints", tag: "NSF / DOE RUBIN", year: "2026", aspect: "portrait", accent: "#dc2f02" },

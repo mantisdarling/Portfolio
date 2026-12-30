@@ -7,9 +7,9 @@ afterEach(() => {
 });
 
 it.each([
-  { radius: 105, clearance: 22 },
-  { radius: 146, clearance: 22 },
-  { radius: 740, clearance: 34 },
+  { radius: 98, clearance: 30 },
+  { radius: 140, clearance: 30 },
+  { radius: 740, clearance: 40 },
 ])("keeps waves and stretched spray clear of labels at radius $radius", ({ radius, clearance }) => {
   let peak = 0;
   let spray = 0;
@@ -49,6 +49,6 @@ it.each([
     water.paint(i * 1000 / 60, i < 28 ? 18 : i < 55 ? -18 : 0);
   }
   expect(peak).toBeGreaterThan(8);
-  expect(spray).toBeGreaterThan(peak);
+  expect(spray).toBeGreaterThan(peak + 6);
   expect(Math.max(peak, spray)).toBeLessThan(clearance - 2);
 });
