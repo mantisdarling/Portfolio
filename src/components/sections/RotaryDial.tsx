@@ -156,7 +156,8 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
           aria-valuemax={DIAL_ORGS.length}
           aria-valuenow={activeIdx + 1}
           aria-valuetext={active.name}
-          className="absolute left-1/2 top-[var(--rim)] size-[clamp(820px,140vw,1480px)] -translate-x-1/2 bg-[#f5f5f2] cursor-grab touch-pan-y select-none rounded-full focus-visible:outline-2 focus-visible:outline-[#6e8998] active:cursor-grabbing"
+          // Keep the rotation origin at the true center and leave room for spray above the rim.
+          className="absolute left-1/2 top-[var(--rim)] size-[clamp(1200px,140vw,1480px)] -translate-x-1/2 [clip-path:inset(-112px_-112px_50%)] bg-[#f5f5f2] cursor-grab touch-pan-y select-none rounded-full focus-visible:outline-2 focus-visible:outline-[#6e8998] active:cursor-grabbing"
         >
           <canvas
             ref={canvasRef}

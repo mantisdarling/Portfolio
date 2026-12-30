@@ -44,7 +44,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
   function resize(viewWidth: number, viewHeight: number, wheelRadius: number) {
     const scale = Math.min(2, window.devicePixelRatio || 1);
     width = Math.min(2 * wheelRadius + 224, viewWidth);
-    height = Math.min(2 * wheelRadius + 224, viewHeight + 112);
+    height = Math.min(wheelRadius, viewHeight) + 112;
     radius = Math.max(1, wheelRadius);
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
@@ -54,9 +54,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
 
     const bottom = height - 112;
     const verticalLimit = Math.acos(Math.max(-1, 1 - (bottom + 12) / radius));
-    const horizontalLimit = width / 2 + 12 < radius && bottom < radius * 1.5
-      ? Math.asin((width / 2 + 12) / radius)
-      : Math.PI;
+    const horizontalLimit = Math.asin(Math.min(1, (width / 2 + 12) / radius));
     arc = Math.min(horizontalLimit, verticalLimit);
     samples = Math.ceil(2 * radius * arc / 2.5);
     drops.length = ripples.length = 0;
