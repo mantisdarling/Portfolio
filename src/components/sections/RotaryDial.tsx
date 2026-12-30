@@ -146,7 +146,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
       className="relative h-[380vh] bg-white"
       aria-label="Select research, ventures and client work"
     >
-      <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] max-md:[--radius:min(39cqw,max(120px,29svh))] max-md:[--rim:clamp(106px,calc(50svh_-_44cqw_-_48px),22svh)] md:[--rim:clamp(106px,12.5svh,148px)]">
+      <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:34px] max-md:[--clearance:22px] max-md:[--radius:min(39cqw,50cqw_-_40px,max(120px,29svh))] max-md:[--rim:clamp(106px,calc(50svh_-_44cqw_-_48px),22svh)] md:[--rim:clamp(128px,12.5svh,148px)]">
         <div
           ref={wheelRef}
           role="slider"
@@ -209,18 +209,18 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                   style={{ transform: `rotate(${angle + 180}deg)` }}
                 >
                   <div
-                    className="flex flex-col items-center gap-1.5 max-md:gap-0.5 max-md:[--label-offset:clamp(32px,9vw,40px)]"
+                    className="absolute bottom-0 flex flex-col items-center gap-1 max-md:gap-0.5"
                     style={{
-                      transform: "translateY(var(--label-offset, 44px)) rotate(180deg)",
+                      transform: "translateY(calc(100% + var(--clearance))) rotate(180deg)",
                     }}
                   >
                     <span
-                      className={`block h-2 w-[1.25px] transition-colors duration-200 ${
+                      className={`block h-2 max-md:h-1.5 w-[1.25px] transition-colors duration-200 ${
                         isSelected ? "bg-[#161615]" : "bg-[#8a8a85]"
                       }`}
                     />
                     <span
-                      className={`whitespace-nowrap text-[clamp(9px,2.65vw,12px)] tracking-[-0.01em] transition-colors duration-200 md:text-[13px] ${
+                      className={`whitespace-nowrap text-[clamp(9px,2.65vw,12px)] leading-[14px] tracking-[-0.01em] transition-colors duration-200 md:text-[13px] ${
                         isSelected
                           ? "font-medium text-[#161615]"
                           : "font-normal text-[#8a8a85]"

@@ -3,9 +3,9 @@ const clamp01 = (x: number) => Math.max(0, Math.min(x, 1));
 
 const reflections = Array.from({ length: 64 }, (_, index) => {
   const light = index / 63;
-  const red = Math.round(98 + 157 * light);
-  const green = Math.round(152 + 103 * light);
-  const blue = Math.round(176 + 79 * light);
+  const red = Math.round(52 + 203 * light);
+  const green = Math.round(104 + 151 * light);
+  const blue = Math.round(126 + 129 * light);
   return `rgb(${red}, ${green}, ${blue})`;
 });
 
@@ -29,6 +29,9 @@ export function createDialWater(canvas: HTMLCanvasElement) {
   let radius = 1;
   let arc = Math.PI;
   let samples = 0;
+  let depths = new Float32Array(0);
+  let sprayLimit = 0;
+  let depthLimit = 0;
   let previous = 0;
   let flow = 0;
   let swell = 0;
@@ -41,7 +44,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
   const drops: Drop[] = [];
   const ripples: Ripple[] = [];
 
-  function resize(viewWidth: number, viewHeight: number, wheelRadius: number) {
+  function resize(viewWidth: number, viewHeight: number, wheelRadius: number, clearance: number) {
     const scale = Math.min(2, window.devicePixelRatio || 1);
     width = Math.min(2 * wheelRadius + 224, viewWidth);
     height = Math.min(wheelRadius, viewHeight) + 112;
@@ -57,6 +60,10 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const horizontalLimit = Math.asin(Math.min(1, (width / 2 + 12) / radius));
     arc = Math.min(horizontalLimit, verticalLimit);
     samples = Math.ceil(2 * radius * arc / 2.5);
+    depths = new Float32Array(samples + 1);
+    // Leave a margin for antialiasing between the spray and the label line box.
+    sprayLimit = clearance - 3;
+    depthLimit = sprayLimit * 0.68;
     drops.length = ripples.length = 0;
     flow = swell = lift = sprayAmount = 0;
     previous = 0;
@@ -72,7 +79,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const wave = Math.sin(6 * local + 0.68 * Math.sin(3 * local));
     const chop = Math.sin(15 * local - travel * 3 + wave * 1.3);
     const capillary = Math.sin(36 * local + travel * 5 + 1.6 * chop);
-    const rolling = 7.5 + 3.4 * wave + 1.65 * chop + 0.72 * capillary;
+    const rolling = 7.4 + 2.9 * wave + 1.25 * chop + 0.44 * capillary;
 
     // The crest steepens on the leading side and fans out behind the flow.
     const along = distance(theta - crestPhase);
@@ -81,7 +88,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const crest = Math.exp(-((along / spread) ** 2));
     const breaking = Math.max(0, Math.abs(flow) - 0.42);
     const current = 0.48 + 0.52 * swell;
-    const turbulence = 0.055 * capillary + 0.105 * breaking * Math.sin(71 * local + travel * 4);
+    const turbulence = 0.027 * capillary + 0.052 * breaking * Math.sin(71 * local + travel * 4);
     let depth = 1.3 + current * rolling + lift * crest * (1 + turbulence);
     for (const ripple of ripples) {
       const offset = Math.abs(distance(theta - ripple.angle)) - ripple.age * 145;
@@ -90,24 +97,34 @@ export function createDialWater(canvas: HTMLCanvasElement) {
           Math.cos(offset * 0.28) * (1 - ripple.age / 0.36) ** 2;
       }
     }
-    return Math.max(0.6, depth);
-  }
-
-  // Vary the reflected light along the surface rather than painting uniform
-  // bands. Each pass fades into the one below it through the water.
-  function reflectionGradient(offset: number, contrast: number) {
-    const gradient = ctx.createLinearGradient(-width / 2, 0, width / 2, radius * 0.12);
-    for (let i = 0; i <= 48; i++) {
-      const x = i / 48;
-      const p = x * width / 92 - phase * 2.1 + offset;
-      const light = Math.sin(p * 3.6 + Math.sin(p * 2.7)) + 0.6 * Math.sin(p * 7.8 + travel);
-      const brightness = clamp01(0.6 + contrast * light);
-      gradient.addColorStop(x, reflections[Math.round(brightness * 63)]!);
-    }
-    return gradient;
+    // Compress tall crests progressively so the sheet never flattens against a hard clip.
+    const knee = depthLimit * 0.6;
+    return depth < knee ? Math.max(0.6, depth)
+      : knee + (depthLimit - knee) * Math.tanh((depth - knee) / (depthLimit - knee));
   }
 
   function drawSurface() {
+    // Sample the free surface once. The local normal bends a broad sky reflection
+    // and a narrower glint in opposite directions as a wave passes.
+    const step = 2 * arc / samples;
+    for (let i = 0; i <= samples; i++) depths[i] = surface(i * step - arc);
+    const sky = ctx.createConicGradient(-Math.PI, 0, radius);
+    const reflected = ctx.createConicGradient(-Math.PI, 0, radius);
+    const stride = Math.max(1, Math.floor(samples / 120));
+    for (let i = 0; i <= samples; i += stride) {
+      const theta = step * i - arc;
+      const a = Math.max(0, i - 2);
+      const b = Math.min(samples, i + 2);
+      const slope = (depths[b]! - depths[a]!) / ((b - a) * radius * step);
+      const normal = theta - Math.atan(slope);
+      const incidence = normal * 2 + 0.55;
+      const ripple = 0.14 * Math.sin(13 * theta - phase * 9 + travel);
+      const light = Math.cos(incidence + ripple);
+      const glint = Math.exp(-30 * (light - 0.54) ** 2);
+      const stop = clamp01((theta + Math.PI / 2) / circle);
+      sky.addColorStop(stop, reflections[Math.round(63 * clamp01(0.45 + 0.27 * light + 0.5 * glint - 0.52 * slope))]!);
+      reflected.addColorStop(stop, reflections[Math.round(63 * clamp01(0.48 - 0.26 * light + 0.7 * slope))]!);
+    }
     const outline = new Path2D();
     const lip = new Path2D();
     const sheet = new Path2D();
@@ -119,15 +136,15 @@ export function createDialWater(canvas: HTMLCanvasElement) {
       const theta = arc * (2 * i / samples - 1);
       const x = Math.sin(theta);
       const y = -Math.cos(theta);
-      const depth = surface(theta);
+      const depth = depths[i]!;
       const local = theta - phase * 0.62;
       const shimmer = Math.sin(18 * local + 1.5 * Math.sin(9 * theta + travel * 2));
       const reflection = Math.sin(42 * local + shimmer * 2.4);
       const crest = radius + depth;
       const ridge = crest - Math.min(1.4, depth * 0.25);
-      const face = radius + depth * (0.68 + 0.15 * shimmer);
-      const light = radius + depth * (0.48 + 0.12 * shimmer + 0.08 * reflection);
-      const shadow = radius + depth * (0.24 + 0.1 * reflection);
+      const face = radius + depth * (0.71 + 0.1 * shimmer);
+      const light = radius + depth * (0.51 + 0.1 * shimmer + 0.045 * reflection);
+      const shadow = radius + depth * (0.22 + 0.06 * reflection);
       const inner = radius - 2.3 + swell * shimmer;
       outline.lineTo(crest * x, radius + crest * y);
       lip.lineTo(ridge * x, radius + ridge * y);
@@ -139,7 +156,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
       else highlight.moveTo(face * x, radius + face * y);
     }
     ctx.save();
-    const intensity = 0.62 + 0.38 * swell;
+    const intensity = 0.76 + 0.2 * swell;
     const fill = (path: Path2D, color: string | CanvasGradient, opacity: number) => {
       path.arc(0, radius, radius - 4, arc - Math.PI / 2, -arc - Math.PI / 2, true);
       path.closePath();
@@ -147,15 +164,15 @@ export function createDialWater(canvas: HTMLCanvasElement) {
       ctx.fillStyle = color;
       ctx.fill(path);
     };
-    fill(outline, "#6f99aa", 0.94);
-    fill(lip, "#f4fcff", 0.94);
-    fill(sheet, reflectionGradient(0, 0.42), 0.66);
+    fill(outline, reflected, 0.9);
+    fill(lip, "#f7fcff", 0.88);
+    fill(sheet, sky, 0.88);
     fill(caustic, "#ffffff", 0.5);
-    fill(shade, reflectionGradient(1.28, 0.34), 0.86);
-    fill(base, "#afd1da", 0.42);
+    fill(shade, reflected, 0.74);
+    fill(base, "#e5f5f8", 0.72);
     ctx.globalAlpha = intensity;
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.35;
+    ctx.lineWidth = 0.9;
     ctx.stroke(highlight);
     ctx.beginPath();
     ctx.arc(0, radius, radius - 0.6, -arc - Math.PI / 2, arc - Math.PI / 2);
@@ -195,9 +212,9 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const y = -Math.cos(theta);
     const offset = radius + surface(theta) + 1.4;
     const mass = Math.random() ** 2;
-    const tangent = Math.sign(flow) * (100 + strength * (165 + 110 * Math.random() - 85 * mass));
-    const outward = 86 + strength * (88 + Math.random() * 124 - 64 * mass);
-    const size = 0.9 + mass * (1.8 + strength * 2.25);
+    const tangent = Math.sign(flow) * (75 + strength * (106 + 90 * Math.random() - 65 * mass));
+    const outward = Math.sqrt(sprayLimit / 31) * (64 + strength * (40 + Math.random() * 77 - 30 * mass));
+    const size = 0.65 + mass * (0.95 + strength * 1.1);
     drops.push({
       x: x * offset, y: y * offset,
       vx: -y * tangent + x * outward,
@@ -248,7 +265,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const dt = Math.min(0.05, Math.max(0, (now - previous) / 1000));
     previous = now;
     const input = Math.tanh(velocity * Math.max(radius, 480) / 1800);
-    const response = input * flow < 0 ? 0.052 : Math.abs(input) > Math.abs(flow) ? 0.046 : 0.24;
+    const response = input * flow < 0 ? 0.052 : Math.abs(input) > Math.abs(flow) ? 0.068 : 0.3;
     flow += (input - flow) * -Math.expm1(-dt / response);
     const energy = Math.abs(flow);
     const scale = Math.min(1, width / 540);
@@ -262,7 +279,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     }
     // Carry the last spin into a gentle current, independent of the selection.
     if (energy > 0.11) currentDirection = Math.sign(flow);
-    const drift = currentDirection * Math.min(0.16, 44 / radius);
+    const drift = currentDirection * Math.min(0.14, 44 / radius);
     const advance = dt * (flow * Math.min(1.62, width / radius * 0.91) + drift * (1 - energy));
     phase += advance;
     crestPhase += advance;
@@ -270,14 +287,14 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const extent = Math.min(Math.PI, arc + Math.min(0.55, width * 0.62 / radius));
     if (Math.abs(crestPhase) > extent) crestPhase -= Math.sign(crestPhase) * extent * 2;
     travel += Math.abs(advance);
-    const desiredLift = (8 * energy + 25 * energy ** 2) * scale;
+    const desiredLift = (4 * energy + 11 * energy ** 2) * scale;
     lift += (desiredLift - lift) * -Math.expm1(-dt / (desiredLift > lift ? 0.082 : 0.29));
 
     updateDrops(dt);
     const strength = clamp01((energy - 0.36) / 0.64);
     // Integrate emission over time so fast flicks release a short, uneven spray.
-    if (strength > 0 && lift > 4 && flow * input > 0) {
-      const rate = (38 + 92 * strength) * strength * clamp01(Math.abs(input) * 2);
+    if (strength > 0 && lift > 2.5 && flow * input > 0) {
+      const rate = (24 + 62 * strength) * strength * clamp01(Math.abs(input) * 2);
       sprayAmount += dt * rate;
       while (sprayAmount >= 1 && drops.length < 60) {
         emit(strength);
@@ -291,10 +308,18 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     ctx.clearRect(-width / 2, -112, width, height);
     drawSurface();
     for (const drop of drops) {
-      ctx.save();
-      ctx.globalAlpha = clamp01(drop.age / 0.04) * clamp01((1 - drop.age) / 0.16);
       const stretch = 1 + Math.min(0.65, Math.hypot(drop.vx, drop.vy) / 720);
-      ctx.translate(drop.x, radius + drop.y);
+      // Ease the outermost part of each trajectory into the space below the text.
+      // Keep the ballistic position for landing and ripple calculations.
+      const distance = Math.hypot(drop.x, drop.y);
+      const knee = radius + depthLimit;
+      const headroom = sprayLimit - depthLimit - drop.size * stretch;
+      const projected = distance <= knee ? distance
+        : knee + headroom * Math.tanh((distance - knee) / headroom);
+      const ratio = projected / distance;
+      ctx.save();
+      ctx.globalAlpha = clamp01(drop.age / 0.025) * clamp01((1 - drop.age) / 0.16);
+      ctx.translate(drop.x * ratio, radius + drop.y * ratio);
       ctx.rotate(Math.atan2(drop.vy, drop.vx));
       ctx.scale(stretch, 1 / Math.sqrt(stretch));
       bead(0, 0, drop.size);

@@ -177,7 +177,8 @@ export function mountRotaryDial({
 
   function resize() {
     radius = wheel.getBoundingClientRect().width / 2;
-    water?.resize(stage.clientWidth, stage.clientHeight, radius);
+    const clearance = parseFloat(getComputedStyle(stage).getPropertyValue("--clearance"));
+    water?.resize(stage.clientWidth, stage.clientHeight, radius, clearance);
     // Recalculate after layout changes even when the browser emits no scroll event.
     scrollAngle = readScroll();
     if (!pointer) {
