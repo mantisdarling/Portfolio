@@ -3,6 +3,25 @@ import { existsSync, statSync } from "node:fs";
 import { languages, paths, pageMetadata } from "../pageMetadata";
 import { caseStudies } from "../../data/caseStudies";
 import { GALLERY_ITEMS } from "../../data/portfolio";
+import { NextRequest } from "next/server";
+import { proxy } from "../../proxy";
+
+it("redirects language aliases to canonical URLs without losing query parameters", async () => {
+  for (const path of paths) {
+    for (const prefix of ["en", "EN", "Hi", "RU"] as const) {
+      const locale = prefix.toLowerCase() as "en" | "hi" | "ru";
+      const alias = "/" + prefix + (path === "/" ? "" : path);
+      const req = new NextRequest("https://www.mantisdarling.in" + alias + "?ref=abc", {
+        headers: { host: "www.mantisdarling.in" },
+      });
+      const response = await proxy(req);
+      const canonical = languages(path)[locale];
+      expect(response.status).toBe(308);
+      expect(response.headers.get("location")).toBe(canonical + "?ref=abc");
+      expect(pageMetadata(path, prefix)).toEqual(pageMetadata(path, locale));
+    }
+  }
+});
 
 it("gives every localized page its own canonical URL and shared language links", () => {
   const urls = new Set();

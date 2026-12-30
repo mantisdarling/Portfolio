@@ -141,6 +141,18 @@ export async function proxy(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
+  // Only normalize the locale segment. Leave the rest of the URL and query intact.
+  const prefix = /^\/(?:en|hi|ru)(?=\/|$)/i.exec(pathname);
+  if (prefix && (request.method === "GET" || request.method === "HEAD")) {
+    const locale = prefix[0].toLowerCase();
+    const segment = locale === "/en" ? "" : locale;
+    if (segment !== prefix[0]) {
+      const url = request.nextUrl.clone();
+      url.pathname = segment + pathname.slice(prefix[0].length) || "/";
+      return NextResponse.redirect(url, 308);
+    }
+  }
+
   // Redirect Devanagari Hindi paths (/हिन्दी/* or /हिंदी/*) cleanly to /hi/*
   let decodedPath = pathname;
   try {
@@ -190,9 +202,7 @@ export async function proxy(request: NextRequest) {
   const nonce = generateNonce();
   requestHeaders.set("x-nonce", nonce);
   const firstSegment = pathname.split("/")[1]?.toLowerCase() ?? "";
-  if (firstSegment === "hi" || firstSegment === "ru" || firstSegment === "en") {
-    requestHeaders.set("x-locale", firstSegment);
-  }
+  requestHeaders.set("x-locale", firstSegment === "hi" || firstSegment === "ru" ? firstSegment : "en");
 
   const response = NextResponse.next({
     request: { headers: requestHeaders },

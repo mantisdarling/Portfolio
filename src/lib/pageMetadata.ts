@@ -50,7 +50,8 @@ export function languages(path: string) {
 }
 
 export function pageMetadata(path: string, language = "en"): Metadata {
-  const locale = isSupportedLocale(language) ? language : "en";
+  const normalized = language.toLowerCase();
+  const locale = isSupportedLocale(normalized) ? normalized : "en";
   const { dock, pages, hero } = LOCALE_COPY[locale];
   const project = caseStudies(locale).find(
     (p) => path === "/projects/" + p.slug,
