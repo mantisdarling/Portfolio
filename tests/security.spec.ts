@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import { POST as contactPost } from "@/app/api/contact/route";
 import { POST as webhookPost } from "@/app/api/webhooks/qstash/route";
-import { middleware } from "@/middleware";
+import { proxy } from "@/proxy";
 import { signHmacPayload } from "@/lib/hmac";
 import { validateOutboundUrl, SsrfBlockedError } from "@/lib/fetch-retry";
 import { sanitizeText, safeJsonParse, RequestSecurityError } from "@/lib/security/sanitize";
@@ -155,7 +155,7 @@ describe("Adversarial Security Test Suite", () => {
         "user-agent": "ReconScanner/1.0",
       },
     });
-    const canaryRes = await middleware(canaryReq);
+    const canaryRes = await proxy(canaryReq);
     expect(canaryRes.status).toBe(403);
 
     const followUpReq = new NextRequest("https://mantisdarling.in/", {
@@ -166,7 +166,7 @@ describe("Adversarial Security Test Suite", () => {
         "user-agent": "ReconScanner/1.0",
       },
     });
-    const bannedRes = await middleware(followUpReq);
+    const bannedRes = await proxy(followUpReq);
     expect(bannedRes.status).toBe(403);
   });
 
@@ -188,8 +188,8 @@ describe("Adversarial Security Test Suite", () => {
       },
     });
 
-    const res1 = await middleware(req1);
-    const res2 = await middleware(req2);
+    const res1 = await proxy(req1);
+    const res2 = await proxy(req2);
 
     const csp1 = res1.headers.get("Content-Security-Policy") ?? "";
     const csp2 = res2.headers.get("Content-Security-Policy") ?? "";

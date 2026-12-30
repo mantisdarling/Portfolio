@@ -27,7 +27,7 @@ const CANARY_PATHS = [
   "/graphql",
 ];
 
-// Edge-local fallback quarantine cache when Redis REST is not configured.
+// Process-local fallback quarantine cache when Redis REST is not configured.
 const edgeQuarantineCache = new Map<string, number>();
 
 function isAllowedHost(hostHeader: string | null): boolean {
@@ -124,7 +124,7 @@ async function banEdgeFingerprint(fp: string, reason: string): Promise<void> {
   }
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   // 1. Strict Host header allowlisting
   if (!isAllowedHost(request.headers.get("host"))) {
     return new NextResponse("Misdirected Request", { status: 421 });
@@ -170,7 +170,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  // 4. Edge Quarantine Ban Enforcement
+  // 4. Quarantine Ban Enforcement
   if (await checkEdgeBan(fp)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
