@@ -298,6 +298,29 @@ html:has(dialog[open]) {overflow:hidden}
  .archive-grid {gap:.5rem}
  .archive-grid button:is(#g2,#g3) .mat>div {aspect-ratio: 4 / 3}
 }
-@media(max-height:650px){
- #dial .sticky {top:-32px}
+/* Keep the selected label clear of the fixed navigation. */
+@media (max-height: 650px) {
+  #dial .sticky { --rim: 134px; }
+  #dial .dial-guide { display: none; }
+  #dial .dial-content { top: calc(var(--rim) + 28px); }
+  #dial .dial-window { max-width: min(52svh, 100%); }
+}
+@media (max-width: 767px) and (min-height: 501px) and (max-height: 650px) {
+  #dial .dial-guide { display: flex; }
+  #dial .dial-content { top: var(--rim); }
+  #dial .sticky { --radius: min(39cqw, 50cqw - 47px, 25svh); }
+}
+@media (max-height: 500px) {
+  #dial .sticky { height: 100svh; --rim: 128px; }
+  #dial .dial-content { top: 204px; flex-direction: row; justify-content: center; gap: 2vw; }
+  #dial .dial-preview { width: min(31vw, 48svh); }
+  #dial .dial-preview > [aria-hidden] { display: none; }
+  #dial .dial-info { margin: 0; width: min(56vw, 22rem); }
+  #dial h3 { width: auto; flex: 1; font-size: clamp(1rem, 3vw, 1.5rem); }
+  #dial [role=slider] { width: max(150vw, 1200px); height: max(150vw, 1200px); }
+}
+@media (max-width: 500px) and (max-height: 500px), (max-height: 359px) {
+  #dial .dial-content { top: 165px; }
+  #dial .dial-preview { display: none; }
+  #dial .dial-info { width: min(100%, 22rem); }
 }

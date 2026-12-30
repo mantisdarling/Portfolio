@@ -22,7 +22,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
       {/* Full-bleed 5-column responsive bento matching the reference composition */}
       <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-3.5 px-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4 lg:px-5">
         {/* Column 1 */}
-        <div className="flex flex-col gap-3.5 lg:gap-4">
+        <div className="flex flex-col gap-3.5 lg:gap-4 max-lg:[&>*]:grow">
           <div className="flex aspect-[4/3] items-center justify-center rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-5">
             <div className="text-center">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#686864]">
@@ -71,7 +71,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         {/* Column 2 */}
-        <div className="flex flex-col gap-3.5 lg:gap-4">
+        <div className="flex flex-col gap-3.5 lg:gap-4 max-lg:[&>*]:grow">
           <Link href={localizeHref("/research",locale)} className="flex aspect-square flex-col justify-between rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3 sm:p-5 hover:border-black/30">
             <div className="flex items-center justify-between text-[11px] text-[#686864]">
               <span className="font-mono">TACC / HETDEX</span>
@@ -195,8 +195,8 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         {/* Column 4 */}
-        <div className="flex flex-col gap-3.5 lg:gap-4">
-          <div className="rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-2.5 sm:p-3.5">
+        <div className="flex flex-col gap-3.5 lg:gap-4 max-lg:[&>*]:grow">
+          <div className="rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-2.5 sm:p-3.5 max-lg:!grow-0">
             <div className="flex flex-wrap items-center justify-between gap-1 rounded-full bg-[#161615] px-2.5 py-1.5 text-[10px] text-white sm:px-3.5 sm:py-2 sm:text-[11px]">
               <span className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#dc2f02]" />
@@ -225,7 +225,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         {/* Column 5 */}
-        <div className="hidden flex-col gap-3.5 lg:flex lg:gap-4">
+        <div className="flex flex-col gap-3.5 sm:max-lg:col-span-2 sm:max-lg:grid sm:max-lg:grid-cols-3 lg:gap-4">
           <Link
             href={localizeHref("/projects/her-story", locale)}
             className="group relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3"

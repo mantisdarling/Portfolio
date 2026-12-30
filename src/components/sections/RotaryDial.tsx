@@ -242,16 +242,16 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         {/* Stationary center stage floating over the upper half of the dome */}
-        <div className="pointer-events-none absolute inset-x-0 top-[var(--rim)] md:top-[calc(var(--rim)+clamp(42px,8svh,96px))] z-20 flex flex-col items-center px-4">
+        <div className="dial-content pointer-events-none absolute inset-x-0 top-[var(--rim)] md:top-[calc(var(--rim)+clamp(42px,8svh,96px))] z-20 flex flex-col items-center px-4">
           {/* Inline Buddy seat inside the dome */}
           <BuddySeat
             id="dial"
             size={68}
             line={copy.buddyLine}
-            className="max-md:h-[var(--radius)] max-md:w-[calc(1.63*var(--radius))] max-md:justify-center max-md:pt-[calc(0.25*var(--radius))] max-md:[&>p]:text-[clamp(8px,calc(var(--radius)*0.06),11px)] md:mb-[clamp(12px,3svh,32px)]"
+            className="dial-guide max-md:h-[var(--radius)] max-md:w-[calc(1.63*var(--radius))] max-md:justify-center max-md:pt-[calc(0.25*var(--radius))] max-md:[&>p]:text-[clamp(8px,calc(var(--radius)*0.06),11px)] md:mb-[clamp(12px,3svh,32px)]"
           />
 
-          <div className="relative flex w-full max-md:w-[calc(2*var(--radius))] max-w-[780px] items-stretch justify-center gap-0">
+          <div className="dial-preview relative flex w-full max-md:w-[calc(2*var(--radius))] max-w-[780px] items-stretch justify-center gap-0">
             <div
               aria-hidden="true"
               className="relative hidden w-36 overflow-hidden rounded-l-[1.25rem] border border-r-0 border-white/80 bg-white/75 shadow-[inset_0_0_24px_rgba(255,255,255,0.9)] backdrop-blur-xl md:block"
@@ -298,7 +298,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
             </div>
           </div>
 
-          <div className="mt-[clamp(12px,3svh,28px)] text-center">
+          <div className="dial-info mt-[clamp(12px,3svh,28px)] text-center">
             <p className="text-[12px] text-[#686864]">{copy.selectLabel}</p>
             <div className="mt-1 flex items-center justify-center gap-2 sm:gap-4">
               <button type="button" data-dial-step="-1"
