@@ -1,5 +1,6 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import { origin } from "./src/lib/siteOrigin";
 
 const securityHeaders = [
   {
@@ -36,6 +37,10 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/mantis-dave-cv.pdf",
+        headers: [{ key: "Link", value: `<${origin}/cv>; rel="canonical"` }],
       },
     ];
   },

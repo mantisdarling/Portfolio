@@ -5,6 +5,27 @@ import { caseStudies } from "../../data/caseStudies";
 import { GALLERY_ITEMS } from "../../data/portfolio";
 import { NextRequest } from "next/server";
 import { proxy } from "../../proxy";
+import sitemap from "@/app/sitemap";
+
+it("publishes unique metadata and real revision dates for all sitemap URLs", () => {
+  const entries = sitemap();
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const path of paths) {
+    for (const locale of ["en", "hi", "ru"] as const) {
+      const meta = pageMetadata(path, locale);
+      const entry = entries.find(e => e.url === languages(path)[locale]);
+      expect(entry?.alternates?.languages).toEqual(meta.alternates?.languages);
+      expect(Date.parse(String(entry?.lastModified))).toBeLessThanOrEqual(Date.now());
+      expect(meta.openGraph).toMatchObject({ title: meta.title, description: meta.description });
+      expect(meta.twitter).toMatchObject({ title: meta.title, description: meta.description });
+      titles.add(meta.title);
+      descriptions.add(meta.description);
+    }
+  }
+  expect(titles.size).toBe(entries.length);
+  expect(descriptions.size).toBe(entries.length);
+});
 
 it("redirects language aliases to canonical URLs without losing query parameters", async () => {
   for (const path of paths) {
