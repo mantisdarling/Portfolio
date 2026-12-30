@@ -249,3 +249,19 @@ html[data-reduced] *,html[data-reduced] *::before,html[data-reduced] *::after {
 }
 @keyframes rise {from {opacity:0;transform:translateY(14px)}}
 @keyframes unfold {from {opacity:0;transform:scale(.7) rotate(-35deg)}}
+
+.archive-grid button {overflow-wrap:anywhere}
+.archive-grid button:is(#g2,#g3) {grid-column:span 2}
+.archive-grid button:is(#g2,#g3) .mat>div {aspect-ratio: 16 / 9}
+@media(max-width:767px){
+ .archive-grid button:not(#g2,#g3) .mat [role=img]>*:not(img):not(svg) {display:none}
+ .archive-grid button:not(#g2,#g3) .mat [role=img] {aspect-ratio:1}
+ .archive-grid button>div:last-child {padding:10px 3px 2px}
+}
+.gallery-view {animation:rise .28s ease-out;cursor:grab}
+html:has(dialog[open]) {overflow:hidden}
+
+@media(min-width:1024px){
+ .archive-grid #g1 .mat, .archive-grid #g4 .mat {flex:1}
+ .archive-grid #g1 .mat>div,.archive-grid #g4 .mat>div {height:100%}
+}

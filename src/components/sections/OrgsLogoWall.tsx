@@ -164,7 +164,7 @@ const groups = [
       hi: "शोध और शिक्षा",
       ru: "Наука и образование",
     },
-    names: ["UT Austin", "TACC", "IIT Madras", "Rubin Observatory", "NASA"],
+    names: ["UT Austin", "TACC", "IIT Madras"],
   },
   {
     label: { en: "Professional roles", hi: "पेशेवर भूमिकाएँ", ru: "Работа" },
@@ -179,6 +179,8 @@ const groups = [
     names: [
       "US Army DoD VDP",
       "UNICEF MUN",
+      "Rubin Observatory",
+      "NASA",
       "MultiGP",
       "Open Source Connect",
       "Techfest IITB",

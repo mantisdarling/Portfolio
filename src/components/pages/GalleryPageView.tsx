@@ -46,6 +46,20 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
   const [index, setIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<[number, number]>([0, 0]);
+  const descriptions: Record<string, string> = {
+    "g-nasa":
+      "A commemorative pass for submitting my name to the Dragonfly mission.",
+    "g-unicef":
+      "Model United Nations · A delegate welcome letter for the child protection committee.",
+    "g-nz":
+      "My delegate badge for the Commission on the Status of Women simulation.",
+    g1: "The UT Austin campus · My work with the HETDEX survey.",
+    g2: "Long-exposure light trails trace an FPV race course.",
+    g3: "Drone lab photograph · Cover for my SkillMe AI triage project.",
+    g4: "An essay on responsibility and human choices in AI systems.",
+    g5: "Independent participation in the public vulnerability disclosure program.",
+    g6: "Citizen science · Exploring deep-field observation footprints.",
+  };
   const entries: (GalleryItem & {
     group: number;
     href: string;
@@ -58,7 +72,10 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
         item.id === "g4"
           ? SITE.articleUrl
           : localizeHref(item.id === "g1" ? "/research" : "/about", locale),
-      caption: item.tag + " · " + item.year,
+      caption:
+        (locale === "en" ? descriptions[item.id] || item.tag : item.tag) +
+        " · " +
+        item.year,
     })),
     ...caseStudies(locale).map((p) => ({
       id: p.slug,
@@ -111,7 +128,7 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
             </button>
           ))}
         </div>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="archive-grid mt-6 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
           {items.map((item, idx) => (
             <button
               id={item.id}
@@ -119,8 +136,9 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
                 setIndex(idx);
                 dialog.current?.showModal();
               }}
-              aria-label={item.title + " · " + item.tag} key={item.id}
-              className="bounce-card scroll-mt-24 text-left group flex flex-col overflow-hidden rounded-[1.5rem] p-3"
+              aria-label={item.title + " · " + item.tag}
+              key={item.id}
+              className="bounce-card min-w-0 scroll-mt-24 text-left group flex flex-col overflow-hidden rounded-[1.5rem] p-2 md:p-3"
             >
               {item.image ? (
                 <div className="mat relative aspect-[4/3] w-full bg-[#f5f5f2]">
@@ -134,7 +152,7 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
                   />
                 </div>
               ) : (
-                <div className="mat">
+                <div className="mat w-full">
                   <ProjectArtwork
                     title={item.title}
                     label={`${item.tag} · ${item.year}`}
@@ -163,7 +181,7 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
                   </span>
                   <p className="text-[12px] text-[#686864]">{item.tag}</p>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] text-[#686864] tabular-nums">
+                <span className="hidden sm:inline shrink-0 font-mono text-[11px] text-[#686864] tabular-nums">
                   {item.year}
                 </span>
               </div>
@@ -177,6 +195,19 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") step(1);
             if (e.key === "ArrowLeft") step(-1);
+          }}
+          onPointerDown={(e) => {
+            if (e.pointerType === "mouse")
+              start.current = [e.clientX, e.clientY];
+          }}
+          onPointerUp={(e) => {
+            const dx = e.clientX - start.current[0];
+            if (
+              e.pointerType === "mouse" &&
+              Math.abs(dx) >
+                Math.max(55, Math.abs(e.clientY - start.current[1]))
+            )
+              step(dx < 0 ? 1 : -1);
           }}
           onTouchStart={(e) => {
             const t = e.touches[0];
@@ -217,9 +248,10 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
             </button>
           </div>
           {current.image || current.coverPhoto ? (
-            <div className="relative h-[60dvh]">
+            <div key={current.id} className="gallery-view relative h-[60dvh]">
               <Image
                 fill
+                draggable={false}
                 className="object-contain"
                 sizes="(max-width: 1000px) 94vw, 1000px"
                 src={(current.image || current.coverPhoto)!}

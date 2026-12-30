@@ -72,6 +72,7 @@ export function ProjectDetailView({
           {project.image ? (
             <div className="relative aspect-[16/9] w-full bg-[#f5f5f2]">
               <Image
+                loading="eager"
                 src={project.image}
                 alt={`${project.title} live screenshot`}
                 fill
