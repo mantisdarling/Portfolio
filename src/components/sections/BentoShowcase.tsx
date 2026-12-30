@@ -72,23 +72,23 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
 
         {/* Column 2 */}
         <div className="flex flex-col gap-3.5 lg:gap-4">
-          <div className="flex aspect-square flex-col justify-between rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-5">
+          <Link href={localizeHref("/research",locale)} className="flex aspect-square flex-col justify-between rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3 sm:p-5 hover:border-black/30">
             <div className="flex items-center justify-between text-[11px] text-[#686864]">
               <span className="font-mono">TACC / HETDEX</span>
               <span className="h-2 w-2 rounded-full bg-[#161615]" />
             </div>
             <div>
               <p className="font-mono text-3xl font-medium tracking-tight text-[#161615] tabular-nums">
-                2.2B<span className="text-sm text-[#686864]"> mi</span>
+                121.6<span className="text-sm text-[#686864]"> nm</span>
               </p>
               <p className="mt-1 text-[12px] text-[#686864]">
-                NASA Dragonfly · Titan
+                Lyα · H I
               </p>
             </div>
             <div className="rounded-full bg-[#161615] py-2 text-center text-[11px] font-medium text-white">
-              {copy.empiricalResearch}
+              {copy.empiricalResearch} ↗
             </div>
-          </div>
+          </Link>
 
           <Link
             href={localizeHref("/projects/idiot-box", locale)}
@@ -116,7 +116,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
           <div className="rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-4">
             <div className="rounded-xl border border-black/[0.05] bg-white p-3.5 shadow-sm">
               <p className="font-mono text-[10px] text-[#686864]">
-                MANTISDARLING · JUST NOW
+                MANTISDARLING · NEUROSCHED
               </p>
               <p className="mt-1 text-[13px] font-medium text-[#161615]">
                 {copy.kernelNote}

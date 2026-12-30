@@ -291,3 +291,13 @@ html:has(dialog[open]) {overflow:hidden}
 @media (prefers-reduced-motion: reduce) {
   html:not([data-full-motion]) .gallery-view,html:not([data-full-motion]) .dial-frame {animation:none}
 }
+
+@media(max-width:359px) {
+ #dial>a {left:4px;top:20px;font-size:10px;padding:6px}
+ .intro-title {font-size:2rem}
+ .archive-grid {gap:.5rem}
+ .archive-grid button:is(#g2,#g3) .mat>div {aspect-ratio: 4 / 3}
+}
+@media(max-height:650px){
+ #dial .sticky {top:-32px}
+}

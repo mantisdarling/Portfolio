@@ -229,6 +229,11 @@ export function mountRotaryDial({
   wheel.addEventListener("pointercancel", releaseDrag, { signal });
   wheel.addEventListener("lostpointercapture", releaseDrag, { signal });
   wheel.addEventListener("keydown", onKey, { signal });
+  stage.querySelectorAll<HTMLButtonElement>("[data-dial-step]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      if (!pointer) seek(stop(goal)-Number(button.dataset.dialStep)*step, speed);
+    },{signal});
+  });
   return () => {
     events.abort();
     observer.disconnect();

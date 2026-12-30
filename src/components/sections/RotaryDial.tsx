@@ -146,13 +146,13 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
     <section
       ref={wrapperRef}
       id="dial"
-      className={reduced ? "relative h-[max(36rem,78svh,min(100vw,48rem))] md:h-[100svh] bg-white" : "relative h-[225svh] bg-white md:h-[320svh]"}
+      className={reduced ? "relative h-[max(36rem,78svh,min(100vw,48rem))] md:h-[max(40rem,100svh)] bg-white" : "relative h-[225svh] bg-white md:h-[320svh]"}
       aria-label={copy.selectLabel}
     >
       <a href="#after-dial" className="absolute left-3 top-3 z-30 rounded-full bg-white px-3 py-2 text-xs shadow-sm">
         {{ en: "Skip dial ↓", hi: "आगे बढ़ें ↓", ru: "Пропустить ↓" }[locale]}
       </a>
-      <div ref={stageRef} className="sticky top-0 h-[max(36rem,78svh,min(100vw,48rem))] md:h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:40px] max-md:[--clearance:30px] max-md:[--radius:min(39cqw,50cqw_-_47px,max(120px,29svh))] max-md:[--rim:clamp(118px,calc(50svh_-_44cqw_-_48px),18svh)] md:[--rim:clamp(134px,12.5svh,148px)]">
+      <div ref={stageRef} className="sticky top-0 h-[max(36rem,78svh,min(100vw,48rem))] md:h-[max(40rem,100svh)] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:40px] max-md:[--clearance:30px] max-md:[--radius:min(39cqw,50cqw_-_47px,max(110px,27svh),218px)] max-md:[--rim:clamp(118px,calc(50svh_-_44cqw_-_48px),min(18svh,164px))] md:[--rim:clamp(134px,12.5svh,148px)]">
         <div
           ref={wheelRef}
           role="slider"
@@ -300,9 +300,17 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
 
           <div className="mt-[clamp(12px,3svh,28px)] text-center">
             <p className="text-[12px] text-[#686864]">{copy.selectLabel}</p>
-            <h3 className="mt-1.5 text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold tracking-[-0.03em] text-[#161615]">
-              {active.name}
-            </h3>
+            <div className="mt-1 flex items-center justify-center gap-2 sm:gap-4">
+              <button type="button" data-dial-step="-1"
+                className="pointer-events-auto size-11 shrink-0 rounded-full border border-black/15 text-xl hover:bg-white focus-visible:ring-2 disabled:opacity-30"
+                aria-label={{en:"Previous entry",hi:"पिछली प्रविष्टि",ru:"Предыдущая запись"}[locale]} disabled={activeIdx===0}>←</button>
+              <h3 className="w-[min(52vw,20rem)] text-balance text-[clamp(1.1rem,5vw,1.9rem)] font-semibold leading-tight tracking-[-0.03em] text-[#161615]">
+                {active.name}
+              </h3>
+              <button type="button" data-dial-step="1"
+                className="pointer-events-auto size-11 shrink-0 rounded-full border border-black/15 text-xl hover:bg-white focus-visible:ring-2 disabled:opacity-30"
+                aria-label={{en:"Next entry",hi:"अगली प्रविष्टि",ru:"Следующая запись"}[locale]} disabled={activeIdx===DIAL_ORGS.length-1}>→</button>
+            </div>
             <p className="mt-1 text-[13px] text-[#686864]">{active.role}</p>
           </div>
         </div>
