@@ -1,4 +1,3 @@
-import { ProjectLab } from "@/components/sections/ProjectLab";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,8 +5,8 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { ArchitectureTelemetryPanel } from "@/components/sections/ArchitectureTelemetryPanel";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
-import { caseStudies } from "@/data/caseStudies";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
+import { PROJECTS } from "@/data/portfolio";
 
 export function ProjectDetailView({
   slug,
@@ -16,35 +15,33 @@ export function ProjectDetailView({
   slug: string;
   locale?: Locale;
 }) {
-  const projects = caseStudies(locale);
-  const project = projects.find((p) => p.slug === slug);
+  const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) notFound();
 
   const copy = LOCALE_COPY[locale].pages.projectDetail;
-  const index = projects.indexOf(project);
-  const related = [...projects.slice(index + 1), ...projects.slice(0, index)].slice(0, 3);
+  const related = PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 3);
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
       <FloatingDock locale={locale} />
 
-      <main data-case={slug} className="wrap pb-24 pt-28">
+      <main className="wrap pb-24 pt-28">
         <Link
           href={localizeHref("/work", locale)}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#686864] transition-colors hover:text-[#161615]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#8a8a85] transition-colors hover:text-[#161615]"
         >
           <ArrowLeft size={14} /> {copy.backToWork}
         </Link>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-8">
-            <p className="font-mono text-[12px] text-[#686864]">
+            <p className="font-mono text-[12px] text-[#8a8a85]">
               {project.index} · {project.category}
             </p>
             <h1 className="text-[clamp(2.25rem,5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.03em]">
               {project.title}
             </h1>
-            <p className="max-w-2xl text-[17px] text-[#686864]">
+            <p className="max-w-2xl text-[17px] text-[#8a8a85]">
               {project.subtitle}
             </p>
           </div>
@@ -69,11 +66,10 @@ export function ProjectDetailView({
           </div>
         </div>
 
-        <div className="case-cover mt-10">
+        <div className="mat mt-10">
           {project.image ? (
             <div className="relative aspect-[16/9] w-full bg-[#f5f5f2]">
               <Image
-                loading="eager"
                 src={project.image}
                 alt={`${project.title} live screenshot`}
                 fill
@@ -92,22 +88,21 @@ export function ProjectDetailView({
           )}
         </div>
 
-        <div className="case-facts mt-8 grid grid-cols-1 divide-x divide-y divide-[#ebebe7] rounded-[1.25rem] border border-[#ebebe7] md:grid-cols-3 md:divide-y-0">
+        <div className="mt-8 grid grid-cols-2 divide-x divide-y divide-[#ebebe7] rounded-[1.25rem] border border-[#ebebe7] md:grid-cols-4 md:divide-y-0">
           {project.metrics.map((m) => (
-            <div key={m.label} className="min-w-0 break-words p-4">
+            <div key={m.label} className="p-6">
               <p className="text-2xl font-medium tracking-[-0.02em] text-[#161615] tabular-nums">
                 {m.value}
               </p>
-              <p className="mt-1 text-[12px] text-[#686864]">{m.label}</p>
+              <p className="mt-1 text-[12px] text-[#8a8a85]">{m.label}</p>
             </div>
           ))}
         </div>
 
-        <ProjectLab slug={slug} locale={locale} />
         <div className="mt-14 grid gap-12 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-7">
             <section className="space-y-2.5">
-              <h2 className="text-[13px] font-medium text-[#686864]">
+              <h2 className="text-[13px] font-medium text-[#8a8a85]">
                 {copy.problem}
               </h2>
               <p className="text-[16px] leading-[1.65] text-[#161615]/90">
@@ -115,29 +110,19 @@ export function ProjectDetailView({
               </p>
             </section>
             <section className="space-y-2.5">
-              <h2 className="text-[13px] font-medium text-[#686864]">
+              <h2 className="text-[13px] font-medium text-[#8a8a85]">
                 {copy.approach}
               </h2>
               <p className="text-[16px] leading-[1.65] text-[#161615]/90">
                 {project.architecture}
               </p>
             </section>
-            <section className="space-y-2.5">
-              <h2 className="text-[13px] font-medium text-[#686864]">
-                {
-                  { en: "Design lesson", hi: "डिज़ाइन से सीख", ru: "Вывод" }[
-                    locale
-                  ]
-                }
-              </h2>
-              <p className="leading-relaxed">{project.takeaway}</p>
-            </section>
           </div>
 
           <div className="space-y-5 lg:col-span-5">
             <div className="rounded-[1.25rem] border border-[#ebebe7] bg-[#f5f5f2] p-6">
-              <h2 className="text-[13px] font-medium text-[#686864]">
-                {copy.highlights} · {project.role}
+              <h2 className="text-[13px] font-medium text-[#8a8a85]">
+                {copy.highlights}
               </h2>
               <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-[#161615]">
                 {project.highlights.map((h) => (
@@ -163,11 +148,11 @@ export function ProjectDetailView({
         </div>
 
         {project.slug === "neurosched" && (
-          <ArchitectureTelemetryPanel locale={locale} variant="neurosched" />
+          <ArchitectureTelemetryPanel variant="neurosched" />
         )}
 
         <section className="mt-20 border-t border-[#ebebe7] pt-12">
-          <p className="mb-5 text-[13px] font-medium text-[#686864]">
+          <p className="mb-5 text-[13px] font-medium text-[#8a8a85]">
             {copy.continueExploring}
           </p>
           <div className="grid gap-5 md:grid-cols-3">
@@ -177,15 +162,13 @@ export function ProjectDetailView({
                 href={localizeHref(`/projects/${item.slug}`, locale)}
                 className="bounce-card rounded-[1.25rem] p-5"
               >
-                <p className="font-mono text-[11px] text-[#686864]">
+                <p className="font-mono text-[11px] text-[#8a8a85]">
                   {item.index} · {item.category}
                 </p>
                 <h3 className="mt-2 text-lg font-medium text-[#161615]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-[13px] text-[#686864]">
-                  {item.subtitle}
-                </p>
+                <p className="mt-1 text-[13px] text-[#8a8a85]">{item.subtitle}</p>
               </Link>
             ))}
           </div>

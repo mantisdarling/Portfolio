@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-
+import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/data/portfolio";
 
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
@@ -11,47 +11,132 @@ interface FooterMeadowProps {
   locale?: Locale;
 }
 
-export function FooterMeadow({
-  onOpenPalette,
-  locale = "en",
-}: FooterMeadowProps) {
+const VIDEO_SRC = "/videos/footer-meadow.mp4";
+const CROSSFADE_LEAD_SEC = 1.6;
+
+/**
+ * Compact minimal footer backed by a continuous crossfading alpine meadow video.
+ * A soft luminous dark veil runs evenly across the entire video so the full
+ * glowing scenery shines through while all footer text stays sharp and readable.
+ */
+export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps) {
   const copy = LOCALE_COPY[locale].footer;
+  const videoARef = useRef<HTMLVideoElement>(null);
+  const videoBRef = useRef<HTMLVideoElement>(null);
+  const [activeLayer, setActiveLayer] = useState<"a" | "b">("a");
+  const swappingRef = useRef(false);
+
+  useEffect(() => {
+    const a = videoARef.current;
+    const b = videoBRef.current;
+    if (!a || !b) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReduced) return;
+
+    void a.play().catch(() => {});
+
+    let swapTimer: number | null = null;
+
+    const makeHandler = (
+      current: HTMLVideoElement,
+      next: HTMLVideoElement,
+      nextKey: "a" | "b",
+    ) => {
+      return () => {
+        if (!current.duration || swappingRef.current) return;
+        const remaining = current.duration - current.currentTime;
+        if (remaining <= CROSSFADE_LEAD_SEC && remaining > 0) {
+          swappingRef.current = true;
+          next.currentTime = 0;
+          void next.play().catch(() => {});
+          setActiveLayer(nextKey);
+          if (swapTimer !== null) window.clearTimeout(swapTimer);
+          swapTimer = window.setTimeout(() => {
+            current.pause();
+            swappingRef.current = false;
+            swapTimer = null;
+          }, CROSSFADE_LEAD_SEC * 1000 + 120);
+        }
+      };
+    };
+
+    const onTimeA = makeHandler(a, b, "b");
+    const onTimeB = makeHandler(b, a, "a");
+
+    a.addEventListener("timeupdate", onTimeA);
+    b.addEventListener("timeupdate", onTimeB);
+    return () => {
+      if (swapTimer !== null) window.clearTimeout(swapTimer);
+      a.removeEventListener("timeupdate", onTimeA);
+      b.removeEventListener("timeupdate", onTimeB);
+    };
+  }, []);
+
   return (
-    <footer className="relative bg-[#101919] py-8">
+    <footer className="relative overflow-hidden border-t border-black/[0.06] bg-[#141714] py-11 sm:py-12">
+      {/* Dual-layer continuous crossfade video */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <video
+          ref={videoARef}
+          autoPlay
+          muted
+          playsInline
+          preload="metadata"
+          className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center brightness-[0.82] saturate-[1.12] transition-opacity duration-[1600ms] ease-in-out ${
+            activeLayer === "a" ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <source src={VIDEO_SRC} type="video/mp4" />
+        </video>
+        <video
+          ref={videoBRef}
+          muted
+          playsInline
+          preload="metadata"
+          className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center brightness-[0.82] saturate-[1.12] transition-opacity duration-[1600ms] ease-in-out ${
+            activeLayer === "b" ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <source src={VIDEO_SRC} type="video/mp4" />
+        </video>
+
+        {/* Even dark-frosted fading veil across the whole scenery */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.14) 0%, rgba(18,22,18,0.44) 55%, rgba(10,12,10,0.68) 100%)",
+          }}
+        />
+        {/* Soft luminous white glow kissing the edges */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(12,14,12,0.18) 38%, rgba(8,10,8,0.42) 100%)",
+          }}
+        />
+      </div>
+
       {/* Clean minimal footer row matching the previous layout */}
       <div className="wrap relative z-10 flex flex-wrap items-center justify-between gap-4 text-[13px] text-white/90">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
           <span className="font-medium text-white">© 2026 {SITE.name}</span>
-          <Link
-            href={localizeHref("/about", locale)}
-            className="transition-colors hover:text-white"
-          >
+          <Link href={localizeHref("/about", locale)} className="transition-colors hover:text-white">
             {copy.about}
           </Link>
-          <Link
-            href={localizeHref("/research", locale)}
-            className="transition-colors hover:text-white"
-          >
+          <Link href={localizeHref("/research", locale)} className="transition-colors hover:text-white">
             {copy.research}
           </Link>
-          <Link
-            href={localizeHref("/contact", locale)}
-            className="transition-colors hover:text-white"
-          >
+          <Link href={localizeHref("/contact", locale)} className="transition-colors hover:text-white">
             {copy.contact}
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href="#portfolio-top"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/50 text-xl hover:bg-white hover:text-black"
-            aria-label={
-              { en: "Back to top", hi: "शीर्ष पर जाएँ", ru: "Наверх" }[locale]
-            }
-          >
-            ↑
-          </a>
+        <div className="flex items-center gap-3">
           <a
             href={SITE.github}
             target="_blank"

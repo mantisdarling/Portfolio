@@ -12,15 +12,11 @@ import {
   X,
 } from "lucide-react";
 import { TERMINAL_OUTPUTS } from "@/data/commands";
-import { localizeHref } from "@/data/locales";
-import { caseStudies } from "@/data/caseStudies";
-import { PROFILE_CITATION, SITE, SPEAKER_BIO } from "@/data/portfolio";
+import { PROJECTS, PROFILE_CITATION, SITE, SPEAKER_BIO } from "@/data/portfolio";
 import { useSound } from "@/components/chrome/SoundProvider";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 
-import type { Locale } from "@/data/locales";
 interface CommandPaletteProps {
-  locale: Locale;
   open: boolean;
   onClose: () => void;
   onOpenContact?: () => void;
@@ -40,7 +36,6 @@ interface PaletteItem {
  * in the footer or `Cmd+K` / `Ctrl+K` anywhere on the site.
  */
 export function CommandPalette({
-  locale,
   open,
   onClose,
   onOpenContact,
@@ -52,9 +47,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [terminalLines, setTerminalLines] = useState<readonly string[] | null>(
-    null,
-  );
+  const [terminalLines, setTerminalLines] = useState<readonly string[] | null>(null);
   const [terminalCmd, setTerminalCmd] = useState<string>("");
 
   useFocusTrap(open, dialogRef, false);
@@ -80,6 +73,7 @@ export function CommandPalette({
   );
 
   const items: PaletteItem[] = useMemo(() => {
+
     const runTerm = (cmd: string, lines: readonly string[]) => {
       playPop();
       setTerminalCmd(cmd);
@@ -89,10 +83,10 @@ export function CommandPalette({
     const go = (href: string) => {
       playTick();
       onClose();
-      router.push(localizeHref(href, locale));
+      router.push(href);
     };
 
-    const projectItems: PaletteItem[] = caseStudies(locale).map((p) => ({
+    const projectItems: PaletteItem[] = PROJECTS.map((p) => ({
       id: `proj-${p.slug}`,
       group: "Case Studies",
       label: p.title,
@@ -106,11 +100,7 @@ export function CommandPalette({
       {
         id: "nav-research",
         group: "Navigate",
-        label: {
-          en: "Research & HETDEX",
-          hi: "शोध और HETDEX",
-          ru: "Исследования и HETDEX",
-        }[locale],
+        label: "Research & HETDEX",
         hint: "UT Austin TACC, Rubin Observatory, AI Ethics",
         keywords: "research hetdex tacc nasa rubin policy",
         action: () => go("/research"),
@@ -118,9 +108,7 @@ export function CommandPalette({
       {
         id: "nav-work",
         group: "Navigate",
-        label: { en: "All Work", hi: "सभी प्रोजेक्ट", ru: "Все проекты" }[
-          locale
-        ],
+        label: "All Work",
         hint: "View all 5 engineering & systems tracks",
         keywords: "work projects portfolio",
         action: () => go("/work"),
@@ -128,7 +116,7 @@ export function CommandPalette({
       {
         id: "nav-archive",
         group: "Navigate",
-        label: { en: "Visual Archive", hi: "गैलरी", ru: "Галерея" }[locale],
+        label: "Visual Archive",
         hint: "NASA Dragonfly, UNICEF, MUN credentials",
         keywords: "gallery archive nasa unicef mun",
         action: () => go("/gallery"),
@@ -136,11 +124,7 @@ export function CommandPalette({
       {
         id: "nav-about",
         group: "Navigate",
-        label: {
-          en: "About & Credentials",
-          hi: "परिचय और प्रमाणपत्र",
-          ru: "Обо мне и сертификаты",
-        }[locale],
+        label: "About & Credentials",
         hint: "IIT Madras, OSSU, experience, certifications",
         keywords: "about bio education certifications",
         action: () => go("/about"),
@@ -148,28 +132,20 @@ export function CommandPalette({
       {
         id: "nav-contact",
         group: "Navigate",
-        label: {
-          en: "Open Contact Form",
-          hi: "संपर्क करें",
-          ru: "Написать мне",
-        }[locale],
-        hint: "Ask about research or a project",
+        label: "Open Contact Form",
+        hint: "Send an inquiry via rate-limited intake",
         keywords: "contact email message",
         action: () => {
           playTick();
           onClose();
           if (onOpenContact) onOpenContact();
-          else go("/contact");
+          else router.push("/contact");
         },
       },
       {
         id: "copy-email",
         group: "Copy & Identity",
-        label: {
-          en: "Copy Primary Email",
-          hi: "ईमेल कॉपी करें",
-          ru: "Копировать почту",
-        }[locale],
+        label: "Copy Primary Email",
         hint: SITE.email,
         keywords: "copy email admin mantisdarling",
         action: () => copyValue("copy-email", SITE.email),
@@ -177,11 +153,7 @@ export function CommandPalette({
       {
         id: "copy-proton",
         group: "Copy & Identity",
-        label: {
-          en: "Copy Proton Email",
-          hi: "Proton ईमेल कॉपी करें",
-          ru: "Копировать Proton Mail",
-        }[locale],
+        label: "Copy Proton Email",
         hint: "mantisdarling@proton.me",
         keywords: "copy proton email pgp",
         action: () => copyValue("copy-proton", "mantisdarling@proton.me"),
@@ -189,11 +161,7 @@ export function CommandPalette({
       {
         id: "copy-bio",
         group: "Copy & Identity",
-        label: {
-          en: "Copy Short Speaker Bio",
-          hi: "परिचय कॉपी करें",
-          ru: "Копировать биографию",
-        }[locale],
+        label: "Copy Short Speaker Bio",
         hint: "Formatted academic & engineering bio",
         keywords: "copy bio speaker summary academic",
         action: () => copyValue("copy-bio", SPEAKER_BIO),
@@ -201,11 +169,7 @@ export function CommandPalette({
       {
         id: "copy-citation",
         group: "Copy & Identity",
-        label: {
-          en: "Copy Citation (BibTeX / ORCID)",
-          hi: "संदर्भ कॉपी करें",
-          ru: "Копировать ссылку",
-        }[locale],
+        label: "Copy Citation (BibTeX / ORCID)",
         hint: "mantisdarling2026 BibTeX entry",
         keywords: "copy citation bibtex orcid academic",
         action: () => copyValue("copy-citation", PROFILE_CITATION),
@@ -213,29 +177,15 @@ export function CommandPalette({
       {
         id: "download-cv",
         group: "Navigate",
-        label: {
-          en: "Download CV (PDF)",
-          hi: "सीवी डाउनलोड करें (PDF)",
-          ru: "Скачать резюме (PDF)",
-        }[locale],
-        hint: "English · 1 page",
+        label: "Download CV (PDF)",
+        hint: "Open formatted one-page summary for PDF export",
         keywords: "download cv resume pdf summary",
-        action: () => {
-          const a = document.createElement("a");
-          a.href = "/mantis-dave-cv.pdf";
-          a.download = "mantis-dave-cv.pdf";
-          a.click();
-          onClose();
-        },
+        action: () => go("/cv?print=1"),
       },
       {
         id: "copy-orcid",
         group: "Copy & Identity",
-        label: {
-          en: "Copy ORCID Research ID",
-          hi: "ORCID कॉपी करें",
-          ru: "Копировать ORCID",
-        }[locale],
+        label: "Copy ORCID Research ID",
         hint: "0009-0004-6916-3526",
         keywords: "copy orcid research id",
         action: () => copyValue("copy-orcid", SITE.orcid),
@@ -243,11 +193,7 @@ export function CommandPalette({
       {
         id: "copy-github",
         group: "Copy & Identity",
-        label: {
-          en: "Copy GitHub Profile URL",
-          hi: "GitHub लिंक कॉपी करें",
-          ru: "Копировать ссылку GitHub",
-        }[locale],
+        label: "Copy GitHub Profile URL",
         hint: "github.com/mantisdarling",
         keywords: "copy github profile",
         action: () => copyValue("copy-github", SITE.github),
@@ -289,7 +235,7 @@ export function CommandPalette({
         },
       },
     ];
-  }, [locale, copyValue, onClose, onOpenContact, playPop, playTick, router]);
+  }, [copyValue, onClose, onOpenContact, playPop, playTick, router]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -385,7 +331,7 @@ export function CommandPalette({
       >
         {/* Search / command input */}
         <div className="flex items-center gap-3 border-b border-[#ebebe7] px-4 py-3.5">
-          <Search size={16} className="shrink-0 text-[#686864]" />
+          <Search size={16} className="shrink-0 text-[#8a8a85]" />
           <input
             ref={inputRef}
             value={query}
@@ -393,21 +339,15 @@ export function CommandPalette({
               setQuery(e.target.value);
               setActiveIdx(0);
             }}
-            placeholder={
-              {
-                en: "Search projects and commands",
-                hi: "प्रोजेक्ट और कमांड खोजें",
-                ru: "Поиск проектов и команд",
-              }[locale]
-            }
+            placeholder="Jump to a project, copy email, or type whoami / neofetch / specs..."
             aria-label="Search commands and pages"
-            className="w-full rounded-md bg-transparent text-[14px] text-[#161615] placeholder:text-[#686864] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009dff]"
+            className="w-full rounded-md bg-transparent text-[14px] text-[#161615] placeholder:text-[#8a8a85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009dff]"
           />
           <button
             type="button"
             onClick={handleClose}
             aria-label="Close command palette"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#686864] transition-colors hover:bg-[#efefeb] hover:text-[#161615]"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#8a8a85] transition-colors hover:bg-[#efefeb] hover:text-[#161615]"
           >
             <X size={15} />
           </button>
@@ -426,18 +366,15 @@ export function CommandPalette({
                 clear
               </button>
             </div>
-            <pre className="overflow-x-auto whitespace-pre">
-              {terminalLines.join("\n")}
-            </pre>
+            <pre className="overflow-x-auto whitespace-pre">{terminalLines.join("\n")}</pre>
           </div>
         )}
 
         {/* Filtered results list */}
         <div className="max-h-[52vh] overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <p className="px-4 py-8 text-center text-[13px] text-[#686864]">
-              No matching commands. Try{" "}
-              <span className="font-mono text-[#161615]">whoami</span>,{" "}
+            <p className="px-4 py-8 text-center text-[13px] text-[#8a8a85]">
+              No matching commands. Try <span className="font-mono text-[#161615]">whoami</span>,{" "}
               <span className="font-mono text-[#161615]">neofetch</span>, or{" "}
               <span className="font-mono text-[#161615]">NeuroSched</span>.
             </p>
@@ -456,7 +393,7 @@ export function CommandPalette({
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="shrink-0 rounded-md bg-[#efefeb] px-2 py-0.5 font-mono text-[10px] text-[#686864]">
+                    <span className="shrink-0 rounded-md bg-[#efefeb] px-2 py-0.5 font-mono text-[10px] text-[#8a8a85]">
                       {item.group === "Case Studies"
                         ? "WORK"
                         : item.group === "Copy & Identity"
@@ -469,13 +406,13 @@ export function CommandPalette({
                       <p className="truncate text-[13px] font-medium text-[#161615]">
                         {item.label}
                       </p>
-                      <p className="truncate text-[11px] text-[#686864]">
+                      <p className="truncate text-[11px] text-[#8a8a85]">
                         {item.hint}
                       </p>
                     </div>
                   </div>
 
-                  <span className="shrink-0 text-[#686864]">
+                  <span className="shrink-0 text-[#8a8a85]">
                     {isCopied ? (
                       <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#161615]">
                         <Check size={13} /> Copied
@@ -495,7 +432,7 @@ export function CommandPalette({
         </div>
 
         {/* Footer keyboard hints */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ebebe7] bg-[#f5f5f2]/60 px-4 py-2 font-mono text-[10px] text-[#686864]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ebebe7] bg-[#f5f5f2]/60 px-4 py-2 font-mono text-[10px] text-[#8a8a85]">
           <div className="flex items-center gap-3">
             <span>↑↓ navigate</span>
             <span className="inline-flex items-center gap-1">

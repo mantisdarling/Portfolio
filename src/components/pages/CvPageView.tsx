@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { ArrowLeft, Printer } from "lucide-react";
-import { caseStudies } from "@/data/caseStudies";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 import {
   CERTIFICATIONS,
   EXPERIENCE_HIGHLIGHTS,
+  PROJECTS,
   SITE,
   SPEAKER_BIO,
 } from "@/data/portfolio";
@@ -16,7 +16,6 @@ import {
  * Clean, single-page print-optimized CV view.
  */
 export function CvPageView({ locale = "en" }: { locale?: Locale }) {
-  const projects = caseStudies(locale);
   const copy = LOCALE_COPY[locale].pages.cv;
 
   useEffect(() => {
@@ -30,14 +29,13 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
 
   return (
     <div className="min-h-screen bg-[#f5f5f2] px-4 py-8 text-[#161615] print:bg-white print:p-0">
-      <div className="mx-auto mb-6 flex flex-wrap gap-3 max-w-[820px] items-center justify-between print:hidden">
+      <div className="mx-auto mb-6 flex max-w-[820px] items-center justify-between print:hidden">
         <Link
           href={localizeHref("/about", locale)}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#686864] transition-colors hover:text-[#161615]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#8a8a85] transition-colors hover:text-[#161615]"
         >
           <ArrowLeft size={14} /> {copy.backToAbout}
         </Link>
-        <a download href="/mantis-dave-cv.pdf" className="text-sm underline underline-offset-4">{{en:"Download",hi:"डाउनलोड",ru:"Скачать"}[locale]} PDF (EN)</a>
         <button
           type="button"
           onClick={() => window.print()}
@@ -47,17 +45,17 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
         </button>
       </div>
 
-      <article className="cv-sheet mx-auto max-w-[820px] rounded-2xl border border-black/[0.08] bg-white p-8 shadow-sm sm:p-12 print:max-w-none print:rounded-none print:border-0 print:p-6 print:shadow-none">
+      <article className="mx-auto max-w-[820px] rounded-2xl border border-black/[0.08] bg-white p-8 shadow-sm sm:p-12 print:max-w-none print:rounded-none print:border-0 print:p-6 print:shadow-none">
         <header className="border-b border-[#ebebe7] pb-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#161615]">
               {SITE.name}
             </h1>
-            <span className="font-mono text-[11px] text-[#686864]">
+            <span className="font-mono text-[11px] text-[#8a8a85]">
               {SITE.website} · {SITE.email}
             </span>
           </div>
-          <p className="mt-1 text-[13px] font-medium text-[#686864]">
+          <p className="mt-1 text-[13px] font-medium text-[#8a8a85]">
             {SITE.role} · {SITE.location} · ORCID 0009-0004-6916-3526
           </p>
           <p className="mt-3 text-[12px] leading-relaxed text-[#161615]/85">
@@ -66,7 +64,7 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
         </header>
 
         <section className="mt-5">
-          <h2 className="font-mono text-[10px] uppercase tracking-wider text-[#686864]">
+          <h2 className="font-mono text-[10px] uppercase tracking-wider text-[#8a8a85]">
             {copy.experienceHeading}
           </h2>
           <div className="mt-2.5 space-y-2.5">
@@ -83,7 +81,7 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
                     {item.summary}
                   </p>
                 </div>
-                <span className="shrink-0 font-mono text-[10px] text-[#686864]">
+                <span className="shrink-0 font-mono text-[10px] text-[#8a8a85]">
                   {item.period}
                 </span>
               </div>
@@ -92,18 +90,18 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         <section className="mt-5 border-t border-[#ebebe7] pt-4">
-          <h2 className="font-mono text-[10px] uppercase tracking-wider text-[#686864]">
+          <h2 className="font-mono text-[10px] uppercase tracking-wider text-[#8a8a85]">
             {copy.projectsHeading}
           </h2>
           <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-            {projects.map((project) => (
+            {PROJECTS.map((project) => (
               <div
                 key={project.slug}
                 className="rounded-lg bg-[#f5f5f2] p-2.5 print:border print:border-[#ebebe7] print:bg-white"
               >
                 <p className="text-[12px] font-semibold text-[#161615]">
                   {project.title} ·{" "}
-                  <span className="font-normal text-[#686864]">
+                  <span className="font-normal text-[#8a8a85]">
                     {project.stack.slice(0, 3).join(", ")}
                   </span>
                 </p>
@@ -117,7 +115,7 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
 
         <section className="mt-5 grid gap-6 border-t border-[#ebebe7] pt-4 sm:grid-cols-2">
           <div>
-            <h2 className="font-mono text-[10px] uppercase tracking-wider text-[#686864]">
+            <h2 className="font-mono text-[10px] uppercase tracking-wider text-[#8a8a85]">
               {copy.educationHeading}
             </h2>
             <ul className="mt-2 space-y-1.5 text-[11px] text-[#161615]/85">
@@ -134,7 +132,7 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           <div>
-            <h2 className="font-mono text-[10px] uppercase tracking-wider text-[#686864]">
+            <h2 className="font-mono text-[10px] uppercase tracking-wider text-[#8a8a85]">
               {copy.credentialsHeading}
             </h2>
             <ul className="mt-2 space-y-1 text-[11px] text-[#161615]/85">

@@ -37,7 +37,7 @@ export function AboutPageView({ locale = "en" }: { locale?: Locale }) {
               {SITE.aboutBio.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <p className="text-[#686864]">
+              <p className="text-[#8a8a85]">
                 {copy.outroBeforeCallsign}{" "}
                 <strong className="font-medium text-[#161615]">
                   MANTISDARLING (#50772)
@@ -52,7 +52,7 @@ export function AboutPageView({ locale = "en" }: { locale?: Locale }) {
 
         <div className="mt-20 grid gap-12 border-t border-[#ebebe7] pt-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="text-[13px] font-medium text-[#686864]">
+            <h2 className="text-[13px] font-medium text-[#8a8a85]">
               {copy.experienceHeading}
             </h2>
             <div className="mt-6 divide-y divide-[#ebebe7] border-y border-[#ebebe7]">
@@ -63,13 +63,13 @@ export function AboutPageView({ locale = "en" }: { locale?: Locale }) {
                 >
                   <div className="sm:col-span-4">
                     <p className="text-[14px] font-medium">{item.org}</p>
-                    <p className="font-mono text-[11px] text-[#686864]">
+                    <p className="font-mono text-[11px] text-[#8a8a85]">
                       {item.period}
                     </p>
                   </div>
                   <div className="sm:col-span-8">
                     <p className="text-[14px] font-medium">{item.role}</p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-[#686864]">
+                    <p className="mt-1 text-[13px] leading-relaxed text-[#8a8a85]">
                       {item.summary}
                     </p>
                   </div>
@@ -79,7 +79,7 @@ export function AboutPageView({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           <div className="lg:col-span-5">
-            <h2 className="text-[13px] font-medium text-[#686864]">
+            <h2 className="text-[13px] font-medium text-[#8a8a85]">
               {copy.certsHeading}
             </h2>
             <ul className="mt-6 divide-y divide-[#ebebe7] border-y border-[#ebebe7]">
@@ -90,9 +90,9 @@ export function AboutPageView({ locale = "en" }: { locale?: Locale }) {
                 >
                   <div>
                     <p className="text-[13px] font-medium">{cert.title}</p>
-                    <p className="text-[12px] text-[#686864]">{cert.issuer}</p>
+                    <p className="text-[12px] text-[#8a8a85]">{cert.issuer}</p>
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] text-[#686864]">
+                  <span className="shrink-0 font-mono text-[11px] text-[#8a8a85]">
                     {cert.date}
                   </span>
                 </li>

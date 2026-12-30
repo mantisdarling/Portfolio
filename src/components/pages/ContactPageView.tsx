@@ -1,6 +1,5 @@
 "use client";
 
-import { SceneVideo } from "@/components/ui/SceneVideo";
 import { useState } from "react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { ContactModal } from "@/components/chrome/ContactModal";
@@ -13,21 +12,17 @@ export function ContactPageView({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale].pages.contact;
 
   return (
-    <div className="relative isolate min-h-screen bg-[#101919] text-white">
+    <div className="min-h-screen bg-white text-[#161615]">
       <FloatingDock locale={locale} onOpenContact={() => setOpen(true)} />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-        <SceneVideo name="footer-meadow" className="size-full object-cover" />
-        <div className="absolute inset-0 bg-black/65 md:bg-linear-to-r md:from-[#091519]/95 md:via-[#091519]/80 md:to-black/15" />
-      </div>
       <main className="wrap flex min-h-[100svh] flex-col justify-center pb-20 pt-28">
         <div className="max-w-xl space-y-6">
-          <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white text-black px-3.5 py-1.5 text-[13px] font-medium">
+          <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
             <span>{copy.pill}</span>
           </div>
           <h1 className="text-[clamp(2.25rem,5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.03em]">
             {copy.heading}
           </h1>
-          <p className="text-[15px] leading-relaxed text-white/90">
+          <p className="text-[15px] leading-relaxed text-[#8a8a85]">
             {copy.intro}
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -36,21 +31,21 @@ export function ContactPageView({ locale = "en" }: { locale?: Locale }) {
             </MetalButton>
             <a
               href={`mailto:${SITE.email}`}
-              className="text-[14px] font-medium text-white underline decoration-[#c6c6c0] underline-offset-4 hover:decoration-white"
+              className="text-[14px] font-medium text-[#161615] underline decoration-[#c6c6c0] underline-offset-4 hover:decoration-[#161615]"
             >
               {SITE.email}
             </a>
           </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/30 pt-6 text-[13px] text-white/90">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[#ebebe7] pt-6 text-[13px] text-[#8a8a85]">
             {SITE.altEmails.map((em) => (
-              <a key={em} href={`mailto:${em}`} className="hover:underline">
+              <a key={em} href={`mailto:${em}`} className="hover:text-[#161615]">
                 {em}
               </a>
             ))}
           </div>
         </div>
       </main>
-      <ContactModal locale={locale} open={open} onClose={() => setOpen(false)} />
+      <ContactModal open={open} onClose={() => setOpen(false)} />
     </div>
   );
 }

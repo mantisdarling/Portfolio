@@ -1,104 +1,158 @@
-// Technical source and benchmark table: github.com/mantisdarling/NeuroSched#performance-benchmarks
-export type Text = [string, string, string];
-export type Stage = { name: string; text: Text };
-export const NEUROSCHED_NODES: Stage[] = [
+export interface ArchNode {
+  id: string;
+  step: string;
+  title: string;
+  scope: string;
+  detail: string;
+  io: string;
+}
+
+export interface SchedulerTask {
+  pid: string;
+  name: string;
+  burstMs: number;
+  waitMs: number;
+  ioRatio: string;
+  mlpScore: number;
+  rrOrder: number;
+  mlpOrder: number;
+}
+
+export const NEUROSCHED_NODES: ArchNode[] = [
   {
-    name: "01 / Multiboot2",
-    text: [
-      "The bootloader passes control to the x86 kernel.",
-      "बूटलोडर नियंत्रण x86 कर्नेल को देता है।",
-      "Загрузчик передаёт управление ядру x86.",
-    ],
+    id: "bios",
+    step: "01",
+    title: "BIOS & Multiboot",
+    scope: "Real Mode -> 32-bit Protected Mode",
+    detail:
+      "Bootloader hands off control with A20 gate enabled, setting up the initial stack and Multiboot header so the kernel can enter 32-bit protected mode without OS dependencies.",
+    io: "0x7C00 / 0x100000",
   },
   {
-    name: "02 / x87",
-    text: [
-      "Assembly sets up the stack and enables floating-point math.",
-      "असेंबली स्टैक और फ़्लोटिंग पॉइंट गणना तैयार करती है।",
-      "Код на ассемблере настраивает стек и вычисления с плавающей точкой.",
-    ],
+    id: "gdt-idt",
+    step: "02",
+    title: "GDT & IDT Tables",
+    scope: "Descriptor Rings & PIT IRQ0",
+    detail:
+      "Initializes the Global Descriptor Table for flat 4 GB code/data segments and wires the Interrupt Descriptor Table to capture Programmable Interval Timer (IRQ0) ticks.",
+    io: "IRQ0 / 1000 Hz",
   },
   {
-    name: "03 / C",
-    text: [
-      "The kernel prepares runnable tasks for scheduling.",
-      "कर्नेल चलने योग्य कार्य तैयार करता है।",
-      "Ядро готовит задачи к планированию.",
-    ],
+    id: "kmain",
+    step: "03",
+    title: "Freestanding kmain",
+    scope: "Bare-Metal C Kernel",
+    detail:
+      "Allocates static Task Control Blocks (TCBs), maps the VGA text buffer for deterministic kernel diagnostics, and initializes the zero-allocation run queue.",
+    io: "Static TCB Pool",
   },
   {
-    name: "04 / 5 inputs",
-    text: [
-      "Each task supplies wait time, remaining work, priority, I/O dependence and yield count.",
-      "हर कार्य के लिए प्रतीक्षा, बचा काम, प्राथमिकता, I/O निर्भरता और नियंत्रण छोड़ने की संख्या देखी जाती है।",
-      "Для каждой задачи учитываются ожидание, остаток работы, приоритет, зависимость от ввода-вывода и число уступок процессора.",
-    ],
+    id: "features",
+    step: "04",
+    title: "Task Feature Vector",
+    scope: "Runtime Telemetry Capture",
+    detail:
+      "Extracts 4 lightweight integer metrics per ready task on every timer tick: remaining burst estimate, accumulated wait time, recent I/O yield count, and priority class.",
+    io: "4 x int32 features",
   },
   {
-    name: "05 / MLP",
-    text: [
-      "A neural network in freestanding C scores the candidates.",
-      "सी में बना न्यूरल नेटवर्क हर कार्य का स्कोर तय करता है।",
-      "Нейронная сеть на C оценивает задачи.",
-    ],
+    id: "mlp",
+    step: "05",
+    title: "Embedded MLP Engine",
+    scope: "Fixed-Point INT8 Inference",
+    detail:
+      "Runs a compact multi-layer perceptron directly inside kernel space using integer arithmetic (no FPU or libc required) to score which task minimizes overall wait time.",
+    io: "4 -> 8 -> 1 MLP",
   },
   {
-    name: "06 / Round-robin",
-    text: [
-      "If every score falls below 0.65, the kernel uses round-robin for that tick.",
-      "सभी स्कोर 0.65 से कम होने पर उस टिक में राउंड रॉबिन चलता है।",
-      "Если все оценки ниже 0,65, на этом такте используется циклический алгоритм.",
-    ],
-  },
-];
-export const HETDEX_NODES: Stage[] = [
-  {
-    name: "HETDEX",
-    text: [
-      "As an affiliated researcher at UT Austin, I collaborate on HETDEX, a survey that uses spectra to map distant galaxies.",
-      "UT ऑस्टिन में संबद्ध शोधकर्ता के रूप में मैं HETDEX से जुड़ा हूँ। यह सर्वेक्षण स्पेक्ट्रा से दूर की आकाशगंगाओं का मानचित्र बनाता है।",
-      "В UT Austin я сотрудничаю с HETDEX. Обзор использует спектры для картирования далёких галактик.",
-    ],
-  },
-  {
-    name: "VIRUS",
-    text: [
-      "The Hobby–Eberly Telescope collects spectra across the 350–550 nm band.",
-      "हॉबी–एबरली दूरबीन 350–550 नैनोमीटर के स्पेक्ट्रा एकत्र करती है।",
-      "Телескоп Хобби — Эберли собирает спектры в диапазоне 350–550 нм.",
-    ],
-  },
-  {
-    name: "TACC",
-    text: [
-      "The Texas Advanced Computing Center provides computing resources for survey processing.",
-      "टेक्सस एडवांस्ड कंप्यूटिंग सेंटर सर्वेक्षण के डेटा के लिए संसाधन देता है।",
-      "Вычислительный центр TACC предоставляет ресурсы для обработки наблюдений.",
-    ],
-  },
-  {
-    name: "Dark Energy Explorers",
-    text: [
-      "In this citizen science project, volunteers review candidates from the survey.",
-      "इस नागरिक विज्ञान परियोजना में स्वयंसेवक सर्वेक्षण के संभावित स्रोतों को देखते हैं।",
-      "В этом проекте гражданской науки добровольцы проверяют объекты из обзора.",
-    ],
+    id: "switch",
+    step: "06",
+    title: "Context Switch",
+    scope: "Register & Stack Swap",
+    detail:
+      "Saves general-purpose registers and ESP/EIP of the outgoing task and dispatches the highest-scoring TCB immediately, cutting tail wait times compared to blind Round-Robin.",
+    io: "iret / ESP swap",
   },
 ];
-export const measurements = [
+
+export const INITIAL_SCHEDULER_TASKS: SchedulerTask[] = [
   {
-    label: ["Average wait", "औसत प्रतीक्षा", "Среднее ожидание"],
-    rr: 34.4,
-    neural: 28.6,
+    pid: "PID 01",
+    name: "vga_telemetry",
+    burstMs: 2,
+    waitMs: 14,
+    ioRatio: "82% I/O",
+    mlpScore: 0.94,
+    rrOrder: 4,
+    mlpOrder: 1,
   },
   {
-    label: ["Turnaround", "पूरा होने का समय", "Время оборота"],
-    rr: 40.8,
-    neural: 35,
+    pid: "PID 02",
+    name: "uart_input",
+    burstMs: 3,
+    waitMs: 11,
+    ioRatio: "76% I/O",
+    mlpScore: 0.89,
+    rrOrder: 2,
+    mlpOrder: 2,
   },
   {
-    label: ["Workload completion", "कुल अवधि", "Вся нагрузка"],
-    rr: 64,
-    neural: 64,
+    pid: "PID 03",
+    name: "mlp_trainer",
+    burstMs: 18,
+    waitMs: 4,
+    ioRatio: "12% I/O",
+    mlpScore: 0.41,
+    rrOrder: 1,
+    mlpOrder: 4,
+  },
+  {
+    pid: "PID 04",
+    name: "mem_scrub",
+    burstMs: 9,
+    waitMs: 7,
+    ioRatio: "35% I/O",
+    mlpScore: 0.63,
+    rrOrder: 3,
+    mlpOrder: 3,
+  },
+];
+
+export const HETDEX_NODES: ArchNode[] = [
+  {
+    id: "virus",
+    step: "01",
+    title: "VIRUS IFU Array",
+    scope: "Hobby-Eberly Telescope",
+    detail:
+      "Captures wide-field optical spectra across thousands of fiber-optic bundles simultaneously, targeting Lyman-alpha emitting galaxies at high redshift.",
+    io: "350 to 550 nm",
+  },
+  {
+    id: "tacc",
+    step: "02",
+    title: "TACC Supercomputing",
+    scope: "UT Austin Compute Cluster",
+    detail:
+      "Processes raw fiber exposures through calibration, sky-subtraction, and emission-line detection pipelines at scale.",
+    io: "Batch HPC",
+  },
+  {
+    id: "dee",
+    step: "03",
+    title: "Dark Energy Explorers",
+    scope: "NASA Citizen Science",
+    detail:
+      "Pairs human visual verification with automated spectral scoring to separate real distant galaxies from cosmic rays, noise, and nearby artifacts.",
+    io: "Spectral Triage",
+  },
+  {
+    id: "rubin",
+    step: "04",
+    title: "Rubin Deep-Field",
+    scope: "NSF & DOE Observatory",
+    detail:
+      "Cross-references deep-space telescope imaging to tag faint galaxy morphologies and unusual transient light signals.",
+    io: "Deep-Field Catalog",
   },
 ];

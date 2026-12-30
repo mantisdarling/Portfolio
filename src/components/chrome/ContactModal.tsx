@@ -4,9 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { X, CheckCircle2, AlertCircle } from "lucide-react";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 
-import type { Locale } from "@/data/locales";
 interface ContactModalProps {
-  locale: Locale;
   open: boolean;
   onClose: () => void;
 }
@@ -20,7 +18,7 @@ type SubmitState =
 /**
  * Inquiry modal wired to POST /api/contact with a per-session UUID idempotency key.
  */
-export function ContactModal({ locale, open, onClose }: ContactModalProps) {
+export function ContactModal({ open, onClose }: ContactModalProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -86,8 +84,7 @@ export function ContactModal({ locale, open, onClose }: ContactModalProps) {
       if (!response.ok || !data.accepted) {
         setState({
           kind: "error",
-          message:
-            data.error ?? "Unable to send your message. Please try again.",
+          message: data.error ?? "Unable to send your message. Please try again.",
         });
         return;
       }
@@ -120,36 +117,24 @@ export function ContactModal({ locale, open, onClose }: ContactModalProps) {
     >
       <div
         ref={dialogRef}
-        className="max-h-[92dvh] overflow-y-auto w-full max-w-xl rounded-[1.75rem] border border-black/[0.08] bg-white p-6 text-[#161615] shadow-[0_30px_80px_-24px_rgba(0,0,0,0.3)] md:p-8"
+        className="w-full max-w-xl rounded-[1.75rem] border border-black/[0.08] bg-white p-6 text-[#161615] shadow-[0_30px_80px_-24px_rgba(0,0,0,0.3)] md:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-6 flex items-start justify-between gap-4 border-b border-[#ebebe7] pb-4">
           <div>
-            <p className="font-mono text-[11px] text-[#686864]">
-              {{ en: "Contact", hi: "संपर्क", ru: "Контакты" }[locale]}
-            </p>
+            <p className="font-mono text-[11px] text-[#8a8a85]">Contact</p>
             <h2
               id="contact-modal-title"
               className="mt-1 text-2xl font-medium tracking-[-0.02em]"
             >
-              {
-                {
-                  en: "Start a conversation",
-                  hi: "बात शुरू करें",
-                  ru: "Напишите мне",
-                }[locale]
-              }
+              Start a conversation
             </h2>
           </div>
           <button
             type="button"
             onClick={handleClose}
-            aria-label={
-              { en: "Close contact dialog", hi: "बंद करें", ru: "Закрыть" }[
-                locale
-              ]
-            }
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#686864] transition-colors hover:bg-[#efefeb] hover:text-[#161615]"
+            aria-label="Close contact dialog"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#8a8a85] transition-colors hover:bg-[#efefeb] hover:text-[#161615]"
           >
             <X size={18} />
           </button>
@@ -159,26 +144,13 @@ export function ContactModal({ locale, open, onClose }: ContactModalProps) {
           <div className="space-y-4 py-4">
             <div className="flex items-center gap-2.5 text-[#161615]">
               <CheckCircle2 size={20} />
-              <span className="text-[15px] font-medium">
-                {
-                  {
-                    en: "Message queued",
-                    hi: "संदेश कतार में है",
-                    ru: "Сообщение в очереди",
-                  }[locale]
-                }
-              </span>
+              <span className="text-[15px] font-medium">Message queued</span>
             </div>
-            <p className="text-[14px] leading-relaxed text-[#686864]">
-              {
-                {
-                  en: "Your inquiry was accepted and queued for delivery. I usually respond within 24 hours.",
-                  hi: "आपका संदेश मिल गया है। आमतौर पर मैं 24 घंटे में जवाब देता हूँ।",
-                  ru: "Заявка принята. Обычно я отвечаю в течение суток.",
-                }[locale]
-              }
+            <p className="text-[14px] leading-relaxed text-[#8a8a85]">
+              Your inquiry was accepted and queued for delivery. I usually
+              respond within 24 hours.
             </p>
-            <p className="font-mono text-[11px] text-[#686864]">
+            <p className="font-mono text-[11px] text-[#8a8a85]">
               Ref: {state.submissionId}
               {state.mode ? ` · ${state.mode}` : ""}
             </p>
@@ -187,7 +159,7 @@ export function ContactModal({ locale, open, onClose }: ContactModalProps) {
               onClick={handleClose}
               className="mt-2 rounded-full bg-[#161615] px-5 py-2.5 text-[13px] font-medium text-white transition-opacity hover:opacity-85"
             >
-              {{ en: "Close", hi: "बंद करें", ru: "Закрыть" }[locale]}
+              Close
             </button>
           </div>
         ) : (
@@ -205,8 +177,8 @@ export function ContactModal({ locale, open, onClose }: ContactModalProps) {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block space-y-1.5">
-                <span className="text-[12px] font-medium text-[#686864]">
-                  {{ en: "Name", hi: "नाम", ru: "Имя" }[locale]}
+                <span className="text-[12px] font-medium text-[#8a8a85]">
+                  Name
                 </span>
                 <input
                   required
@@ -214,16 +186,14 @@ export function ContactModal({ locale, open, onClose }: ContactModalProps) {
                   maxLength={80}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder={
-                    { en: "Your name", hi: "आपका नाम", ru: "Ваше имя" }[locale]
-                  }
+                  placeholder="Your name"
                   className="w-full rounded-xl border border-black/[0.1] bg-[#f5f5f2] px-3.5 py-2.5 text-[14px] text-[#161615] transition-colors focus:border-[#161615] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009dff]"
                 />
               </label>
 
               <label className="block space-y-1.5">
-                <span className="text-[12px] font-medium text-[#686864]">
-                  {{ en: "Email", hi: "ईमेल", ru: "Почта" }[locale]}
+                <span className="text-[12px] font-medium text-[#8a8a85]">
+                  Email
                 </span>
                 <input
                   required
@@ -238,8 +208,8 @@ export function ContactModal({ locale, open, onClose }: ContactModalProps) {
             </div>
 
             <label className="block space-y-1.5">
-              <span className="text-[12px] font-medium text-[#686864]">
-                {{ en: "Subject", hi: "विषय", ru: "Тема" }[locale]}
+              <span className="text-[12px] font-medium text-[#8a8a85]">
+                Subject
               </span>
               <input
                 required
@@ -247,20 +217,14 @@ export function ContactModal({ locale, open, onClose }: ContactModalProps) {
                 maxLength={120}
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder={
-                  {
-                    en: "Research collaboration or project inquiry",
-                    hi: "शोध या प्रोजेक्ट",
-                    ru: "Исследование или проект",
-                  }[locale]
-                }
+                placeholder="Research collaboration or project inquiry"
                 className="w-full rounded-xl border border-black/[0.1] bg-[#f5f5f2] px-3.5 py-2.5 text-[14px] text-[#161615] transition-colors focus:border-[#161615] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009dff]"
               />
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-[12px] font-medium text-[#686864]">
-                {{ en: "Message", hi: "संदेश", ru: "Сообщение" }[locale]}
+              <span className="text-[12px] font-medium text-[#8a8a85]">
+                Message
               </span>
               <textarea
                 required
@@ -269,43 +233,28 @@ export function ContactModal({ locale, open, onClose }: ContactModalProps) {
                 maxLength={2000}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder={
-                  {
-                    en: "Share a quick note about what you are working on.",
-                    hi: "अपने काम के बारे में लिखें।",
-                    ru: "Расскажите о вашем проекте.",
-                  }[locale]
-                }
+                placeholder="Share a quick note about what you are working on."
                 className="w-full resize-none rounded-xl border border-black/[0.1] bg-[#f5f5f2] px-3.5 py-2.5 text-[14px] text-[#161615] transition-colors focus:border-[#161615] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009dff]"
               />
             </label>
 
             {state.kind === "error" && (
               <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-[13px] text-red-900">
-                <AlertCircle
-                  size={16}
-                  className="mt-0.5 shrink-0 text-red-600"
-                />
+                <AlertCircle size={16} className="mt-0.5 shrink-0 text-red-600" />
                 <span>{state.message}</span>
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <span className="font-mono text-[11px] text-[#686864]">
-                admin@mantisdarling.in
+              <span className="font-mono text-[11px] text-[#8a8a85]">
+                Validated · Rate limited
               </span>
               <button
                 type="submit"
                 disabled={state.kind === "submitting"}
                 className="rounded-full bg-[#161615] px-6 py-2.5 text-[13px] font-medium text-white transition-opacity hover:opacity-85 disabled:opacity-50"
               >
-                {state.kind === "submitting"
-                  ? { en: "Sending…", hi: "भेज रहे हैं…", ru: "Отправка…" }[
-                      locale
-                    ]
-                  : { en: "Send message", hi: "भेजें", ru: "Отправить" }[
-                      locale
-                    ]}
+                {state.kind === "submitting" ? "Sending..." : "Send message"}
               </button>
             </div>
           </form>

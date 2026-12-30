@@ -36,7 +36,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
       desc: copy.explore.cards.work.desc,
       tags: ["NeuroSched", "Idiot Box", "wonderBroadcast"],
       href: localizeHref("/work", locale),
-      image: "/images/projects/neurosched.png",
+      image: "/images/nasa-dragonfly.jpg",
     },
     {
       title: copy.explore.cards.archive.title,
@@ -86,138 +86,89 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
-      <FloatingDock
-        locale={locale}
-        onOpenContact={() => setContactOpen(true)}
-        onSearch={() => setPaletteOpen(true)}
-      />
+      <FloatingDock locale={locale} onOpenContact={() => setContactOpen(true)} />
 
-      <main id="portfolio-top" tabIndex={-1}>
-        <section
-          className="wrap first-view"
-          data-mascot-seat="hero"
-          onPointerLeave={({ currentTarget }) => {
-            currentTarget.style.removeProperty("--orbit");
-            currentTarget.style.removeProperty("--light-x");
-            currentTarget.style.removeProperty("--light-y");
-          }}
-          onPointerMove={(event) => {
-            if (event.pointerType !== "mouse" || document.documentElement.hasAttribute("data-reduced")) return;
-            const box = event.currentTarget.getBoundingClientRect();
-            const x = (event.clientX - box.left) / box.width;
-            const y = (event.clientY - box.top) / box.height;
-            event.currentTarget.style.setProperty("--orbit", (x - y) * 32 + "deg");
-            event.currentTarget.style.setProperty(
-              "--light-x",
-              x * 100 + "%",
-            );
-            event.currentTarget.style.setProperty(
-              "--light-y",
-              y * 100 + "%",
-            );
-          }}
-        >
-          <div className="intro-copy">
-            <div className="mb-6 flex items-center gap-3 font-mono text-xs tracking-wide">
+      <main>
+        {/* Hero */}
+        <section className="wrap grid min-h-[100svh] grid-cols-1 grid-rows-[auto_1fr_auto] gap-8 pb-10 pt-24 sm:grid-cols-[1fr_auto] sm:pt-28">
+          {/* Top-left: circular portrait + greeting */}
+          <div className="flex items-start gap-4" data-mascot-seat="hero">
+            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-black/[0.06] bg-[#efefeb]">
               <Image
                 src="/images/portrait.png"
                 alt={SITE.name}
-                width={44}
-                height={44}
-                className="size-11 rounded-full object-cover object-top grayscale"
+                fill
+                sizes="48px"
+                className="object-cover object-top grayscale"
                 priority
               />
-              {SITE.brand} <span aria-hidden="true">/</span> {SITE.location}
             </div>
-            <h1 className="intro-title">
-              {copy.hero.greeting}
-              <span>{copy.hero.roleLine}</span>
-            </h1>
-            <p className="mt-6 max-w-[54ch] text-[15px] leading-relaxed text-[#414949]">
+            <div>
+              <h1 className="text-[clamp(1.25rem,2.1vw,1.6rem)] font-medium leading-[1.2] tracking-[-0.022em] text-[#161615]">
+                {copy.hero.roleLine}
+              </h1>
+              <p className="mt-1.5 text-[12px] text-[#8a8a85]">
+                {copy.hero.akaPrefix} {SITE.brand} · {SITE.location}
+              </p>
+            </div>
+          </div>
+
+          <div className="hidden sm:block" />
+
+          {/* Middle row: Hero seat where Darling introduces himself */}
+          <div className="flex flex-col items-center justify-center py-6 sm:col-span-2">
+            <BuddySeat
+              id="hero"
+              size={148}
+              align="stack"
+              line={copy.hero.darlingIntro}
+            />
+          </div>
+
+          {/* Bottom-left: bio + liquid-metal Contact CTA */}
+          <div className="max-w-[36ch] space-y-5 self-end">
+            <p className="text-[14px] leading-[1.6] text-[#161615]">
               {copy.hero.bio}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-5">
+            <div className="flex flex-wrap items-center gap-4">
               <MetalButton onClick={() => setContactOpen(true)}>
                 {copy.hero.contactCta}
               </MetalButton>
               <Link
                 href={localizeHref("/work", locale)}
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#161615] transition-colors hover:text-[#686864]"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#161615] transition-colors hover:text-[#8a8a85]"
               >
                 {copy.hero.seeWork} <ArrowRight size={15} />
               </Link>
             </div>
           </div>
 
-          <div className="intro-lens">
-            <svg
-              viewBox="0 0 500 500"
-              aria-hidden="true"
-              className="absolute inset-0 size-full"
-            >
-              <defs>
-                <linearGradient id="sky-wire" x2="1" y2="1">
-                  <stop stopColor="#23566f" />
-                  <stop offset=".38" stopColor="#88b7ca" />
-                  <stop offset=".62" stopColor="#b49b83" />
-                  <stop offset="1" stopColor="#396880" />
-                </linearGradient>
-              </defs>
-              <g fill="none" stroke="url(#sky-wire)">
-                {Array.from({ length: 26 }, (_, i) => (
-                  <ellipse
-                    key={i}
-                    cx="250"
-                    cy="250"
-                    rx={226 - i * 2.9}
-                    ry={151 - i * 1.7}
-                    transform={`rotate(${i * 5 - 40} 250 250)`}
-                    strokeWidth={i % 5 ? 0.7 : 1.25}
-                    opacity={0.22 + i * 0.009}
-                  />
-                ))}
-              </g>
-              <g className="orbit-light" fill="#365b71" stroke="white" strokeWidth="1.5">
-                <circle cx="476" cy="250" r="4" transform="rotate(-40 250 250)" />
-                <circle cx="47.2" cy="250" r="3.5" />
-              </g>
-            </svg>
-            <BuddySeat
-              id="hero"
-              size={175}
-              align="stack"
-              line={copy.hero.darlingIntro}
-              textClassName="font-darling max-w-[28ch] text-center text-[11px] leading-relaxed text-[#28434c]"
-            />
-          </div>
-          <div className="intro-facts">
+          {/* Bottom-right: feature card + tabular-nums stats */}
+          <div className="w-full space-y-4 self-end sm:w-[22rem]">
             <a
               href={SITE.articleUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-4 py-3 hover:underline underline-offset-4"
+              className="bounce-card flex items-start justify-between gap-3 rounded-2xl p-4"
             >
               <div>
-                <p className="text-[11px] font-medium text-[#686864]">
+                <p className="text-[11px] font-medium text-[#8a8a85]">
                   {copy.hero.featuredEyebrow}
                 </p>
                 <p className="mt-1 text-[13px] font-medium leading-snug text-[#161615]">
                   {copy.hero.featuredTitle}
                 </p>
               </div>
-              <ArrowUpRight
-                size={16}
-                className="mt-0.5 shrink-0 text-[#686864]"
-              />
+              <ArrowUpRight size={16} className="mt-0.5 shrink-0 text-[#8a8a85]" />
             </a>
 
-            <div className="intro-stats">
+            <div className="divide-y divide-[#ebebe7] border-y border-[#ebebe7] text-[13px]">
               {HERO_STATS.map((stat) => (
                 <div
                   key={stat.label}
                   className="flex items-center justify-between py-2"
                 >
-                  <span className="text-[#686864]">{stat.label}</span>
+                  <span className="text-[#8a8a85]">{stat.label}</span>
                   <span className="font-mono font-medium text-[#161615] tabular-nums">
                     {stat.value}
                   </span>
@@ -237,13 +188,15 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               className="mb-8"
             />
 
+            <div className="metal-orb mb-6 h-16 w-16 rounded-[1.25rem]" />
+
             <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
               <span>{copy.workSection.pill}</span>
             </div>
 
             <GlassCarousel locale={locale} />
 
-            <p className="mt-10 max-w-[46ch] text-[15px] leading-[1.65] text-[#686864]">
+            <p className="mt-10 max-w-[46ch] text-[15px] leading-[1.65] text-[#8a8a85]">
               {copy.workSection.summary}
             </p>
 
@@ -256,12 +209,35 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 02: Scroll-scrubbed statement */}
-        <section
-          className="moment flex md:min-h-[55svh] flex-col items-center justify-center bg-white"
-          data-mascot-seat="statement"
-        >
+        <section className="moment flex min-h-[85svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
           <div className="wrap flex flex-col items-center gap-10">
             <ScrubStatement text={copy.statementSection.statement} />
+
+            <a
+              href={SITE.articleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bounce-card inline-flex max-w-md items-center gap-4 rounded-2xl p-4"
+            >
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-[#efefeb]">
+                <Image
+                  src="/images/portrait.png"
+                  alt="Article author"
+                  fill
+                  loading="lazy"
+                  sizes="48px"
+                  className="object-cover object-top grayscale"
+                />
+              </div>
+              <div className="text-left">
+                <p className="text-[13px] font-medium text-[#161615]">
+                  {copy.statementSection.essayTitle}
+                </p>
+                <p className="text-[12px] text-[#8a8a85]">
+                  {copy.statementSection.essaySubtitle}
+                </p>
+              </div>
+            </a>
           </div>
         </section>
 
@@ -272,12 +248,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         <RotaryDial locale={locale} />
 
         {/* Section 05: Organizations wall */}
-        <section
-          id="after-dial"
-          tabIndex={-1}
-          className="border-t border-[#ebebe7] py-10"
-          data-mascot-seat="orgs"
-        >
+        <section className="moment border-t border-[#ebebe7]" data-mascot-seat="orgs">
           <div className="wrap flex flex-col items-center text-center">
             {/* Buddy seat above the logo wall */}
             <BuddySeat
@@ -285,23 +256,19 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               size={70}
               align="right"
               line={copy.orgs.buddyLine}
-              className="mb-5"
+              className="mb-12"
             />
 
-            <details className="w-full">
-              <summary className="mx-auto w-fit cursor-pointer rounded-full border border-black/15 px-5 py-3 text-sm font-medium hover:bg-[#f5f5f2]">
-                {copy.orgs.heading}
-              </summary>
-              <OrgsLogoWall locale={locale} />
-            </details>
+            <p className="text-[12px] font-medium text-[#8a8a85]">
+              {copy.orgs.heading}
+            </p>
+
+            <OrgsLogoWall />
           </div>
         </section>
 
         {/* Section 06: Recognition and notes */}
-        <section
-          className="moment border-t border-[#ebebe7]"
-          data-mascot-seat="notes"
-        >
+        <section className="moment border-t border-[#ebebe7]" data-mascot-seat="notes">
           <div className="wrap flex flex-col items-center">
             <BuddySeat
               id="notes"
@@ -322,19 +289,11 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 aria-label="Previous note preview"
                 className="hidden h-56 w-40 shrink-0 flex-col justify-between rounded-[1.75rem] border border-black/[0.05] bg-[#f5f5f2]/75 p-5 text-left opacity-50 blur-[1.5px] transition-all duration-300 hover:opacity-80 hover:blur-0 lg:flex"
               >
-                <span className="font-mono text-[10px] text-[#686864]">
-                  {
-                    FIELD_NOTES[
-                      (noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length
-                    ]?.project
-                  }
+                <span className="font-mono text-[10px] text-[#8a8a85]">
+                  {FIELD_NOTES[(noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length]?.project}
                 </span>
                 <p className="line-clamp-4 text-[12px] leading-snug text-[#161615]">
-                  {
-                    FIELD_NOTES[
-                      (noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length
-                    ]?.name
-                  }
+                  {FIELD_NOTES[(noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length]?.name}
                 </p>
               </button>
 
@@ -370,9 +329,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                   <p className="text-[14px] font-medium text-[#161615]">
                     {activeNote.name}
                   </p>
-                  <p className="text-[12px] text-[#686864]">
-                    {activeNote.role}
-                  </p>
+                  <p className="text-[12px] text-[#8a8a85]">{activeNote.role}</p>
                   {activeNote.href && (
                     <a
                       href={activeNote.href}
@@ -393,7 +350,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 aria-label="Next note preview"
                 className="hidden h-56 w-40 shrink-0 flex-col justify-between rounded-[1.75rem] border border-black/[0.05] bg-[#f5f5f2]/75 p-5 text-left opacity-50 blur-[1.5px] transition-all duration-300 hover:opacity-80 hover:blur-0 lg:flex"
               >
-                <span className="font-mono text-[10px] text-[#686864]">
+                <span className="font-mono text-[10px] text-[#8a8a85]">
                   {FIELD_NOTES[(noteIdx + 1) % FIELD_NOTES.length]?.project}
                 </span>
                 <p className="line-clamp-4 text-[12px] leading-snug text-[#161615]">
@@ -411,7 +368,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               >
                 <ArrowLeft size={15} />
               </button>
-              <span className="font-mono text-[12px] text-[#686864] tabular-nums">
+              <span className="font-mono text-[12px] text-[#8a8a85] tabular-nums">
                 {noteIdx + 1} / {FIELD_NOTES.length}
               </span>
               <button
@@ -427,10 +384,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 07: Explore grid */}
-        <section
-          className="moment border-t border-[#ebebe7]"
-          data-mascot-seat="explore"
-        >
+        <section className="moment border-t border-[#ebebe7]" data-mascot-seat="explore">
           <div className="wrap">
             <div className="flex flex-col items-center text-center">
               <BuddySeat
@@ -443,12 +397,12 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
                 <span>{copy.explore.pill}</span>
               </div>
-              <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.55] text-[#686864]">
+              <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.55] text-[#8a8a85]">
                 {copy.explore.subtitle}
               </p>
             </div>
 
-            <div className="mt-5 grid gap-2 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {EXPLORE_CARDS.map((card) => (
                 <Link
                   key={card.title}
@@ -456,7 +410,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                   className="bounce-card group flex flex-col justify-between rounded-[1.5rem] p-3"
                 >
                   <div>
-                    <div className="mat relative aspect-[10/7] max-sm:hidden w-full bg-[#f5f5f2]">
+                    <div className="mat relative aspect-[10/7] w-full bg-[#f5f5f2]">
                       <Image
                         src={card.image}
                         alt={card.title}
@@ -464,7 +418,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                         loading="lazy"
                         sizes="(max-width: 768px) 100vw, 340px"
                         className={`transition-transform duration-500 group-hover:scale-105 ${
-                          card.href.endsWith("/about")
+                          card.title === "About"
                             ? "object-cover object-top grayscale"
                             : "object-contain p-2"
                         }`}
@@ -477,7 +431,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                           <h3 className="text-[16px] font-medium text-[#161615]">
                             {card.title}
                           </h3>
-                          <p className="text-[12px] text-[#686864]">
+                          <p className="text-[12px] text-[#8a8a85]">
                             {card.subtitle}
                           </p>
                         </div>
@@ -486,13 +440,13 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                           className="mt-1 text-[#c6c6c0] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#161615]"
                         />
                       </div>
-                      <p className="max-sm:hidden mt-3 text-[13px] leading-relaxed text-[#686864]">
+                      <p className="mt-3 text-[13px] leading-relaxed text-[#8a8a85]">
                         {card.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="hidden sm:flex flex-wrap gap-1.5 px-2 pb-2 pt-3">
+                  <div className="flex flex-wrap gap-1.5 px-2 pb-2 pt-3">
                     {card.tags.map((tag) => (
                       <span
                         key={tag}
@@ -509,30 +463,19 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 08: Closing CTA */}
-        <ClosingCta
-          locale={locale}
-          onOpenContact={() => setContactOpen(true)}
-        />
+        <ClosingCta locale={locale} onOpenContact={() => setContactOpen(true)} />
       </main>
 
       {/* Footer */}
-      <FooterMeadow
-        locale={locale}
-        onOpenPalette={() => setPaletteOpen(true)}
-      />
+      <FooterMeadow locale={locale} onOpenPalette={() => setPaletteOpen(true)} />
 
       <ChromeMascot />
       <CommandPalette
-        locale={locale}
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         onOpenContact={() => setContactOpen(true)}
       />
-      <ContactModal
-        locale={locale}
-        open={contactOpen}
-        onClose={() => setContactOpen(false)}
-      />
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
 }

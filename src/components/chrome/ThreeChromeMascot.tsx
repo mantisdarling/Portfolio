@@ -1,5 +1,4 @@
 "use client";
-import {useMotionPreference} from "@/components/chrome/MotionProvider";
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -109,7 +108,6 @@ export function ThreeChromeMascot({
   gazeY = 0,
   blink = false,
 }: ThreeChromeMascotProps) {
-  const {reduced: prefersReduced} = useMotionPreference();
   const containerRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef({ gazeX, gazeY, blink });
 
@@ -126,13 +124,13 @@ export function ThreeChromeMascot({
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
-        powerPreference: "low-power",
+        powerPreference: "high-performance",
       });
     } catch {
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(size, size);
     renderer.setClearColor(0x000000, 0);
@@ -207,22 +205,13 @@ export function ThreeChromeMascot({
       root.add(faceGroup);
     }
 
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let prefersReduced = mql.matches;
 
     let rafId = 0;
     const start = performance.now();
 
-    let lastDraw = -Infinity;
-    let inView = false;
     const animate = (now: number) => {
-      rafId = 0;
-      if(!inView || document.hidden)return;
-      // Idle reflections can update at 30 fps without delaying gaze changes.
-      const moving=Math.abs(root.rotation.y-stateRef.current.gazeX*.36)>.06 || stateRef.current.blink;
-      if(!prefersReduced && !moving && now-lastDraw<31){
-        rafId=requestAnimationFrame(animate);
-        return;
-      }
-      lastDraw=now;
       const elapsed = prefersReduced ? 0 : (now - start) * 0.001;
       chromeUniforms.uTime.value = elapsed;
 
@@ -245,24 +234,26 @@ export function ThreeChromeMascot({
       }
     };
 
-    const wake = () => {
-      if(inView && !document.hidden && !rafId)rafId=requestAnimationFrame(animate);
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      prefersReduced = e.matches;
+      if (prefersReduced) {
+        window.cancelAnimationFrame(rafId);
+        animate(performance.now());
+      } else {
+        rafId = window.requestAnimationFrame(animate);
+      }
     };
-    const observer=new IntersectionObserver(([entry])=>{
-      inView=!!entry?.isIntersecting;
-      wake();
-    });
-    observer.observe(container);
-    document.addEventListener("visibilitychange",wake);
+    mql.addEventListener("change", onMotionChange);
+
+    rafId = window.requestAnimationFrame(animate);
+
     return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange",wake);
-      renderer.domElement.remove();
+      mql.removeEventListener("change", onMotionChange);
       window.cancelAnimationFrame(rafId);
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
     };
-  }, [size, showFace,prefersReduced]);
+  }, [size, showFace]);
 
   return (
     <div

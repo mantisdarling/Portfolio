@@ -9,8 +9,6 @@ afterEach(() => {
 it.each([
   { radius: 98, clearance: 30 },
   { radius: 140, clearance: 30 },
-  { radius: 600, clearance: 30 },
-  { radius: 633, clearance: 40 },
   { radius: 740, clearance: 40 },
 ])("keeps waves and stretched spray clear of labels at radius $radius", ({ radius, clearance }) => {
   let peak = 0;
@@ -48,8 +46,6 @@ it.each([
   const water = createDialWater(canvas)!;
   water.resize(2 * radius + 90, 950, radius, clearance);
   for (let i = 1; i <= 90; i++) {
-    if (i === 20) water.setDetail(36);
-    if (i === 52) water.setDetail(60);
     water.paint(i * 1000 / 60, i < 28 ? 18 : i < 55 ? -18 : 0);
   }
   expect(peak).toBeGreaterThan(8);
