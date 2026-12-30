@@ -147,7 +147,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
       ref={wrapperRef}
       id="dial"
       className={reduced ? "relative h-[max(36rem,78svh,min(100vw,48rem))] md:h-[100svh] bg-white" : "relative h-[225svh] bg-white md:h-[320svh]"}
-      aria-label="Select research, ventures and client work"
+      aria-label={copy.selectLabel}
     >
       <a href="#after-dial" className="absolute left-3 top-3 z-30 rounded-full bg-white px-3 py-2 text-xs shadow-sm">
         {{ en: "Skip dial ↓", hi: "आगे बढ़ें ↓", ru: "Пропустить ↓" }[locale]}

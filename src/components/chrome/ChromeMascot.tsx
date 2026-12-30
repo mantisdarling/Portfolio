@@ -303,7 +303,11 @@ export function ChromeMascot() {
       return best;
     };
 
+    const requestTick = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
     const tick = () => {
+      rafId = 0;
       const target = pickTargetAnchor();
       if (target) {
         const rect = target.getBoundingClientRect();
@@ -347,17 +351,26 @@ export function ChromeMascot() {
         const flying = Math.hypot(targetX - currentX, targetY - currentY) > 24 || targetY + targetSize < 0 || targetY > window.innerHeight;
         mover.style.opacity = flying ? "0" : "1";
         mover.style.visibility = flying ? "hidden" : "visible";
+        if (Math.abs(targetX-currentX)+Math.abs(targetY-currentY)+Math.abs(targetSize-currentSize)>.25) requestTick();
       }
-
-      rafId = window.requestAnimationFrame(tick);
     };
 
     // Trigger initial seat activation
     window.dispatchEvent(
       new CustomEvent("buddy:seat-change", { detail: { id: "hero", quip: returning ? ({en:"Welcome back. Where shall we pick up?", hi:"फिर स्वागत है। कहाँ से शुरू करें?", ru:"С возвращением! Продолжим?"} as Record<string,string>)[document.documentElement.lang] : undefined } }),
     );
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    const observer = new ResizeObserver(requestTick);
+    observer.observe(document.body);
+    document.querySelectorAll("[data-buddy-seat-anchor]").forEach(el=>observer.observe(el));
+    window.addEventListener("resize",requestTick);
+    window.addEventListener("scroll",requestTick,{passive:true});
+    requestTick();
+    return ()=>{
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener("resize",requestTick);
+      window.removeEventListener("scroll",requestTick);
+    };
   }, []);
 
   const handleTap = () => {

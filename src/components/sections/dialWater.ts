@@ -377,5 +377,13 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     return swell > 0 || lift > 0.04 || drops.length > 0 || ripples.length > 0;
   }
 
-  return { resize, paint };
+  function setDetail(fps:number) {
+    if(fps >= 36 && fps <= 52)return;
+    const count = Math.ceil(2 * radius * arc / (fps<36 ? 3.6 : 2.5));
+    if(count!==samples && count>0){
+      samples=count;
+      depths=new Float32Array(count+1);
+    }
+  }
+  return { resize, paint, setDetail };
 }

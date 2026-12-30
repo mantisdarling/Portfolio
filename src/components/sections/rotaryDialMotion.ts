@@ -52,6 +52,8 @@ export function mountRotaryDial({
   }
 
   const media = stage.querySelector<HTMLElement>(".dial-window");
+  let totalFrameTime = 0;
+  let samples = 0;
   function render(now: number) {
     const index = Math.round(-angle / step);
     if (index !== chosen) {
@@ -68,6 +70,15 @@ export function mountRotaryDial({
     previousTime = now;
     previousAngle = angle;
     if (water && visible && !reduced && (velocity !== 0 || activeWater || now - lastPaint >= 31)) {
+      if (Math.abs(velocity) > .01 && elapsed < .2) {
+        totalFrameTime += elapsed;
+        if (++samples === 24) {
+          const fps = Math.round(samples / totalFrameTime);
+          water.setDetail(fps);
+          if (process.env.NODE_ENV === "development") console.debug("[Dial] moving frames per second",fps);
+          samples = totalFrameTime = 0;
+        }
+      }
       activeWater = water.paint(now, velocity);
       lastPaint = now;
     }

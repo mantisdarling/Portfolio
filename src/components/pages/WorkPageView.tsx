@@ -27,7 +27,7 @@ export function WorkPageView({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <Link
               key={project.slug}
               href={localizeHref(`/projects/${project.slug}`, locale)}
@@ -40,7 +40,7 @@ export function WorkPageView({ locale = "en" }: { locale?: Locale }) {
                       src={project.image}
                       alt={`${project.title} live screenshot`}
                       fill
-                      loading="lazy"
+                      loading={index<2?"eager":"lazy"}
                       sizes="(max-width: 768px) 100vw, 600px"
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />

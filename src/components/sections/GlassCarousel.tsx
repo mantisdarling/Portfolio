@@ -65,7 +65,7 @@ export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
 
         {/* Center active glass tile with subtle #c6c6c0 corner brackets */}
         <Link
-          onFocus={() => setPaused(true)} onPointerEnter={() => setPaused(true)}
+          onFocus={() => setPaused(true)} onPointerEnter={e => {if(e.pointerType==="mouse")setPaused(true)}}
           href={localizeHref(`/projects/${active.slug}`, locale)}
           className="group relative flex w-full max-w-md flex-col items-center justify-between overflow-hidden rounded-[2rem] border border-black/[0.08] bg-white p-7 text-center shadow-[0_24px_60px_-28px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:-translate-y-1 sm:p-9"
         >
@@ -135,7 +135,7 @@ export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
           type="button"
           onClick={prev}
           aria-label="Previous project"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#161615] transition-colors hover:bg-[#efefeb]"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#161615] transition-colors hover:bg-[#efefeb]"
         >
           <ArrowLeft size={15} />
         </button>
@@ -146,10 +146,13 @@ export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
           type="button"
           onClick={next}
           aria-label="Next project"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#161615] transition-colors hover:bg-[#efefeb]"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#161615] transition-colors hover:bg-[#efefeb]"
         >
           <ArrowRight size={15} />
         </button>
+        {!reduced && <button className="min-h-11 px-2 text-xs underline underline-offset-4" type="button" onClick={()=>setPaused(v=>!v)}>
+            {paused ? {en:"Play",hi:"चलाएँ",ru:"Пуск"}[locale] : {en:"Pause",hi:"रोकें",ru:"Пауза"}[locale]}
+        </button>}
       </div>
     </div>
   );
