@@ -324,3 +324,22 @@ html:has(dialog[open]) {overflow:hidden}
   #dial .dial-preview { display: none; }
   #dial .dial-info { width: min(100%, 22rem); }
 }
+
+/* Move only the wire field, keeping the mascot anchor and caption still. */
+.intro-lens svg > g { transform-origin: 250px 250px; }
+html[data-full-motion] .intro-lens svg > g {
+  rotate: var(--orbit, 0deg);
+  transition: rotate .72s cubic-bezier(.18,.76,.24,1);
+}
+html[data-full-motion] .intro-lens svg {
+  animation: unfold 1.25s cubic-bezier(.16,.72,.2,1) backwards;
+}
+html[data-full-motion] .intro-lens .orbit-light {
+  animation: catch-light 1.6s ease-out both;
+}
+html[data-full-motion] .intro-lens:active svg > g { rotate: 22deg; }
+@keyframes catch-light {
+  0%, 38% { opacity: 0; }
+  64% { opacity: 1; filter: drop-shadow(0 0 4px #448292); }
+  100% { opacity: .85; }
+}

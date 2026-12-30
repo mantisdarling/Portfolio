@@ -96,16 +96,24 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         <section
           className="wrap first-view"
           data-mascot-seat="hero"
+          onPointerLeave={({ currentTarget }) => {
+            currentTarget.style.removeProperty("--orbit");
+            currentTarget.style.removeProperty("--light-x");
+            currentTarget.style.removeProperty("--light-y");
+          }}
           onPointerMove={(event) => {
-            if (event.pointerType !== "mouse") return;
+            if (event.pointerType !== "mouse" || document.documentElement.hasAttribute("data-reduced")) return;
             const box = event.currentTarget.getBoundingClientRect();
+            const x = (event.clientX - box.left) / box.width;
+            const y = (event.clientY - box.top) / box.height;
+            event.currentTarget.style.setProperty("--orbit", (x - y) * 32 + "deg");
             event.currentTarget.style.setProperty(
               "--light-x",
-              ((event.clientX - box.left) / box.width) * 100 + "%",
+              x * 100 + "%",
             );
             event.currentTarget.style.setProperty(
               "--light-y",
-              ((event.clientY - box.top) / box.height) * 100 + "%",
+              y * 100 + "%",
             );
           }}
         >
@@ -147,7 +155,15 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               aria-hidden="true"
               className="absolute inset-0 size-full"
             >
-              <g fill="none" stroke="#638899">
+              <defs>
+                <linearGradient id="sky-wire" x2="1" y2="1">
+                  <stop stopColor="#23566f" />
+                  <stop offset=".38" stopColor="#88b7ca" />
+                  <stop offset=".62" stopColor="#b49b83" />
+                  <stop offset="1" stopColor="#396880" />
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#sky-wire)">
                 {Array.from({ length: 26 }, (_, i) => (
                   <ellipse
                     key={i}
@@ -160,6 +176,10 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                     opacity={0.22 + i * 0.009}
                   />
                 ))}
+              </g>
+              <g className="orbit-light" fill="#365b71" stroke="white" strokeWidth="1.5">
+                <circle cx="476" cy="250" r="4" transform="rotate(-40 250 250)" />
+                <circle cx="47.2" cy="250" r="3.5" />
               </g>
             </svg>
             <BuddySeat
