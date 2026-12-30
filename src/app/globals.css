@@ -265,3 +265,29 @@ html:has(dialog[open]) {overflow:hidden}
  .archive-grid #g1 .mat, .archive-grid #g4 .mat {flex:1}
  .archive-grid #g1 .mat>div,.archive-grid #g4 .mat>div {height:100%}
 }
+
+/* Animate the incoming content only. The dock and scroll container stay fixed. */
+@media screen {
+  html[data-full-motion] main.wrap > :first-child,
+  html[data-full-motion] main.wrap > :nth-child(2),
+  html[data-full-motion] main.wrap > :nth-child(3),
+  html[data-full-motion] article:has(> header h1) {
+    animation:page-arrival .36s cubic-bezier(.16,.76,.28,1) backwards;
+  }
+  main.wrap > :nth-child(2) {animation-delay:45ms !important}
+  main.wrap > :nth-child(3) {animation-delay:75ms !important}
+  html[data-full-motion] dialog[open] {animation:viewer-arrival .28s cubic-bezier(.18,.78,.25,1)}
+  html[data-full-motion] dialog[open]::backdrop {animation:veil .25s ease-out}
+  html[data-full-motion] .bounce-card:active {transform:scale(.988);transition-duration:.12s}
+}
+@keyframes page-arrival {
+  from {opacity:.24;transform:translate3d(0,12px,0)}
+  to {opacity:1;transform:none}
+}
+@keyframes viewer-arrival {
+  from {opacity:.4;transform:scale(.955) translateY(8px)}
+}
+@keyframes veil {from {opacity:0}}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-full-motion]) .gallery-view,html:not([data-full-motion]) .dial-frame {animation:none}
+}
