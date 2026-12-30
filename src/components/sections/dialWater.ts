@@ -86,11 +86,14 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const along = distance(theta - crestPhase);
     const front = Math.tanh(flow * 4) * Math.tanh(along / 52);
     const spread = Math.min(168, width * 0.15) * (1 - 0.35 * front);
-    const crest = Math.exp(-((along / spread) ** 2));
+    // A slower secondary wave trails the crest and catches light in its trough.
+    const trail = along + Math.tanh(flow * 4) * Math.min(108, width * 0.18);
+    const wake = Math.exp(-((trail / (spread * 0.72)) ** 2));
+    const crest = Math.exp(-((along / (spread * 0.76)) ** 2));
     const breaking = Math.max(0, Math.abs(flow) - 0.42);
     const current = 0.48 + 0.52 * swell;
     const turbulence = 0.062 * capillary + 0.105 * breaking * Math.sin(71 * local + travel * 4);
-    let depth = 1.3 + current * rolling + lift * crest * (1 + turbulence);
+    let depth = 1.3 + current * rolling + lift * (crest * (1 + turbulence) + 0.38 * wake * (0.8 + 0.2 * chop));
     for (const ripple of ripples) {
       const offset = Math.abs(distance(theta - ripple.angle)) - ripple.age * 145;
       if (Math.abs(offset) < 32) {
@@ -184,7 +187,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 0.9;
     ctx.stroke(highlight);
-    ctx.globalAlpha = 0.24 + 0.42 * swell;
+    ctx.globalAlpha = 0.24 + 0.62 * swell;
     ctx.lineWidth = 0.8 + swell * 0.65;
     ctx.stroke(refracted);
     ctx.beginPath();
@@ -219,14 +222,14 @@ export function createDialWater(canvas: HTMLCanvasElement) {
 
   function emit(strength: number) {
     // Water separates at the steep leading face. Smaller beads travel farther.
-    const scatter = (Math.random() + Math.random() - 1) * Math.min(0.32, 88 / radius);
+    const scatter = (Math.random() + Math.random() - 1) * Math.min(0.44, 110 / radius);
     const theta = crestPhase + Math.sign(flow) * (0.05 + scatter);
     const x = Math.sin(theta);
     const y = -Math.cos(theta);
     const offset = radius + surface(theta) + 1.4;
     const mass = Math.random() ** (width < 768 ? 1.12 : 1.45);
     const tangent = Math.sign(flow) * (75 + strength * (106 + 90 * Math.random() - 65 * mass));
-    const outward = Math.sqrt(sprayLimit / 31) * (89 + strength * (36 + Math.random() * 84 - 35 * mass));
+    const outward = Math.sqrt(sprayLimit / 31) * (95 + strength * (46 + Math.random() * 96 - 35 * mass));
     const size = 1.2 + mass * (1.25 + strength * 1.65) + (width < 768 ? 0.75 * strength : 0);
     drops.push({
       x: x * offset, y: y * offset,
@@ -279,8 +282,8 @@ export function createDialWater(canvas: HTMLCanvasElement) {
   function paint(now: number, velocity: number) {
     const dt = Math.min(0.05, Math.max(0, (now - previous) / 1000));
     previous = now;
-    const input = Math.tanh(velocity * Math.max(radius, 620) / 1650);
-    const response = input * flow < 0 ? 0.052 : Math.abs(input) > Math.abs(flow) ? 0.068 : 0.3;
+    const input = Math.tanh(velocity * Math.max(radius, 640) / 1420);
+    const response = input * flow < 0 ? 0.045 : Math.abs(input) > Math.abs(flow) ? 0.055 : 0.3;
     flow += (input - flow) * -Math.expm1(-dt / response);
     const energy = Math.abs(flow);
     const rising = energy > swell;
@@ -307,11 +310,11 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     updateDrops(dt);
     // A short flick can finish before the slower body of water catches up.
     const impact = Math.max(energy, Math.abs(input) * 0.78);
-    const strength = clamp01((impact - 0.28) / 0.72);
+    const strength = clamp01((impact - 0.24) / 0.76);
     // Integrate emission over time so fast flicks release a short, uneven spray.
     // Let the breaking wave shed droplets as it coasts, even after the dial stops.
     if (strength > 0 && lift > 1.8 && flow * input >= 0) {
-      const rate = (32 + 84 * strength) * strength * clamp01(lift / 4.5);
+      const rate = (43 + 78 * strength) * strength * clamp01(lift / 4.5);
       sprayAmount += dt * rate;
       while (sprayAmount >= 1 && drops.length < 60) {
         emit(strength);
@@ -337,11 +340,11 @@ export function createDialWater(canvas: HTMLCanvasElement) {
       ctx.save();
       ctx.globalAlpha = clamp01(drop.age / 0.025) * clamp01((1 - drop.age) / 0.16);
       // A narrowing neck follows the fluid until the bead separates.
-      if (drop.age < 0.09 && drop.size > 1.85 && projected < knee + 1.25) {
+      if (drop.age < 0.085 && drop.size > 1.85 && projected < knee + 4) {
         const angle = Math.atan2(drop.x, -drop.y);
         const rootAngle = angle - Math.sign(flow) * drop.age * 110 / radius;
         const root = radius + surface(rootAngle) - 1;
-        const neck = Math.min(2.25,drop.size) * (1 - drop.age / 0.09);
+        const neck = Math.min(2.65, drop.size) * (1 - drop.age / 0.085);
         const ax = Math.sin(rootAngle) * root;
         const ay = -Math.cos(rootAngle) * root;
         const bx = drop.x * ratio;
