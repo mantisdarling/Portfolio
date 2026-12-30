@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { mountFire } from "./heroFire";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { BuddySeat, ChromeMascot } from "@/components/chrome/ChromeMascot";
@@ -21,6 +22,16 @@ import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 
 export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale];
+  const fireTitle = useRef<HTMLHeadingElement>(null);
+  const fireBio = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    const stopTitle = fireTitle.current && mountFire(fireTitle.current);
+    const stopBio = fireBio.current && mountFire(fireBio.current);
+    return () => {
+      stopTitle?.();
+      stopBio?.();
+    };
+  }, [locale]);
 
   const HERO_STATS = [
     { label: copy.hero.stats.years, value: "6+" },
@@ -104,8 +115,8 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               />
             </div>
             <div>
-              <h1 className="text-[clamp(1.25rem,2.1vw,1.6rem)] font-medium leading-[1.2] tracking-[-0.022em] text-[#161615]">
-                {copy.hero.roleLine}
+              <h1 ref={fireTitle} className="text-[clamp(1.25rem,2.1vw,1.6rem)] font-medium leading-[1.2] tracking-[-0.022em] text-[#161615]">
+                <span>{copy.hero.roleLine}</span>
               </h1>
               <p className="mt-1.5 text-[12px] text-[#8a8a85]">
                 {copy.hero.akaPrefix} {SITE.brand} · {SITE.location}
@@ -127,8 +138,8 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
 
           {/* Bottom-left: bio + liquid-metal Contact CTA */}
           <div className="max-w-[36ch] space-y-5 self-end">
-            <p className="text-[14px] leading-[1.6] text-[#161615]">
-              {copy.hero.bio}
+            <p ref={fireBio} className="text-[14px] leading-[1.6] text-[#161615]">
+              <span>{copy.hero.bio}</span>
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <MetalButton onClick={() => setContactOpen(true)}>
