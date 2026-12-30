@@ -17,6 +17,7 @@ const {min,max,sin,cos,exp,random,floor,ceil,abs}=Math;
 const clamp=x=>min(1,max(0,x));
 const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 let w,h,s,d,fw,fh,k,field,next,pixels,source,letters,points=[],dust=[],lines=[];
+let drift,lift;
 let start=-Infinity,last=0,end=0,frame=0,previous=null;
 const ramp=[[240,61,5,0],[248,55,8,36],[230,41,1,155],[252,63,0,224],[255,127,5,250],[255,199,33,255],[255,244,156,255],[255,255,236,255]];
 const lut=Array.from({length:256},(_,i)=>{
@@ -59,6 +60,7 @@ function layout(){
   letters=pen.getImageData(left,top,width,height);source=letters.data.slice();
   k=min(1.25,860/w,300/h);fw=fire.width=ceil(w*k);fh=fire.height=ceil(h*k);
   field=new Float32Array(fw*fh);next=field.slice();pixels=flame.createImageData(fw,fh);
+  drift=new Float32Array(fw);lift=new Float32Array(fw);
   points=[];dust=[];
   for(let i=0;i<source.length;i+=4){
     if(!source[i+3])continue;
@@ -110,7 +112,6 @@ function stroke(e){
 function rise(t,dt){
   const speed=max(bio?44:70,s*1.9)*k*dt;
   const decay=exp(-dt*3.25),rgba=pixels.data;
-  const drift=new Float32Array(fw),lift=new Float32Array(fw);
   for(let x=0;x<fw;x++){
     drift[x]=.3*sin(x*.065+t*5)+.24*sin(x*.17-t*7);
     lift[x]=speed*(1.18+.36*sin(x*.09+t*4)+.24*sin(x*.24-t*7));

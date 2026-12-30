@@ -270,6 +270,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                     {org.image ? (
                       <Image
                         src={org.image}
+                          fetchPriority={visible ? "auto" : "low"}
                         alt={org.name}
                         fill
                         sizes="(max-width: 480px) 90vw, 440px"

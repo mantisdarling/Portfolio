@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/data/portfolio";
+import { observePlayback } from "@/lib/observePlayback";
 
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 
@@ -34,9 +35,18 @@ export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (prefersReduced) return;
-
-    void a.play().catch(() => {});
+    let active = a;
+    let playing = false;
+    const stop = observePlayback(a, enabled => {
+      playing = enabled;
+      if (!enabled) {
+        a.pause();
+        b.pause();
+      } else if (!prefersReduced || !active.ended) {
+        void active.play().catch(() => {});
+      }
+    });
+    if (prefersReduced) return stop;
 
     let swapTimer: number | null = null;
 
@@ -46,10 +56,15 @@ export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps
       nextKey: "a" | "b",
     ) => {
       return () => {
-        if (!current.duration || swappingRef.current) return;
+        if (!playing || current !== active || !current.duration || swappingRef.current) return;
         const remaining = current.duration - current.currentTime;
+        // Buffer the other layer before the existing crossfade begins.
+        if (remaining <= CROSSFADE_LEAD_SEC + 3 && next.preload === "none") {
+          next.preload = "auto";
+        }
         if (remaining <= CROSSFADE_LEAD_SEC && remaining > 0) {
           swappingRef.current = true;
+          active = next;
           next.currentTime = 0;
           void next.play().catch(() => {});
           setActiveLayer(nextKey);
@@ -69,6 +84,8 @@ export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps
     a.addEventListener("timeupdate", onTimeA);
     b.addEventListener("timeupdate", onTimeB);
     return () => {
+      stop();
+      swappingRef.current = false;
       if (swapTimer !== null) window.clearTimeout(swapTimer);
       a.removeEventListener("timeupdate", onTimeA);
       b.removeEventListener("timeupdate", onTimeB);
@@ -81,10 +98,9 @@ export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <video
           ref={videoARef}
-          autoPlay
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center brightness-[0.82] saturate-[1.12] transition-opacity duration-[1600ms] ease-in-out ${
             activeLayer === "a" ? "opacity-100" : "opacity-0"
           }`}
@@ -95,7 +111,7 @@ export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps
           ref={videoBRef}
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center brightness-[0.82] saturate-[1.12] transition-opacity duration-[1600ms] ease-in-out ${
             activeLayer === "b" ? "opacity-100" : "opacity-0"
           }`}

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { BuddySeat, ChromeMascot } from "@/components/chrome/ChromeMascot";
-import { CommandPalette } from "@/components/chrome/CommandPalette";
+import dynamic from "next/dynamic";
 import { ContactModal } from "@/components/chrome/ContactModal";
 import { MetalButton } from "@/components/ui/MetalButton";
 import { ScrubStatement } from "@/components/ui/ScrubStatement";
@@ -19,6 +19,10 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FooterMeadow } from "@/components/sections/FooterMeadow";
 import { FIELD_NOTES, SITE } from "@/data/portfolio";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
+
+const CommandPalette = dynamic(() =>
+  import("@/components/chrome/CommandPalette").then(module => module.CommandPalette),
+);
 
 export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale];
@@ -111,7 +115,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 fill
                 sizes="48px"
                 className="object-cover object-top grayscale"
-                priority
+                preload
               />
             </div>
             <div>
@@ -481,11 +485,13 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
       <FooterMeadow locale={locale} onOpenPalette={() => setPaletteOpen(true)} />
 
       <ChromeMascot />
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onOpenContact={() => setContactOpen(true)}
-      />
+      {paletteOpen && (
+        <CommandPalette
+          open
+          onClose={() => setPaletteOpen(false)}
+          onOpenContact={() => setContactOpen(true)}
+        />
+      )}
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );

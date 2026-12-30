@@ -71,6 +71,8 @@ export function ProjectDetailView({
             <div className="relative aspect-[16/9] w-full bg-[#f5f5f2]">
               <Image
                 src={project.image}
+                loading="eager"
+                fetchPriority="high"
                 alt={`${project.title} live screenshot`}
                 fill
                 sizes="(max-width: 768px) 100vw, 1200px"

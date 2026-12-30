@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { observePlayback } from "@/lib/observePlayback";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -12,8 +14,20 @@ import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
  */
 export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale].bento;
+  const grid = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!grid.current) return;
+    const cleanups = Array.from(grid.current.querySelectorAll("video"), video =>
+      observePlayback(video, playing => {
+        if (playing) void video.play().catch(() => {});
+        else video.pause();
+      }),
+    );
+    return () => cleanups.forEach(cleanup => cleanup());
+  }, []);
   return (
     <section
+      ref={grid}
       className="relative w-full overflow-hidden bg-white py-10"
       data-mascot-seat="reel"
       aria-label="Visual and UI showcase grid"
@@ -107,11 +121,10 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-black/[0.04] bg-[#0d0d0d]">
             <video
-              autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label="MultiGP FPV aerial flight footage"
               className="h-full w-full object-cover opacity-95"
             >
@@ -218,11 +231,10 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
           <div className="flex aspect-[3/4] flex-col justify-between rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3">
             <div className="relative flex-1 overflow-hidden rounded-xl bg-[#0d0d0d]">
               <video
-                autoPlay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
                 aria-label="Autonomous systems visual study"
                 className="h-full w-full object-cover opacity-95"
               >
@@ -276,11 +288,10 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-black/[0.04] bg-[#0d0d0d]">
             <video
-              autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label="FPV drone racing time trial footage"
               className="h-full w-full object-cover opacity-95"
             >

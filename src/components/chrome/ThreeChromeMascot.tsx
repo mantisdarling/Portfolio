@@ -244,11 +244,21 @@ export function ThreeChromeMascot({
       }
     };
     mql.addEventListener("change", onMotionChange);
+    // Reduced-motion mode has no continuous loop to redraw a restored WebGL context.
+    const redraw = () => {
+      if (prefersReduced) renderer.render(scene, camera);
+    };
+    renderer.domElement.addEventListener("webglcontextrestored", redraw);
+    window.addEventListener("pageshow", redraw);
+    window.addEventListener("resize", redraw);
 
     rafId = window.requestAnimationFrame(animate);
 
     return () => {
       mql.removeEventListener("change", onMotionChange);
+      renderer.domElement.removeEventListener("webglcontextrestored", redraw);
+      window.removeEventListener("pageshow", redraw);
+      window.removeEventListener("resize", redraw);
       window.cancelAnimationFrame(rafId);
       disposables.forEach((d) => d.dispose());
       renderer.dispose();

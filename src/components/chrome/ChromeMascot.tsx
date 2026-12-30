@@ -263,14 +263,13 @@ export function ChromeMascot() {
     let initialized = false;
     let rafId = 0;
 
-    const pickTargetAnchor = (): HTMLElement | null => {
-      const anchors = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-buddy-seat-anchor]"),
-      );
+    // Seat elements are fixed for the lifetime of the homepage; their positions move.
+    const anchors = document.querySelectorAll<HTMLElement>("[data-buddy-seat-anchor]");
+    const pickTargetAnchor = () => {
       if (!anchors.length) return null;
 
       const viewCenter = window.innerHeight * 0.48;
-      let best: HTMLElement | null = null;
+      let best: { element: HTMLElement; rect: DOMRect } | null = null;
       let bestScore = Infinity;
 
       for (const el of anchors) {
@@ -281,16 +280,16 @@ export function ChromeMascot() {
         const dist = Math.abs(centerY - viewCenter);
         if (dist < bestScore) {
           bestScore = dist;
-          best = el;
+          best = { element: el, rect };
         }
       }
       return best;
     };
 
     const tick = () => {
-      const target = pickTargetAnchor();
-      if (target) {
-        const rect = target.getBoundingClientRect();
+      const seat = pickTargetAnchor();
+      if (seat) {
+        const { element: target, rect } = seat;
         const targetSize = Number(target.dataset.buddySize || rect.width || 68);
         const targetX = rect.left;
         const targetY = rect.top;

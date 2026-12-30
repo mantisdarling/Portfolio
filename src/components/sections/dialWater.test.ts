@@ -29,7 +29,7 @@ it.each([
   });
   const ctx = {
     createConicGradient: gradient, createRadialGradient: gradient,
-    setTransform: noop, clearRect: noop, beginPath: noop, fill: noop, stroke: noop,
+    setTransform: vi.fn(), clearRect: noop, beginPath: noop, fill: noop, stroke: noop,
     save: noop, restore: noop, rotate: noop, ellipse: noop, arc: noop,
     translate(x: number, y: number) {
       if (x || y) {
@@ -48,6 +48,8 @@ it.each([
   for (let i = 1; i <= 90; i++) {
     water.paint(i * 1000 / 60, i < 28 ? 18 : i < 55 ? -18 : 0);
   }
+  expect(ctx.setTransform).toHaveBeenCalledTimes(90);
+  expect(ctx.setTransform).toHaveBeenLastCalledWith(2, 0, 0, 2, 2 * radius + 90, 224);
   expect(peak).toBeGreaterThan(8);
   expect(spray).toBeGreaterThan(peak + 6);
   expect(Math.max(peak, spray)).toBeLessThan(clearance - 2);

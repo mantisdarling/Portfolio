@@ -25,6 +25,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
   if (!context) return;
   const ctx = context;
   let width = 0;
+  let scale = 1;
   let height = 0;
   let radius = 1;
   let arc = Math.PI;
@@ -45,7 +46,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
   const ripples: Ripple[] = [];
 
   function resize(viewWidth: number, viewHeight: number, wheelRadius: number, clearance: number) {
-    const scale = Math.min(2, window.devicePixelRatio || 1);
+    scale = Math.min(2, window.devicePixelRatio || 1);
     width = Math.min(2 * wheelRadius + 224, viewWidth);
     height = Math.min(wheelRadius, viewHeight) + 112;
     radius = Math.max(1, wheelRadius);
@@ -53,7 +54,6 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     canvas.style.height = height + "px";
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
-    ctx.setTransform(scale, 0, 0, scale, width * scale / 2, 112 * scale);
 
     const bottom = height - 112;
     const verticalLimit = Math.acos(Math.max(-1, 1 - (bottom + 12) / radius));
@@ -305,6 +305,8 @@ export function createDialWater(canvas: HTMLCanvasElement) {
       sprayAmount = 0;
     }
 
+    // A restored canvas has the identity transform, even if its size didn't change.
+    ctx.setTransform(scale, 0, 0, scale, width * scale / 2, 112 * scale);
     ctx.clearRect(-width / 2, -112, width, height);
     drawSurface();
     for (const drop of drops) {
