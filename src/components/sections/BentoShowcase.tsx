@@ -1,5 +1,6 @@
 "use client";
 
+import { SceneVideo } from "@/components/ui/SceneVideo";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -24,7 +25,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
         <div className="flex flex-col gap-3.5 lg:gap-4">
           <div className="flex aspect-[4/3] items-center justify-center rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-5">
             <div className="text-center">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#8a8a85]">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#686864]">
                 OSSU · IITM
               </span>
               <p className="mt-1.5 text-lg font-semibold tracking-[-0.02em] text-[#161615]">
@@ -52,14 +53,14 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
           <div className="flex aspect-square flex-col justify-between rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-4">
             <div className="flex h-full flex-col justify-between rounded-2xl bg-white p-4 shadow-sm">
               <div>
-                <p className="font-mono text-[10px] uppercase text-[#8a8a85]">
+                <p className="font-mono text-[10px] uppercase text-[#686864]">
                   REPLICATHON
                 </p>
                 <p className="mt-1 text-3xl font-medium tracking-tight text-[#161615] tabular-nums">
-                  100<span className="text-sm text-[#8a8a85]">/100</span>
+                  100<span className="text-sm text-[#686864]">/100</span>
                 </p>
               </div>
-              <p className="text-[11px] leading-snug text-[#8a8a85]">
+              <p className="text-[11px] leading-snug text-[#686864]">
                 Production systems rebuilt from scratch under sprint limits.
               </p>
               <span className="inline-block w-fit rounded-full border border-black/[0.08] px-2.5 py-0.5 text-[10px] font-medium text-[#161615]">
@@ -72,15 +73,15 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
         {/* Column 2 */}
         <div className="flex flex-col gap-3.5 lg:gap-4">
           <div className="flex aspect-square flex-col justify-between rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-5">
-            <div className="flex items-center justify-between text-[11px] text-[#8a8a85]">
+            <div className="flex items-center justify-between text-[11px] text-[#686864]">
               <span className="font-mono">TACC / HETDEX</span>
               <span className="h-2 w-2 rounded-full bg-[#161615]" />
             </div>
             <div>
               <p className="font-mono text-3xl font-medium tracking-tight text-[#161615] tabular-nums">
-                2.2B<span className="text-sm text-[#8a8a85]"> mi</span>
+                2.2B<span className="text-sm text-[#686864]"> mi</span>
               </p>
-              <p className="mt-1 text-[12px] text-[#8a8a85]">
+              <p className="mt-1 text-[12px] text-[#686864]">
                 NASA Dragonfly · Titan
               </p>
             </div>
@@ -106,17 +107,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
           </Link>
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-black/[0.04] bg-[#0d0d0d]">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="MultiGP FPV aerial flight footage"
-              className="h-full w-full object-cover opacity-95"
-            >
-              <source src="/videos/arctic-drone.mp4" type="video/mp4" />
-            </video>
+            <SceneVideo name="arctic-drone" label="MultiGP FPV aerial flight footage" className="h-full w-full object-cover opacity-95" />
           </div>
         </div>
 
@@ -124,7 +115,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
         <div className="col-span-2 flex flex-col gap-3.5 sm:col-span-1 lg:gap-4">
           <div className="rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-4">
             <div className="rounded-xl border border-black/[0.05] bg-white p-3.5 shadow-sm">
-              <p className="font-mono text-[10px] text-[#8a8a85]">
+              <p className="font-mono text-[10px] text-[#686864]">
                 MANTISDARLING · JUST NOW
               </p>
               <p className="mt-1 text-[13px] font-medium text-[#161615]">
@@ -146,7 +137,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
             href={localizeHref("/projects/neurosched", locale)}
             className="group flex flex-1 flex-col items-center justify-between rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-6 text-center transition-colors hover:bg-[#efefeb]"
           >
-            <div className="flex w-full items-center justify-between font-mono text-[10px] text-[#8a8a85]">
+            <div className="flex w-full items-center justify-between font-mono text-[10px] text-[#686864]">
               <span>01 / NEUROSCHED</span>
               <ArrowUpRight
                 size={14}
@@ -217,17 +208,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
 
           <div className="flex aspect-[3/4] flex-col justify-between rounded-[1.25rem] border border-black/[0.04] bg-[#f5f5f2] p-3">
             <div className="relative flex-1 overflow-hidden rounded-xl bg-[#0d0d0d]">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Autonomous systems visual study"
-                className="h-full w-full object-cover opacity-95"
-              >
-                <source src="/videos/space-city.mp4" type="video/mp4" />
-              </video>
+              <SceneVideo name="space-city" label="Autonomous systems visual study" className="h-full w-full object-cover opacity-95" />
             </div>
 
             <div className="relative mt-3 aspect-[16/10] w-full overflow-hidden rounded-xl bg-white">
@@ -275,17 +256,7 @@ export function BentoShowcase({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-black/[0.04] bg-[#0d0d0d]">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="FPV drone racing time trial footage"
-              className="h-full w-full object-cover opacity-95"
-            >
-              <source src="/videos/clip-jumpshare.mp4" type="video/mp4" />
-            </video>
+            <SceneVideo name="clip-jumpshare" label="FPV drone racing time trial footage" className="h-full w-full object-cover opacity-95" />
           </div>
         </div>
       </div>

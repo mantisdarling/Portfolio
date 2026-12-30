@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
+import { caseStudies } from "@/data/caseStudies";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
-import { PROJECTS } from "@/data/portfolio";
+
 
 export function WorkPageView({ locale = "en" }: { locale?: Locale }) {
+  const projects = caseStudies(locale);
   const copy = LOCALE_COPY[locale].pages.work;
 
   return (
@@ -19,13 +21,13 @@ export function WorkPageView({ locale = "en" }: { locale?: Locale }) {
           <h1 className="mt-5 text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.025em]">
             {copy.heading}
           </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#8a8a85]">
+          <p className="mt-4 text-[15px] leading-relaxed text-[#686864]">
             {copy.intro}
           </p>
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {PROJECTS.map((project) => (
+          {projects.map((project) => (
             <Link
               key={project.slug}
               href={localizeHref(`/projects/${project.slug}`, locale)}
@@ -44,7 +46,7 @@ export function WorkPageView({ locale = "en" }: { locale?: Locale }) {
                     />
                   </div>
                 )}
-                <div className="flex items-center justify-between text-[12px] text-[#8a8a85]">
+                <div className="flex items-center justify-between text-[12px] text-[#686864]">
                   <span className="font-mono tabular-nums">
                     {project.index} · {project.year}
                   </span>
@@ -53,7 +55,7 @@ export function WorkPageView({ locale = "en" }: { locale?: Locale }) {
                 <h2 className="mt-4 text-2xl font-medium tracking-[-0.02em] text-[#161615]">
                   {project.title}
                 </h2>
-                <p className="mt-1 text-[14px] text-[#8a8a85]">
+                <p className="mt-1 text-[14px] text-[#686864]">
                   {project.subtitle}
                 </p>
                 <p className="mt-4 text-[14px] leading-relaxed text-[#161615]/80">

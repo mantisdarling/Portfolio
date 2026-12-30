@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
+
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, FileDown, Quote } from "lucide-react";
 import { PROFILE_CITATION, SPEAKER_BIO } from "@/data/portfolio";
-import { localizeHref, type Locale } from "@/data/locales";
+import { type Locale } from "@/data/locales";
 import { useSound } from "@/components/chrome/SoundProvider";
 
 /**
@@ -44,14 +44,13 @@ export function AboutActions({ locale = "en" }: { locale?: Locale }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2.5 pt-2">
-      <Link
-        href={localizeHref("/cv?print=1", locale)}
+      <a download href="/mantis-dave-cv.pdf"
         onClick={() => playTick()}
         className="inline-flex items-center gap-1.5 rounded-full bg-[#161615] px-4 py-2 text-[12px] font-medium text-white transition-opacity hover:opacity-85"
       >
         <FileDown size={14} />
-        Download CV (PDF)
-      </Link>
+        {{en:"Download CV",hi:"सीवी डाउनलोड करें",ru:"Скачать резюме"}[locale]} (PDF · EN)
+      </a>
 
       <button
         type="button"
@@ -59,7 +58,7 @@ export function AboutActions({ locale = "en" }: { locale?: Locale }) {
         className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#f5f5f2] px-4 py-2 text-[12px] font-medium text-[#161615] transition-colors hover:bg-[#efefeb]"
       >
         {copied === "bio" ? <Check size={14} /> : <Copy size={14} />}
-        {copied === "bio" ? "Bio copied" : "Copy Bio"}
+        {copied === "bio" ? {en:"Bio copied",hi:"कॉपी हो गया",ru:"Скопировано"}[locale] : {en:"Copy bio",hi:"परिचय कॉपी करें",ru:"Копировать биографию"}[locale]}
       </button>
 
       <button
@@ -68,7 +67,7 @@ export function AboutActions({ locale = "en" }: { locale?: Locale }) {
         className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[12px] font-medium text-[#161615] transition-colors hover:bg-[#f5f5f2]"
       >
         {copied === "citation" ? <Check size={14} /> : <Quote size={14} />}
-        {copied === "citation" ? "Citation copied" : "Copy Citation"}
+        {copied === "citation" ? {en:"Citation copied",hi:"कॉपी हो गया",ru:"Скопировано"}[locale] : {en:"Copy citation",hi:"संदर्भ कॉपी करें",ru:"Копировать ссылку"}[locale]}
       </button>
     </div>
   );

@@ -1,348 +1,128 @@
 "use client";
 
 import { useState } from "react";
-import { Activity, Cpu, Layers, Play } from "lucide-react";
-import { useSound } from "@/components/chrome/SoundProvider";
 import {
   HETDEX_NODES,
-  INITIAL_SCHEDULER_TASKS,
   NEUROSCHED_NODES,
-  type SchedulerTask,
+  measurements,
 } from "@/data/architecture";
+import type { Locale } from "@/data/locales";
 
-interface ArchitectureTelemetryPanelProps {
-  variant: "neurosched" | "hetdex";
-}
-
-/**
- * Interactive System Architecture and Live Telemetry toggle panel
- * tailored for NeuroSched (x86 boot + MLP vs Round-Robin) and HETDEX.
- */
 export function ArchitectureTelemetryPanel({
   variant,
-}: ArchitectureTelemetryPanelProps) {
-  const { playTick, playChime } = useSound();
-  const [mode, setMode] = useState<"architecture" | "telemetry">("architecture");
-  const nodes = variant === "neurosched" ? NEUROSCHED_NODES : HETDEX_NODES;
-  const [selectedNodeId, setSelectedNodeId] = useState(nodes[0]!.id);
-  const [schedulerMode, setSchedulerMode] = useState<"mlp" | "round-robin">("mlp");
-  const [tickCount, setTickCount] = useState(1024);
-  const [tasks, setTasks] = useState<SchedulerTask[]>(INITIAL_SCHEDULER_TASKS);
-
-  const selectedNode =
-    nodes.find((n) => n.id === selectedNodeId) ?? nodes[0]!;
-
-  const sortedTasks = [...tasks].sort((a, b) =>
-    schedulerMode === "mlp" ? a.mlpOrder - b.mlpOrder : a.rrOrder - b.rrOrder,
-  );
-
-  const meanWaitNum =
-    tasks.reduce((sum, t, idx) => {
-      const weight =
-        schedulerMode === "mlp" ? t.waitMs : t.waitMs + (idx + 1) * 1.45;
-      return sum + weight;
-    }, 0) / Math.max(1, tasks.length);
-  const avgWait = `${meanWaitNum.toFixed(1)} ms`;
-
-  const stepKernelTick = () => {
-    playChime();
-    setTickCount((c) => c + 1);
-    setTasks((prev) =>
-      prev.map((t) => {
-        const delta = t.mlpOrder === 1 ? -2 : 1;
-        const nextWait = Math.max(1, Math.min(24, t.waitMs + delta));
-        const nextScore = Number(
-          Math.min(0.98, Math.max(0.25, t.mlpScore + (t.mlpOrder === 1 ? -0.02 : 0.015))).toFixed(2),
-        );
-        return { ...t, waitMs: nextWait, mlpScore: nextScore };
-      }),
-    );
-  };
-
+  locale,
+}: {
+  variant: "neurosched" | "hetdex";
+  locale: Locale;
+}) {
+  const i = locale === "hi" ? 1 : locale === "ru" ? 2 : 0;
+  const kernel = variant === "neurosched";
+  const nodes = kernel ? NEUROSCHED_NODES : HETDEX_NODES;
+  const [active, setActive] = useState(0);
+  const [metric, setMetric] = useState(0);
+  const row = measurements[metric]!;
+  const delta = ((100 * (row.rr - row.neural)) / row.rr).toFixed(1);
   return (
-    <section
-      className="mt-14 rounded-[1.75rem] border border-[#ebebe7] bg-[#f5f5f2] p-6 sm:p-8"
-      aria-label="System Architecture and Live Telemetry"
-    >
-      {/* Header + Interactive Mode Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.06] pb-5">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[#8a8a85]">
-            Interactive Inspector
-          </p>
-          <h2 className="mt-1 text-xl font-medium tracking-[-0.02em] text-[#161615] sm:text-2xl">
-            System Architecture &amp; Live Telemetry
-          </h2>
-        </div>
-
-        <div
-          className="inline-flex rounded-full border border-black/[0.08] bg-white p-1"
-          role="tablist"
-          aria-label="Inspector mode"
-        >
+    <section className="mt-12 rounded-3xl bg-[#f5f5f2] p-5 sm:p-9">
+      <h2 className="text-2xl font-medium tracking-tight">
+        {kernel
+          ? [
+              "From boot to scheduling",
+              "बूट से शेड्यूलिंग तक",
+              "От загрузки до планирования",
+            ][i]
+          : [
+              "How HETDEX works",
+              "HETDEX कैसे काम करता है",
+              "Как работает HETDEX",
+            ][i]}
+      </h2>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {nodes.map((node, index) => (
           <button
             type="button"
-            role="tab"
-            aria-selected={mode === "architecture"}
-            onClick={() => {
-              playTick();
-              setMode("architecture");
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
-              mode === "architecture"
-                ? "bg-[#161615] text-white"
-                : "text-[#8a8a85] hover:text-[#161615]"
-            }`}
+            key={node.name}
+            aria-pressed={index === active}
+            className="rounded-full bg-white px-4 py-2 text-sm aria-pressed:bg-black aria-pressed:text-white"
+            onClick={() => setActive(index)}
           >
-            <Layers size={13} />
-            Architecture
+            {node.name}
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "telemetry"}
-            onClick={() => {
-              playTick();
-              setMode("telemetry");
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
-              mode === "telemetry"
-                ? "bg-[#161615] text-white"
-                : "text-[#8a8a85] hover:text-[#161615]"
-            }`}
-          >
-            <Activity size={13} />
-            Live Telemetry
-          </button>
-        </div>
+        ))}
       </div>
-
-      {mode === "architecture" ? (
-        <div role="tabpanel" className="mt-6 space-y-6">
-          {/* Interactive Pipeline / Boot Sequence Nodes */}
-          <div>
-            <p className="mb-3 font-mono text-[11px] text-[#8a8a85]">
-              {variant === "neurosched"
-                ? "32-bit x86 Boot Sequence & Kernel Pipeline (click any node)"
-                : "HETDEX Spectral & Deep-Field Pipeline (click any node)"}
-            </p>
-            <div
-              className={`grid gap-2.5 sm:grid-cols-2 ${
-                variant === "neurosched" ? "lg:grid-cols-3" : "lg:grid-cols-4"
-              }`}
-            >
-              {nodes.map((node) => {
-                const isActive = node.id === selectedNode.id;
-                return (
-                  <button
-                    key={node.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => {
-                      playTick();
-                      setSelectedNodeId(node.id);
-                    }}
-                    className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
-                      isActive
-                        ? "border-[#161615] bg-[#161615] text-white shadow-sm"
-                        : "border-black/[0.06] bg-white text-[#161615] hover:border-black/20"
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between font-mono text-[10px]">
-                      <span className={isActive ? "text-white/60" : "text-[#8a8a85]"}>
-                        LAYER {node.step}
-                      </span>
-                      <span className={isActive ? "text-white/75" : "text-[#8a8a85]"}>
-                        {node.io}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-[14px] font-medium tracking-[-0.01em]">
-                      {node.title}
-                    </p>
-                    <p
-                      className={`mt-0.5 text-[11px] ${
-                        isActive ? "text-white/70" : "text-[#8a8a85]"
-                      }`}
-                    >
-                      {node.scope}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Selected Node Detail Card */}
-          <div className="rounded-2xl border border-black/[0.06] bg-white p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] text-[#8a8a85]">
-                SELECTED LAYER {selectedNode.step} · {selectedNode.scope}
-              </span>
-              <span className="rounded-full bg-[#efefeb] px-2.5 py-0.5 font-mono text-[10px] text-[#161615]">
-                {selectedNode.io}
-              </span>
-            </div>
-            <h3 className="mt-2 text-lg font-medium text-[#161615]">
-              {selectedNode.title}
-            </h3>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#161615]/80">
-              {selectedNode.detail}
-            </p>
-          </div>
-
-          {/* NeuroSched: MLP Neural Scheduler vs Standard Round-Robin */}
-          {variant === "neurosched" && (
-            <div className="rounded-2xl border border-black/[0.06] bg-white p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebebe7] pb-4">
-                <div>
-                  <p className="font-mono text-[11px] text-[#8a8a85]">
-                    Scheduling Comparison
-                  </p>
-                  <h3 className="mt-0.5 text-[15px] font-medium text-[#161615]">
-                    Embedded MLP vs. Standard Round-Robin
-                  </h3>
-                </div>
-
-                <div className="inline-flex rounded-full bg-[#f5f5f2] p-1">
-                  <button
-                    type="button"
-                    aria-pressed={schedulerMode === "mlp"}
-                    onClick={() => {
-                      playTick();
-                      setSchedulerMode("mlp");
-                    }}
-                    className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
-                      schedulerMode === "mlp"
-                        ? "bg-[#161615] text-white"
-                        : "text-[#8a8a85] hover:text-[#161615]"
-                    }`}
-                  >
-                    MLP Neural
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={schedulerMode === "round-robin"}
-                    onClick={() => {
-                      playTick();
-                      setSchedulerMode("round-robin");
-                    }}
-                    className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
-                      schedulerMode === "round-robin"
-                        ? "bg-[#161615] text-white"
-                        : "text-[#8a8a85] hover:text-[#161615]"
-                    }`}
-                  >
-                    Round-Robin
-                  </button>
-                </div>
-              </div>
-
-              <div className="mt-4 space-y-2.5">
-                {sortedTasks.map((task, idx) => (
-                  <div
-                    key={task.pid}
-                    className="flex flex-col gap-1 rounded-xl bg-[#f5f5f2] px-3 py-2.5 text-[12px] sm:grid sm:grid-cols-12 sm:items-center sm:gap-2 sm:px-3.5"
-                  >
-                    <div className="flex items-center justify-between gap-2 sm:contents">
-                      <span className="font-mono text-[11px] text-[#8a8a85] tabular-nums sm:col-span-2">
-                        #{idx + 1} · {task.pid}
-                      </span>
-                      <span className="font-mono font-medium text-[#161615] tabular-nums sm:order-last sm:col-span-3 sm:text-right">
-                        {schedulerMode === "mlp"
-                          ? `score ${task.mlpScore.toFixed(2)}`
-                          : `slice ${idx * 4}ms`}
-                      </span>
-                    </div>
-                    <span className="truncate font-mono font-medium text-[#161615] sm:col-span-4">
-                      {task.name}
-                    </span>
-                    <span className="text-[#8a8a85] sm:col-span-3">
-                      {task.ioRatio} · {task.burstMs}ms burst
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#8a8a85]">
-                <span>
-                  {schedulerMode === "mlp"
-                    ? "MLP prioritizes short, I/O-bound tasks first to eliminate convoy blocking."
-                    : "Round-Robin gives equal fixed slices regardless of burst length or I/O readiness."}
-                </span>
-                <span className="font-mono font-medium text-[#161615] tabular-nums">
-                  Mean queue wait: {avgWait}
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
-      ) : (
-        /* Live Telemetry View */
-        <div role="tabpanel" className="mt-6 space-y-5">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
-              <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? "PIT TICK (IRQ0)" : "SURVEY BAND"}
-              </p>
-              <p className="mt-1 font-mono text-2xl font-medium text-[#161615] tabular-nums">
-                {variant === "neurosched" ? `#${tickCount}` : "350..550nm"}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
-              <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? "MLP INFERENCE" : "COMPUTE CLUSTER"}
-              </p>
-              <p className="mt-1 font-mono text-2xl font-medium text-[#161615] tabular-nums">
-                {variant === "neurosched" ? "1.8 us" : "UT TACC"}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
-              <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? "MEAN WAIT" : "MISSION PROGRAM"}
-              </p>
-              <p className="mt-1 font-mono text-2xl font-medium text-[#161615] tabular-nums">
-                {variant === "neurosched" ? avgWait : "NASA DEE"}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
-              <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? "RUNTIME" : "OBSERVATORY"}
-              </p>
-              <p className="mt-1 font-mono text-2xl font-medium text-[#161615]">
-                {variant === "neurosched" ? "QEMU x86" : "Rubin DOE"}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/[0.06] bg-white p-5">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#f5f5f2] text-[#161615]">
-                <Cpu size={16} />
-              </span>
-              <div>
-                <p className="text-[13px] font-medium text-[#161615]">
-                  {variant === "neurosched"
-                    ? "Simulated Fixed-Point Kernel Run Queue"
-                    : "Empirical Spectral & Deep-Field Pipeline"}
-                </p>
-                <p className="text-[12px] text-[#8a8a85]">
-                  {variant === "neurosched"
-                    ? "Step the timer interrupt to watch MLP scores update in real time."
-                    : "Batch spectral extraction combined with NASA Dark Energy Explorers triage."}
-                </p>
-              </div>
-            </div>
-
-            {variant === "neurosched" && (
+      <p className="mt-5 max-w-2xl leading-relaxed" aria-live="polite">
+        {nodes[active]!.text[i]}
+      </p>
+      {kernel && (
+        <div className="mt-8 rounded-2xl bg-white p-5 sm:p-8">
+          <h3 className="text-xl font-medium">
+            {
+              [
+                "Reported QEMU results",
+                "प्रकाशित QEMU परिणाम",
+                "Опубликованные результаты QEMU",
+              ][i]
+            }
+          </h3>
+          <p className="mt-2 text-sm text-[#575954]">
+            {
+              [
+                "Values in timer ticks from one workload with 50 fallback events.",
+                "एक परीक्षण के टाइमर टिक। राउंड रॉबिन पर 50 बार वापसी हुई।",
+                "Такты таймера для одной нагрузки с 50 переходами на резервный алгоритм.",
+              ][i]
+            }
+          </p>
+          <div className="my-6 flex flex-wrap gap-2">
+            {measurements.map((m, index) => (
               <button
                 type="button"
-                onClick={stepKernelTick}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#161615] px-4 py-2 text-[12px] font-medium text-white transition-opacity hover:opacity-85"
+                key={m.rr}
+                aria-pressed={index === metric}
+                className="rounded-lg border border-black/10 px-3 py-2 text-sm aria-pressed:bg-[#d5e8ef]"
+                onClick={() => setMetric(index)}
               >
-                <Play size={12} /> Step IRQ0 Tick
+                {m.label[i]}
               </button>
-            )}
+            ))}
           </div>
+          <div aria-live="polite">
+            {[row.rr, row.neural].map((value, index) => (
+              <div className="mb-4" key={index}>
+                <div className="mb-2 flex justify-between text-sm">
+                  <span>{index ? "NeuroSched" : "Round-robin"}</span>
+                  <strong>{value.toFixed(2)}</strong>
+                </div>
+                <div className="rounded-full bg-[#efefeb]">
+                  <div
+                    className="h-3 rounded-full transition-[width] duration-500"
+                    style={{
+                      width: (value / 64) * 100 + "%",
+                      background: index ? "#307186" : "#999e9f",
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+            <p className="text-sm">
+              {row.neural === row.rr
+                ? ["Same completion time", "समान अवधि", "Одинаковое время"][i]
+                : "−" + delta + "% · " + row.label[i]}
+            </p>
+          </div>
+          <a
+            className="mt-5 inline-block text-sm underline underline-offset-4"
+            href="https://github.com/mantisdarling/NeuroSched/blob/main/README.md#performance-benchmarks"
+          >
+            {
+              [
+                "Source and test setup",
+                "स्रोत और परीक्षण",
+                "Источник и методика",
+              ][i]
+            }{" "}
+            ↗
+          </a>
         </div>
       )}
     </section>

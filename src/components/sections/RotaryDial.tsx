@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue } from "framer-motion";
 import { mountRotaryDial } from "./rotaryDialMotion";
+import { useMotionPreference } from "@/components/chrome/MotionProvider";
 import { BuddySeat } from "@/components/chrome/ChromeMascot";
 import { useSound } from "@/components/chrome/SoundProvider";
 import { LOCALE_COPY, type Locale } from "@/data/locales";
@@ -104,6 +105,7 @@ const ITEM_STEP_DEG = 360 / DIAL_ORGS.length;
 const TOTAL_TICKS = 160;
 
 export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
+  const { reduced } = useMotionPreference();
   const copy = LOCALE_COPY[locale].dial;
   const { playTick } = useSound();
   const wrapperRef = useRef<HTMLElement>(null);
@@ -125,6 +127,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
       stage,
       wheel,
       canvas,
+      reduced,
       step: ITEM_STEP_DEG * Math.PI / 180,
       count: DIAL_ORGS.length,
       rotate: (degrees) => rotation.set(degrees),
@@ -135,7 +138,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
         playTick();
       },
     });
-  }, [playTick, rotation]);
+  }, [playTick, rotation, reduced]);
 
   const active = DIAL_ORGS[activeIdx] ?? DIAL_ORGS[0]!;
 
@@ -143,9 +146,12 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
     <section
       ref={wrapperRef}
       id="dial"
-      className="relative h-[380vh] bg-white"
+      className={reduced ? "relative h-[100svh] bg-white" : "relative h-[255svh] bg-white md:h-[320svh]"}
       aria-label="Select research, ventures and client work"
     >
+      <a href="#after-dial" className="absolute left-3 top-3 z-30 rounded-full bg-white px-3 py-2 text-xs shadow-sm">
+        {{ en: "Skip dial ↓", hi: "आगे बढ़ें ↓", ru: "Пропустить ↓" }[locale]}
+      </a>
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:40px] max-md:[--clearance:30px] max-md:[--radius:min(39cqw,50cqw_-_47px,max(120px,29svh))] max-md:[--rim:clamp(118px,calc(50svh_-_44cqw_-_48px),22svh)] md:[--rim:clamp(134px,12.5svh,148px)]">
         <div
           ref={wheelRef}
@@ -223,7 +229,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
                       className={`whitespace-nowrap text-[clamp(9px,2.65vw,12px)] leading-[14px] tracking-[-0.01em] transition-colors duration-200 md:text-[13px] ${
                         isSelected
                           ? "font-medium text-[#161615]"
-                          : "font-normal text-[#8a8a85]"
+                          : "font-normal text-[#686864]"
                       }`}
                     >
                       {org.name}
@@ -299,11 +305,11 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           <div className="mt-[clamp(12px,3svh,28px)] text-center">
-            <p className="text-[12px] text-[#8a8a85]">{copy.selectLabel}</p>
+            <p className="text-[12px] text-[#686864]">{copy.selectLabel}</p>
             <h3 className="mt-1.5 text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold tracking-[-0.03em] text-[#161615]">
               {active.name}
             </h3>
-            <p className="mt-1 text-[12px] text-[#8a8a85]">{active.role}</p>
+            <p className="mt-1 text-[12px] text-[#686864]">{active.role}</p>
           </div>
         </div>
       </div>

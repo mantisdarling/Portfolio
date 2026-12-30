@@ -178,12 +178,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-full-motion]) {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+  html:not([data-full-motion]) *,
+  html:not([data-full-motion]) *::before,
+  html:not([data-full-motion]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -192,4 +192,13 @@ body {
   .metal-orb {
     animation: none;
   }
+}
+
+:focus-visible { outline: 2px solid #216578; outline-offset: 4px; }
+html[data-reduced] { scroll-behavior: auto; }
+html[data-reduced] *,html[data-reduced] *::before,html[data-reduced] *::after {
+  transition-duration: 0s !important; animation: none !important;
+}
+@media (max-width: 639px) {
+  .moment { padding-block: 3rem; }
 }

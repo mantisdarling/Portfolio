@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { WorkPageView } from "@/components/pages/WorkPageView";
 import { isSupportedLocale, SUPPORTED_LOCALES } from "@/data/locales";
@@ -15,4 +16,9 @@ export default async function LocalizedWorkPage({
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
   return <WorkPageView locale={normalized} />;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata("/work", locale);
 }

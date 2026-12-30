@@ -1,8 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { ArchitectureTelemetryPanel } from "@/components/sections/ArchitectureTelemetryPanel";
-import { LOCALE_COPY, type Locale } from "@/data/locales";
-import { FIELD_NOTES, SITE } from "@/data/portfolio";
+import { localizeHref, LOCALE_COPY, type Locale } from "@/data/locales";
+import { SITE } from "@/data/portfolio";
 
 export function ResearchPageView({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale].pages.research;
@@ -18,7 +18,7 @@ export function ResearchPageView({ locale = "en" }: { locale?: Locale }) {
           <h1 className="mt-5 text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.025em]">
             {copy.heading}
           </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#8a8a85]">
+          <p className="mt-4 text-[15px] leading-relaxed text-[#686864]">
             {copy.intro}
           </p>
         </div>
@@ -30,7 +30,7 @@ export function ResearchPageView({ locale = "en" }: { locale?: Locale }) {
           className="bounce-card mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[1.5rem] bg-[#f5f5f2] p-7"
         >
           <div>
-            <p className="text-[12px] font-medium text-[#8a8a85]">
+            <p className="text-[12px] font-medium text-[#686864]">
               {copy.essayMeta}
             </p>
             <h2 className="mt-1.5 text-xl font-medium tracking-[-0.02em] sm:text-2xl">
@@ -42,24 +42,18 @@ export function ResearchPageView({ locale = "en" }: { locale?: Locale }) {
           </span>
         </a>
 
-        <ArchitectureTelemetryPanel variant="hetdex" />
+        <ArchitectureTelemetryPanel locale={locale} variant="hetdex" />
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {FIELD_NOTES.map((note) => (
-            <div
-              key={note.name}
-              className="rounded-[1.5rem] border border-black/[0.06] bg-white p-6"
-            >
-              <p className="font-mono text-[11px] text-[#8a8a85]">{note.project}</p>
-              <h3 className="mt-2 text-lg font-medium text-[#161615]">
-                {note.name}
-              </h3>
-              <p className="text-[12px] text-[#8a8a85]">{note.role}</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-[#161615]/80">
-                {note.quote}
-              </p>
-            </div>
-          ))}
+          {[
+            ["Rubin Observatory", "Citizen science · Deep-field observations", "नागरिक विज्ञान · गहरे आकाश का अवलोकन", "Гражданская наука · Наблюдения глубоких полей", "/gallery#g6"],
+            ["DoD VDP", "Independent vulnerability disclosure through a public program", "सार्वजनिक कार्यक्रम में स्वतंत्र सुरक्षा रिपोर्टिंग", "Независимое участие в открытой программе раскрытия уязвимостей", "/about"],
+            ["NeuroSched","Operating systems · Compare two scheduling policies","ऑपरेटिंग सिस्टम · दो नीतियों की तुलना","Операционные системы · Сравнение планировщиков","/projects/neurosched"],
+            ["HETDEX","Research collaboration · University of Texas at Austin","शोध सहयोग · टेक्सस विश्वविद्यालय, ऑस्टिन","Научное сотрудничество · Техасский университет в Остине","/about"],
+          ].map(([title,en,hi,ru,path]) => <a key={title} className="bounce-card rounded-3xl p-6" href={localizeHref(path!,locale)}>
+            <h3 className="text-xl font-medium">{title} ↗</h3>
+            <p className="mt-2 text-sm text-[#686864]">{{en,hi,ru}[locale]}</p>
+          </a>)}
         </div>
       </main>
     </div>

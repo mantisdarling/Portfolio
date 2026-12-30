@@ -36,7 +36,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
       desc: copy.explore.cards.work.desc,
       tags: ["NeuroSched", "Idiot Box", "wonderBroadcast"],
       href: localizeHref("/work", locale),
-      image: "/images/nasa-dragonfly.jpg",
+      image: "/images/projects/neurosched.png",
     },
     {
       title: copy.explore.cards.archive.title,
@@ -86,11 +86,11 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
-      <FloatingDock locale={locale} onOpenContact={() => setContactOpen(true)} />
+      <FloatingDock locale={locale} onOpenContact={() => setContactOpen(true)} onSearch={() => setPaletteOpen(true)} />
 
       <main>
         {/* Hero */}
-        <section className="wrap grid min-h-[100svh] grid-cols-1 grid-rows-[auto_1fr_auto] gap-8 pb-10 pt-24 sm:grid-cols-[1fr_auto] sm:pt-28">
+        <section className="wrap grid grid-cols-1 gap-6 pb-10 pt-24 md:min-h-[88svh] md:grid-cols-[1fr_auto] md:grid-rows-[auto_1fr_auto] md:gap-8 md:pt-28">
           {/* Top-left: circular portrait + greeting */}
           <div className="flex items-start gap-4" data-mascot-seat="hero">
             <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-black/[0.06] bg-[#efefeb]">
@@ -104,23 +104,23 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               />
             </div>
             <div>
-              <h1 className="text-[clamp(1.25rem,2.1vw,1.6rem)] font-medium leading-[1.2] tracking-[-0.022em] text-[#161615]">
+              <h1 className="max-w-[30ch] text-[clamp(1.55rem,3.1vw,3rem)] font-medium leading-[1.2] tracking-[-0.022em] text-[#161615]">
                 {copy.hero.greeting}
                 <br />
-                <span className="text-[#8a8a85]">
+                <span className="text-[#686864]">
                   {copy.hero.roleLine}
                 </span>
               </h1>
-              <p className="mt-1.5 text-[12px] text-[#8a8a85]">
+              <p className="mt-1.5 text-[12px] text-[#686864]">
                 {copy.hero.akaPrefix} {SITE.brand} · {SITE.location}
               </p>
             </div>
           </div>
 
-          <div className="hidden sm:block" />
+          <div className="hidden md:block" />
 
           {/* Middle row: Hero seat where Darling introduces himself */}
-          <div className="flex flex-col items-center justify-center py-6 sm:col-span-2">
+          <div className="flex flex-col items-center justify-center py-1 md:col-span-2 md:py-4">
             <BuddySeat
               id="hero"
               size={148}
@@ -130,7 +130,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           {/* Bottom-left: bio + liquid-metal Contact CTA */}
-          <div className="max-w-[36ch] space-y-5 self-end">
+          <div className="max-w-[45ch] space-y-5 self-end max-md:row-start-2">
             <p className="text-[14px] leading-[1.6] text-[#161615]">
               {copy.hero.bio}
             </p>
@@ -140,7 +140,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               </MetalButton>
               <Link
                 href={localizeHref("/work", locale)}
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#161615] transition-colors hover:text-[#8a8a85]"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#161615] transition-colors hover:text-[#686864]"
               >
                 {copy.hero.seeWork} <ArrowRight size={15} />
               </Link>
@@ -148,7 +148,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           {/* Bottom-right: feature card + tabular-nums stats */}
-          <div className="w-full space-y-4 self-end sm:w-[22rem]">
+          <div className="w-full space-y-4 self-end md:w-[20rem]">
             <a
               href={SITE.articleUrl}
               target="_blank"
@@ -156,14 +156,14 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               className="bounce-card flex items-start justify-between gap-3 rounded-2xl p-4"
             >
               <div>
-                <p className="text-[11px] font-medium text-[#8a8a85]">
+                <p className="text-[11px] font-medium text-[#686864]">
                   {copy.hero.featuredEyebrow}
                 </p>
                 <p className="mt-1 text-[13px] font-medium leading-snug text-[#161615]">
                   {copy.hero.featuredTitle}
                 </p>
               </div>
-              <ArrowUpRight size={16} className="mt-0.5 shrink-0 text-[#8a8a85]" />
+              <ArrowUpRight size={16} className="mt-0.5 shrink-0 text-[#686864]" />
             </a>
 
             <div className="divide-y divide-[#ebebe7] border-y border-[#ebebe7] text-[13px]">
@@ -172,7 +172,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                   key={stat.label}
                   className="flex items-center justify-between py-2"
                 >
-                  <span className="text-[#8a8a85]">{stat.label}</span>
+                  <span className="text-[#686864]">{stat.label}</span>
                   <span className="font-mono font-medium text-[#161615] tabular-nums">
                     {stat.value}
                   </span>
@@ -192,7 +192,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               className="mb-8"
             />
 
-            <div className="metal-orb mb-6 h-16 w-16 rounded-[1.25rem]" />
+
 
             <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
               <span>{copy.workSection.pill}</span>
@@ -200,7 +200,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
 
             <GlassCarousel locale={locale} />
 
-            <p className="mt-10 max-w-[46ch] text-[15px] leading-[1.65] text-[#8a8a85]">
+            <p className="mt-10 max-w-[46ch] text-[15px] leading-[1.65] text-[#686864]">
               {copy.workSection.summary}
             </p>
 
@@ -213,7 +213,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 02: Scroll-scrubbed statement */}
-        <section className="moment flex min-h-[85svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
+        <section className="moment flex min-h-[55svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
           <div className="wrap flex flex-col items-center gap-10">
             <ScrubStatement text={copy.statementSection.statement} />
 
@@ -237,7 +237,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 <p className="text-[13px] font-medium text-[#161615]">
                   {copy.statementSection.essayTitle}
                 </p>
-                <p className="text-[12px] text-[#8a8a85]">
+                <p className="text-[12px] text-[#686864]">
                   {copy.statementSection.essaySubtitle}
                 </p>
               </div>
@@ -252,7 +252,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         <RotaryDial locale={locale} />
 
         {/* Section 05: Organizations wall */}
-        <section className="moment border-t border-[#ebebe7]" data-mascot-seat="orgs">
+        <section id="after-dial" tabIndex={-1} className="moment border-t border-[#ebebe7]" data-mascot-seat="orgs">
           <div className="wrap flex flex-col items-center text-center">
             {/* Buddy seat above the logo wall */}
             <BuddySeat
@@ -263,11 +263,11 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               className="mb-12"
             />
 
-            <p className="text-[12px] font-medium text-[#8a8a85]">
+            <p className="text-[12px] font-medium text-[#686864]">
               {copy.orgs.heading}
             </p>
 
-            <OrgsLogoWall />
+            <OrgsLogoWall locale={locale} />
           </div>
         </section>
 
@@ -293,7 +293,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 aria-label="Previous note preview"
                 className="hidden h-56 w-40 shrink-0 flex-col justify-between rounded-[1.75rem] border border-black/[0.05] bg-[#f5f5f2]/75 p-5 text-left opacity-50 blur-[1.5px] transition-all duration-300 hover:opacity-80 hover:blur-0 lg:flex"
               >
-                <span className="font-mono text-[10px] text-[#8a8a85]">
+                <span className="font-mono text-[10px] text-[#686864]">
                   {FIELD_NOTES[(noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length]?.project}
                 </span>
                 <p className="line-clamp-4 text-[12px] leading-snug text-[#161615]">
@@ -333,7 +333,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                   <p className="text-[14px] font-medium text-[#161615]">
                     {activeNote.name}
                   </p>
-                  <p className="text-[12px] text-[#8a8a85]">{activeNote.role}</p>
+                  <p className="text-[12px] text-[#686864]">{activeNote.role}</p>
                   {activeNote.href && (
                     <a
                       href={activeNote.href}
@@ -354,7 +354,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 aria-label="Next note preview"
                 className="hidden h-56 w-40 shrink-0 flex-col justify-between rounded-[1.75rem] border border-black/[0.05] bg-[#f5f5f2]/75 p-5 text-left opacity-50 blur-[1.5px] transition-all duration-300 hover:opacity-80 hover:blur-0 lg:flex"
               >
-                <span className="font-mono text-[10px] text-[#8a8a85]">
+                <span className="font-mono text-[10px] text-[#686864]">
                   {FIELD_NOTES[(noteIdx + 1) % FIELD_NOTES.length]?.project}
                 </span>
                 <p className="line-clamp-4 text-[12px] leading-snug text-[#161615]">
@@ -372,7 +372,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               >
                 <ArrowLeft size={15} />
               </button>
-              <span className="font-mono text-[12px] text-[#8a8a85] tabular-nums">
+              <span className="font-mono text-[12px] text-[#686864] tabular-nums">
                 {noteIdx + 1} / {FIELD_NOTES.length}
               </span>
               <button
@@ -401,12 +401,12 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
                 <span>{copy.explore.pill}</span>
               </div>
-              <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.55] text-[#8a8a85]">
+              <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.55] text-[#686864]">
                 {copy.explore.subtitle}
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {EXPLORE_CARDS.map((card) => (
                 <Link
                   key={card.title}
@@ -414,7 +414,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                   className="bounce-card group flex flex-col justify-between rounded-[1.5rem] p-3"
                 >
                   <div>
-                    <div className="mat relative aspect-[10/7] w-full bg-[#f5f5f2]">
+                    <div className="mat relative aspect-[10/7] max-sm:hidden w-full bg-[#f5f5f2]">
                       <Image
                         src={card.image}
                         alt={card.title}
@@ -422,7 +422,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                         loading="lazy"
                         sizes="(max-width: 768px) 100vw, 340px"
                         className={`transition-transform duration-500 group-hover:scale-105 ${
-                          card.title === "About"
+                          card.href.endsWith("/about")
                             ? "object-cover object-top grayscale"
                             : "object-contain p-2"
                         }`}
@@ -435,7 +435,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                           <h3 className="text-[16px] font-medium text-[#161615]">
                             {card.title}
                           </h3>
-                          <p className="text-[12px] text-[#8a8a85]">
+                          <p className="text-[12px] text-[#686864]">
                             {card.subtitle}
                           </p>
                         </div>
@@ -444,7 +444,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                           className="mt-1 text-[#c6c6c0] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#161615]"
                         />
                       </div>
-                      <p className="mt-3 text-[13px] leading-relaxed text-[#8a8a85]">
+                      <p className="mt-3 text-[13px] leading-relaxed text-[#686864]">
                         {card.desc}
                       </p>
                     </div>
@@ -474,12 +474,12 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
       <FooterMeadow locale={locale} onOpenPalette={() => setPaletteOpen(true)} />
 
       <ChromeMascot />
-      <CommandPalette
+      <CommandPalette locale={locale}
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         onOpenContact={() => setContactOpen(true)}
       />
-      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+      <ContactModal locale={locale} open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import {useMotionPreference} from "@/components/chrome/MotionProvider";
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
@@ -56,6 +57,7 @@ export function BuddySeat({
   textClassName = "",
   className = "",
 }: BuddySeatProps) {
+  const {reduced}=useMotionPreference();
   const [hasQuip, setHasQuip] = useState(false);
   const [displayLine, setDisplayLine] = useState(line);
   const [revealedCount, setRevealedCount] = useState(0);
@@ -76,9 +78,7 @@ export function BuddySeat({
         const nextLine = detail.quip;
         setHasQuip(true);
         setDisplayLine(nextLine);
-        const prefersReduced = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
+        const prefersReduced = reduced;
         setRevealedCount(prefersReduced ? nextLine.split(" ").length : 0);
       } else {
         setHasQuip(false);
@@ -87,7 +87,7 @@ export function BuddySeat({
     };
     window.addEventListener("buddy:seat-change", onActiveChange);
     return () => window.removeEventListener("buddy:seat-change", onActiveChange);
-  }, [id, line]);
+  }, [id, line,reduced]);
 
   const useTimedReveal = id === "hero" || hasQuip;
 
@@ -95,8 +95,7 @@ export function BuddySeat({
     if (!useTimedReveal) return;
     const total = displayLine.split(" ").length;
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      reduced;
     if (prefersReduced) {
       const t = window.setTimeout(() => setRevealedCount(total), 0);
       return () => window.clearTimeout(t);
@@ -110,7 +109,7 @@ export function BuddySeat({
       });
     }, 38);
     return () => window.clearInterval(timer);
-  }, [useTimedReveal, displayLine]);
+  }, [useTimedReveal, displayLine,reduced]);
 
   const words = displayLine.split(" ");
 
@@ -160,7 +159,7 @@ export function BuddySeat({
       data-buddy-seat-anchor={id}
       data-buddy-size={size}
       style={{ width: size, height: size }}
-      className="shrink-0"
+      className={id === "hero" ? "shrink-0 max-sm:!size-24" : "shrink-0"}
       aria-hidden="true"
     />
   );
@@ -202,6 +201,7 @@ export function BuddySeat({
  * docks into whichever [data-buddy-seat-anchor] is active in the viewport.
  */
 export function ChromeMascot() {
+  const {reduced}=useMotionPreference();
   const { playPop } = useSound();
   const moverRef = useRef<HTMLDivElement>(null);
   const [gaze, setGaze] = useState({ x: 0, y: 0 });
@@ -215,8 +215,7 @@ export function ChromeMascot() {
   // Cursor gaze tracking in 3D
   useEffect(() => {
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      reduced;
     if (prefersReduced) return;
 
     const onMove = (e: MouseEvent) => {
@@ -226,7 +225,7 @@ export function ChromeMascot() {
     };
     window.addEventListener("mousemove", onMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMove);
-  }, []);
+  }, [reduced]);
 
   // Natural blinking
   useEffect(() => {
@@ -291,7 +290,7 @@ export function ChromeMascot() {
       const target = pickTargetAnchor();
       if (target) {
         const rect = target.getBoundingClientRect();
-        const targetSize = Number(target.dataset.buddySize || rect.width || 68);
+        const targetSize = rect.width;
         const targetX = rect.left;
         const targetY = rect.top;
         const targetId = target.dataset.buddySeatAnchor || "hero";
@@ -303,7 +302,7 @@ export function ChromeMascot() {
           );
         }
 
-        if (!initialized) {
+        if (!initialized || window.innerWidth < 768 || document.documentElement.hasAttribute("data-reduced")) {
           currentX = targetX;
           currentY = targetY;
           currentSize = targetSize;
@@ -318,7 +317,9 @@ export function ChromeMascot() {
         mover.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
         mover.style.width = `${currentSize.toFixed(1)}px`;
         mover.style.height = `${currentSize.toFixed(1)}px`;
-        mover.style.opacity = "1";
+        const flying = Math.hypot(targetX - currentX, targetY - currentY) > 42;
+        mover.style.opacity = flying ? "0" : "1";
+        mover.style.visibility = flying ? "hidden" : "visible";
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -336,8 +337,7 @@ export function ChromeMascot() {
     playPop();
     setBlinking(true);
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      reduced;
     if (!prefersReduced) {
       setBouncing(true);
     }

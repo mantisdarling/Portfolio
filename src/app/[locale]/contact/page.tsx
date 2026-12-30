@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { ContactPageView } from "@/components/pages/ContactPageView";
 import { isSupportedLocale, SUPPORTED_LOCALES } from "@/data/locales";
@@ -15,4 +16,9 @@ export default async function LocalizedContactPage({
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
   return <ContactPageView locale={normalized} />;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata("/contact", locale);
 }

@@ -1,4 +1,5 @@
 "use client";
+import {useMotionPreference} from "@/components/chrome/MotionProvider";
 
 import { useRef } from "react";
 import {
@@ -45,10 +46,10 @@ export function ClosingCta({ onOpenContact, locale = "en" }: ClosingCtaProps) {
   const glowLeft = useTransform(smoothX, [0, 1], ["15%", "85%"]);
   const glowTop = useTransform(smoothY, [0, 1], ["20%", "80%"]);
 
+  const {reduced}=useMotionPreference();
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      reduced
     ) {
       return;
     }
@@ -162,7 +163,7 @@ export function ClosingCta({ onOpenContact, locale = "en" }: ClosingCtaProps) {
           initial={{ y: 18, opacity: 0 }}
           animate={isInView ? { y: 0, opacity: 1 } : { y: 18, opacity: 0 }}
           transition={{ duration: 0.7, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-[44ch] text-[15px] leading-relaxed text-[#8a8a85]"
+          className="max-w-[44ch] text-[15px] leading-relaxed text-[#686864]"
         >
           {copy.subcopy}
         </motion.p>

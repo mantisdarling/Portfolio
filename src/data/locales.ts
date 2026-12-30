@@ -156,11 +156,10 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
   en: {
     hero: {
       greeting: "Hello, I'm Mantis Dave.",
-      roleLine: "I research and build systems.",
+      roleLine: "I build operating systems and study how AI makes decisions.",
       akaPrefix: "Also known as",
-      darlingIntro:
-        "Namaste, I'm Darling, Keeper of Records & Research! A guardian of memory and inquiry alike, I walk with you from page to page, because wisdom deepens only when it is witnessed together!",
-      bio: "Data Science major at IIT Madras with a self-directed CS track through OSSU. Affiliated Researcher at UT Austin (HETDEX & TACC), exploring where AI, cybersecurity, privacy, and law meet.",
+      darlingIntro: "Namaste! I’m Darling. I’ll guide you through the projects.",
+      bio: "I study data science at IIT Madras and work on HETDEX research with UT Austin. My projects span kernel scheduling, developer tools and AI policy.",
       contactCta: "Contact",
       seeWork: "See the work",
       featuredEyebrow: "Featured writing · Jul 2026",
@@ -200,8 +199,8 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
     },
     orgs: {
       buddyLine:
-        "Thirty organizations & technologies. He'd like you to know he's very humble about it.",
-      heading: "Everyone & everywhere I've contributed",
+        "Here’s where he works, what he studies and which tools he uses.",
+      heading: "Research, communities and tools",
     },
     notes: {
       buddyLine: "NASA Dragonfly, UNICEF, New Zealand CSW. Busy guy.",
@@ -216,7 +215,7 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
       cards: {
         work: {
           title: "Work",
-          subtitle: "5 systems · 30 affiliations",
+          subtitle: "5 open-source projects",
           desc: "Case studies across NeuroSched, Idiot Box, Techfest IITB Parallax, her-story, and wonderBroadcast.",
         },
         archive: {
@@ -237,7 +236,7 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
       },
     },
     closing: {
-      buddyLine: "Let's talk. The form is rate-limited and very polite.",
+      buddyLine: "What are you working on?",
       lineOne: ["Let's", "build"],
       lineTwo: ["something", "real."],
       subcopy:
@@ -292,7 +291,7 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
         pill: "Contact",
         heading: "Let's connect.",
         intro:
-          "Open to conversations on open source, empirical research, AI security, or fundamental computational problems. Messages run through a Zod-validated, rate-limited, idempotent intake queue.",
+          "I welcome research collaborations, open-source contributions and questions about my work. Tell me what you’re building and where I can help.",
         openForm: "Open inquiry form",
       },
       cv: {
@@ -317,11 +316,10 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
   hi: {
     hero: {
       greeting: "नमस्ते, मैं Mantis Dave हूँ।",
-      roleLine: "मैं शोध करता हूँ और सिस्टम बनाता हूँ।",
+      roleLine: "मैं ऑपरेटिंग सिस्टम बनाता हूँ और एआई के फैसलों का अध्ययन करता हूँ।",
       akaPrefix: "उपनाम:",
-      darlingIntro:
-        "नमस्ते, मैं Darling हूँ, अभिलेखों और शोध का रक्षक! स्मृति और जिज्ञासा का प्रहरी, मैं हर पृष्ठ पर आपके साथ चलता हूँ, क्योंकि ज्ञान तभी गहराता है जब उसे साथ मिलकर देखा जाए!",
-      bio: "IIT Madras में Data Science का छात्र और OSSU के माध्यम से कंप्यूटर विज्ञान का स्व-निर्देशित अध्ययन। UT Austin (HETDEX और TACC) में संबद्ध शोधकर्ता — जहाँ AI, साइबर सुरक्षा, गोपनीयता और नीति मिलते हैं।",
+      darlingIntro: "नमस्ते! मैं डार्लिंग हूँ। चलिए, प्रोजेक्ट देखते हैं।",
+      bio: "मैं IIT मद्रास में डेटा विज्ञान पढ़ता हूँ और UT ऑस्टिन के साथ HETDEX पर शोध करता हूँ। मेरी रुचि कर्नेल, डेवलपर टूल और एआई नीति में है।",
       contactCta: "संपर्क करें",
       seeWork: "कार्य देखें",
       featuredEyebrow: "विशेष लेख · जुलाई 2026",
@@ -361,8 +359,8 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
     },
     orgs: {
       buddyLine:
-        "तीस संस्थान और तकनीकें। वह चाहता है कि आप जानें वह इस पर बेहद विनम्र है।",
-      heading: "वे सभी संस्थान जहाँ मैंने योगदान दिया है",
+        "उनका काम, शोध और इस्तेमाल किए जाने वाले उपकरण।",
+      heading: "शोध, समुदाय और उपकरण",
     },
     notes: {
       buddyLine: "NASA Dragonfly, UNICEF, न्यूज़ीलैंड CSW। व्यस्त व्यक्ति हैं।",
@@ -377,7 +375,7 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
       cards: {
         work: {
           title: "कार्य",
-          subtitle: "5 सिस्टम · 30 संस्थान",
+          subtitle: "5 ओपन सोर्स प्रोजेक्ट",
           desc: "NeuroSched, Idiot Box, Techfest IITB Parallax, her-story और wonderBroadcast की केस स्टडी।",
         },
         archive: {
@@ -453,7 +451,7 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
         pill: "संपर्क",
         heading: "आइए जुड़ें।",
         intro:
-          "ओपन सोर्स, अनुभवात्मक शोध, AI सुरक्षा या मूलभूत संगणना समस्याओं पर संवाद के लिए खुला हूँ। संदेश Zod-सत्यापित, रेट-लिमिटेड और इडेम्पोटेंट कतार से होकर जाते हैं।",
+          "शोध, ओपन सोर्स या मेरे काम से जुड़े सवालों के लिए लिखें। बताइए कि आप क्या बना रहे हैं और मैं कैसे मदद कर सकता हूँ।",
         openForm: "संदेश फ़ॉर्म खोलें",
       },
       cv: {
@@ -478,11 +476,10 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
   ru: {
     hero: {
       greeting: "Привет, я Mantis Dave.",
-      roleLine: "Я исследую и создаю системы.",
+      roleLine: "Создаю операционные системы и изучаю, как ИИ принимает решения.",
       akaPrefix: "Также известен как",
-      darlingIntro:
-        "Намасте, я Darling, хранитель записей и исследований! Страж памяти и познания, я сопровождаю вас со страницы на страницу, ведь мудрость углубляется лишь тогда, когда её разделяют вместе!",
-      bio: "Студент Data Science в IIT Madras с самостоятельным курсом CS по программе OSSU. Аффилированный исследователь в UT Austin (HETDEX и TACC) на стыке ИИ, кибербезопасности, приватности и права.",
+      darlingIntro: "Я Дарлинг. Покажу вам проекты Мантиса.",
+      bio: "Изучаю анализ данных в IIT Мадрас и участвую в исследовании HETDEX с UT Austin. Мои проекты охватывают ядра ОС, инструменты разработки и политику ИИ.",
       contactCta: "Связаться",
       seeWork: "Смотреть проекты",
       featuredEyebrow: "Избранная статья · Июль 2026",
@@ -522,8 +519,8 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
     },
     orgs: {
       buddyLine:
-        "Тридцать организаций и технологий. Он просил передать, что очень скромен.",
-      heading: "Организации, с которыми я работал",
+        "Его работа, исследования и инструменты.",
+      heading: "Исследования, сообщества и инструменты",
     },
     notes: {
       buddyLine: "NASA Dragonfly, UNICEF, CSW Новой Зеландии. Занятой человек.",
@@ -538,7 +535,7 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
       cards: {
         work: {
           title: "Проекты",
-          subtitle: "5 систем · 30 организаций",
+          subtitle: "5 открытых проектов",
           desc: "Кейсы по NeuroSched, Idiot Box, Techfest IITB Parallax, her-story и wonderBroadcast.",
         },
         archive: {
@@ -614,7 +611,7 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
         pill: "Контакты",
         heading: "Давайте свяжемся.",
         intro:
-          "Открыт к диалогу об open source, эмпирических исследованиях, безопасности ИИ и фундаментальных задачах. Запросы проходят через очередь с валидацией Zod, rate limiting и идемпотентностью.",
+          "Буду рад обсудить исследования, открытые проекты и вопросы о моей работе. Расскажите, что вы создаёте и чем я могу помочь.",
         openForm: "Открыть форму",
       },
       cv: {

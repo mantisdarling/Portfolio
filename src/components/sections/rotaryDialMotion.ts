@@ -1,6 +1,7 @@
 import { createDialWater } from "./dialWater";
 
 type DialElements = {
+  reduced: boolean;
   section: HTMLElement;
   stage: HTMLElement;
   wheel: HTMLElement;
@@ -15,14 +16,15 @@ const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
 export function mountRotaryDial({
-  section, stage, wheel, canvas, step, count, rotate, select,
+  section, stage, wheel, canvas, reduced, step, count, rotate, select,
 }: DialElements) {
   const last = -(count - 1) * step;
   const bound = (value: number) => clamp(value, last, 0);
   const stop = (value: number) => bound(Math.round(value / step) * step);
   const events = new AbortController();
   const { signal } = events;
-  const water = createDialWater(canvas);
+  const water = "createConicGradient" in CanvasRenderingContext2D.prototype ? createDialWater(canvas) : undefined;
+  canvas.style.visibility = water ? "visible" : "hidden";
   let radius = 0;
   let chosen = -1;
   let frame = 0;
@@ -40,6 +42,7 @@ export function mountRotaryDial({
   let pointer: { id: number; theta: number | null; time: number } | null = null;
 
   function readScroll() {
+    if (reduced) return 0;
     const bounds = section.getBoundingClientRect();
     return bound(-bounds.top / Math.max(1, bounds.height - stage.clientHeight) * last);
   }
@@ -59,7 +62,7 @@ export function mountRotaryDial({
     const velocity = (angle - previousAngle) / elapsed;
     previousTime = now;
     previousAngle = angle;
-    if (water && visible && (velocity !== 0 || activeWater || now - lastPaint >= 31)) {
+    if (water && visible && !reduced && (velocity !== 0 || activeWater || now - lastPaint >= 31)) {
       activeWater = water.paint(now, velocity);
       lastPaint = now;
     }
@@ -69,6 +72,7 @@ export function mountRotaryDial({
     frame = 0;
     const tracking = now - lastScroll < 92;
     if (!pointer) {
+      if (reduced) { angle = goal; speed = 0; }
       if (!tracking) goal = stop(goal);
       // Closed-form critical damping keeps velocity continuous between scroll and snap.
       const dt = clamp((now - previousTime) / 1000, 0, 0.05);
@@ -84,7 +88,7 @@ export function mountRotaryDial({
       }
     }
     render(now);
-    if ((visible && water) || (!pointer && (tracking || angle !== goal || speed !== 0))) wake();
+    if ((visible && water && !reduced) || (!pointer && (tracking || angle !== goal || speed !== 0))) wake();
   }
 
   function onScroll() {
@@ -109,7 +113,7 @@ export function mountRotaryDial({
     // Align the page with direct manipulation so the next scroll starts here.
     const bounds = section.getBoundingClientRect();
     const range = bounds.height - stage.clientHeight;
-    if (bounds.top <= 1 && bounds.top + range >= -1) {
+    if (!reduced && bounds.top <= 1 && bounds.top + range >= -1) {
       window.scrollBy({ top: bounds.top + range * goal / last, behavior: "instant" });
       scrollAngle = readScroll();
     }
@@ -179,9 +183,10 @@ export function mountRotaryDial({
     radius = wheel.getBoundingClientRect().width / 2;
     const clearance = parseFloat(getComputedStyle(stage).getPropertyValue("--clearance"));
     water?.resize(stage.clientWidth, stage.clientHeight, radius, clearance);
+    if (reduced) water?.paint(0, 0);
     // Recalculate after layout changes even when the browser emits no scroll event.
     scrollAngle = readScroll();
-    if (!pointer) {
+    if (!pointer && !reduced) {
       lastScroll = -Infinity;
       angle = previousAngle = goal = stop(scrollAngle);
       speed = 0;

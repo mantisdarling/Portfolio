@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { ResearchPageView } from "@/components/pages/ResearchPageView";
 import { isSupportedLocale, SUPPORTED_LOCALES } from "@/data/locales";
@@ -15,4 +16,9 @@ export default async function LocalizedResearchPage({
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
   return <ResearchPageView locale={normalized} />;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata("/research", locale);
 }

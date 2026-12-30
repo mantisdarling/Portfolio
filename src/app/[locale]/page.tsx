@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { PortfolioHome } from "@/components/sections/PortfolioHome";
 import { isSupportedLocale, SUPPORTED_LOCALES } from "@/data/locales";
@@ -19,4 +20,9 @@ export default async function LocalizedHomePage({
   }
 
   return <PortfolioHome locale={normalized} />;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata("/", locale);
 }

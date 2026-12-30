@@ -1,4 +1,5 @@
 "use client";
+import {useMotionPreference} from "@/components/chrome/MotionProvider";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -24,10 +25,10 @@ export function MetalButton({
   const { playChime } = useSound();
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
+  const {reduced}=useMotionPreference();
   const onMove = (e: React.MouseEvent<HTMLElement>) => {
     if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      reduced
     ) {
       return;
     }

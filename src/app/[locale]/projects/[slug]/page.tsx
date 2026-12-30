@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import { notFound } from "next/navigation";
 import { ProjectDetailView } from "@/components/pages/ProjectDetailView";
 import { isSupportedLocale, SUPPORTED_LOCALES } from "@/data/locales";
@@ -18,4 +19,9 @@ export default async function LocalizedProjectDetailPage({
   const normalized = locale.toLowerCase();
   if (!isSupportedLocale(normalized)) notFound();
   return <ProjectDetailView slug={slug} locale={normalized} />;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  return pageMetadata("/projects/" + slug, locale);
 }

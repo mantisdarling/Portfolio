@@ -1,4 +1,5 @@
 "use client";
+import {useMotionPreference} from "@/components/chrome/MotionProvider";
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -108,6 +109,7 @@ export function ThreeChromeMascot({
   gazeY = 0,
   blink = false,
 }: ThreeChromeMascotProps) {
+  const {reduced: prefersReduced} = useMotionPreference();
   const containerRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef({ gazeX, gazeY, blink });
 
@@ -205,8 +207,6 @@ export function ThreeChromeMascot({
       root.add(faceGroup);
     }
 
-    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let prefersReduced = mql.matches;
 
     let rafId = 0;
     const start = performance.now();
@@ -234,26 +234,15 @@ export function ThreeChromeMascot({
       }
     };
 
-    const onMotionChange = (e: MediaQueryListEvent) => {
-      prefersReduced = e.matches;
-      if (prefersReduced) {
-        window.cancelAnimationFrame(rafId);
-        animate(performance.now());
-      } else {
-        rafId = window.requestAnimationFrame(animate);
-      }
-    };
-    mql.addEventListener("change", onMotionChange);
-
     rafId = window.requestAnimationFrame(animate);
 
     return () => {
-      mql.removeEventListener("change", onMotionChange);
+
       window.cancelAnimationFrame(rafId);
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
     };
-  }, [size, showFace]);
+  }, [size, showFace,prefersReduced]);
 
   return (
     <div

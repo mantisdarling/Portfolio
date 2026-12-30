@@ -45,7 +45,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
   const ripples: Ripple[] = [];
 
   function resize(viewWidth: number, viewHeight: number, wheelRadius: number, clearance: number) {
-    const scale = Math.min(2, window.devicePixelRatio || 1);
+    const scale = Math.min(window.innerWidth < 400 ? 1.75 : 2, window.devicePixelRatio || 1);
     width = Math.min(2 * wheelRadius + 224, viewWidth);
     height = Math.min(wheelRadius, viewHeight) + 112;
     radius = Math.max(1, wheelRadius);
@@ -132,6 +132,7 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const shade = new Path2D();
     const base = new Path2D();
     const highlight = new Path2D();
+    const refracted = new Path2D();
     for (let i = 0; i <= samples; i++) {
       const theta = arc * (2 * i / samples - 1);
       const x = Math.sin(theta);
@@ -146,6 +147,11 @@ export function createDialWater(canvas: HTMLCanvasElement) {
       const light = radius + depth * (0.51 + 0.1 * shimmer + 0.045 * reflection);
       const shadow = radius + depth * (0.22 + 0.06 * reflection);
       const inner = radius - 2.3 - swell * (2.6 + 1.9 * shimmer);
+      // Compress the reflected band on the steep side of each moving crest.
+      const slope = (depth - (depths[i-1] ?? depth)) / (step * radius);
+      const band = radius + depth * (0.34 + 0.12 * Math.tanh(slope * 3) + 0.06 * reflection);
+      if (depth > 6 && shimmer > -0.35) refracted.lineTo(band*x,radius+band*y);
+      else refracted.moveTo(band*x,radius+band*y);
       outline.lineTo(crest * x, radius + crest * y);
       lip.lineTo(ridge * x, radius + ridge * y);
       sheet.lineTo(face * x, radius + face * y);
@@ -174,6 +180,9 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 0.9;
     ctx.stroke(highlight);
+    ctx.globalAlpha = 0.24 + 0.42 * swell;
+    ctx.lineWidth = 0.8 + swell * 0.65;
+    ctx.stroke(refracted);
     ctx.beginPath();
     ctx.arc(0, radius, radius - 0.6, -arc - Math.PI / 2, arc - Math.PI / 2);
     ctx.lineWidth = 1.25;

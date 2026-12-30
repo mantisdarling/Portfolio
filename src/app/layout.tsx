@@ -28,28 +28,7 @@ const silkscreen = Silkscreen({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://mantisdarling.in"),
-  title: "Mantis Dave | Empirical Researcher",
-  description:
-    "Data Science major at IIT Madras, Affiliated Researcher at UT Austin (HETDEX/TACC), exploring AI systems, cybersecurity, privacy, and policy.",
-  openGraph: {
-    title: "Mantis Dave | Empirical Researcher",
-    description:
-      "Bitten by curiosity, tangled in code, chasing what's possible.",
-    type: "website",
-    url: "https://mantisdarling.in",
-  },
-  alternates: {
-    canonical: "https://mantisdarling.in",
-    languages: {
-      en: "https://mantisdarling.in/en",
-      hi: "https://mantisdarling.in/hi",
-      ru: "https://mantisdarling.in/ru",
-      "x-default": "https://mantisdarling.in",
-    },
-  },
-};
+export const metadata: Metadata = { metadataBase: new URL("https://www.mantisdarling.in") };
 
 export default async function RootLayout({
   children,
