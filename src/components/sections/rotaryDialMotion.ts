@@ -51,6 +51,7 @@ export function mountRotaryDial({
     if (!frame) frame = requestAnimationFrame(update);
   }
 
+  const media = stage.querySelector<HTMLElement>(".dial-window");
   function render(now: number) {
     const index = Math.round(-angle / step);
     if (index !== chosen) {
@@ -60,6 +61,10 @@ export function mountRotaryDial({
     rotate(angle * 180 / Math.PI);
     const elapsed = Math.max(0.006, (now - previousTime) / 1000);
     const velocity = (angle - previousAngle) / elapsed;
+    if (media && !reduced && (velocity || speed || media.style.transform)) {
+      media.style.transform = Math.abs(velocity) < .005 ? "" :
+        "perspective(850px) rotateY("+ (Math.tanh(velocity/6)*4).toFixed(2)+"deg)";
+    }
     previousTime = now;
     previousAngle = angle;
     if (water && visible && !reduced && (velocity !== 0 || activeWater || now - lastPaint >= 31)) {

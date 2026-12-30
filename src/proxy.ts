@@ -65,10 +65,13 @@ function generateNonce(): string {
   return btoa(binary);
 }
 
-function buildCsp(nonce: string): string {
+function buildCsp(nonce: string, hostname: string): string {
+  // React's dev diagnostics need eval. Restrict it to loopback development.
+  const devTools = process.env.NODE_ENV === "development" &&
+    (hostname === "127.0.0.1" || hostname === "localhost") ? " 'unsafe-eval'" : "";
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${devTools}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
@@ -195,7 +198,7 @@ export async function proxy(request: NextRequest) {
     request: { headers: requestHeaders },
   });
 
-  response.headers.set("Content-Security-Policy", buildCsp(nonce));
+  response.headers.set("Content-Security-Policy", buildCsp(nonce, request.nextUrl.hostname));
   response.headers.set(
     "Strict-Transport-Security",
     "max-age=63072000; includeSubDomains; preload",

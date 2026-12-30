@@ -263,7 +263,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
               <div className="h-full w-full rounded-[3rem] border-[6px] border-white/90 shadow-[inset_0_0_28px_rgba(0,157,255,0.26),inset_0_0_42px_rgba(255,140,80,0.2)]" />
             </div>
 
-            <div className="relative aspect-[16/10] w-full max-md:rounded-b-2xl md:max-w-[min(440px,53svh)] overflow-hidden border border-black/[0.06] bg-[#fafaf8] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.22)]">
+            <div className="dial-window relative aspect-[16/10] w-full max-md:rounded-b-2xl md:max-w-[min(440px,53svh)] overflow-hidden border border-black/[0.06] bg-[#fafaf8] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.22)]">
               {DIAL_ORGS.map((org, idx) => {
                 const visible = idx === activeIdx;
                 const cover = ["IIT Madras", "UT Austin", "Rubin Observatory", "MultiGP FPV"].includes(org.name);

@@ -79,7 +79,8 @@ export function createDialWater(canvas: HTMLCanvasElement) {
     const wave = Math.sin(6 * local + 0.68 * Math.sin(3 * local));
     const chop = Math.sin(15 * local - travel * 3 + wave * 1.3);
     const capillary = Math.sin(36 * local + travel * 5 + 1.6 * chop);
-    const rolling = 7.4 + 2.9 * wave + 1.25 * chop + 0.44 * capillary;
+    const reflectedWake = Math.sin(9 * theta + phase * 4 - 0.65 * wave);
+    const rolling = 7.4 + 1.05 * reflectedWake + 2.9 * wave + 1.25 * chop + 0.44 * capillary;
 
     // The crest steepens on the leading side and fans out behind the flow.
     const along = distance(theta - crestPhase);
@@ -116,7 +117,10 @@ export function createDialWater(canvas: HTMLCanvasElement) {
       const a = Math.max(0, i - 2);
       const b = Math.min(samples, i + 2);
       const slope = (depths[b]! - depths[a]!) / ((b - a) * radius * step);
-      const normal = theta - Math.atan(slope);
+      const tilt = Math.atan(slope);
+      // Bend the sky reflection through the moving air/water interface.
+      const transmission = Math.asin(Math.sin(tilt) / 1.333);
+      const normal = theta - tilt - (tilt - transmission) * 1.4;
       const incidence = normal * 2 + 0.55;
       const ripple = 0.14 * Math.sin(13 * theta - phase * 9 + travel);
       const light = Math.cos(incidence + ripple);
@@ -332,6 +336,31 @@ export function createDialWater(canvas: HTMLCanvasElement) {
       const ratio = projected / distance;
       ctx.save();
       ctx.globalAlpha = clamp01(drop.age / 0.025) * clamp01((1 - drop.age) / 0.16);
+      // A narrowing neck follows the fluid until the bead separates.
+      if (drop.age < 0.09 && drop.size > 1.85 && projected < knee + 1.25) {
+        const angle = Math.atan2(drop.x, -drop.y);
+        const rootAngle = angle - Math.sign(flow) * drop.age * 110 / radius;
+        const root = radius + surface(rootAngle) - 1;
+        const neck = Math.min(2.25,drop.size) * (1 - drop.age / 0.09);
+        const ax = Math.sin(rootAngle) * root;
+        const ay = -Math.cos(rootAngle) * root;
+        const bx = drop.x * ratio;
+        const by = drop.y * ratio;
+        const len = Math.max(1,Math.hypot(bx-ax,by-ay));
+        const nx = (ay-by)/len * neck;
+        const ny = (bx-ax)/len * neck;
+        const jet = new Path2D();
+        jet.moveTo(ax-nx*1.4,radius+ay-ny*1.4);
+        jet.lineTo(bx-nx*.35,radius+by-ny*.35);
+        jet.lineTo(bx+nx*.35,radius+by+ny*.35);
+        jet.lineTo(ax+nx*1.4,radius+ay+ny*1.4);
+        jet.closePath();
+        ctx.fillStyle = "rgba(102,167,190,.65)";
+        ctx.fill(jet);
+        ctx.strokeStyle = "rgba(249,254,255,.82)";
+        ctx.lineWidth = .65;
+        ctx.stroke(jet);
+      }
       ctx.translate(drop.x * ratio, radius + drop.y * ratio);
       ctx.rotate(Math.atan2(drop.vy, drop.vx));
       ctx.scale(stretch, 1 / Math.sqrt(stretch));
