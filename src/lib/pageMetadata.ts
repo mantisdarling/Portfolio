@@ -4,6 +4,13 @@ import { caseStudies } from "@/data/caseStudies";
 import { PROJECTS } from "@/data/portfolio";
 
 export const origin = "https://www.mantisdarling.in";
+const aboutDescriptions = {
+  en: "Explore Mantis Dave’s education at IIT Madras, research experience, certifications, and time racing FPV drones with MultiGP.",
+  hi: "IIT Madras में Mantis Dave की पढ़ाई, शोध के अनुभव, प्रमाणपत्रों और MultiGP में FPV ड्रोन रेसिंग के बारे में जानें।",
+  ru: "Узнайте об учёбе Мантиса Дейва в IIT Madras, его исследованиях, профессиональных сертификатах и участии в гонках FPV-дронов MultiGP.",
+};
+const cvTitles = { en: "CV", hi: "जीवनवृत्त", ru: "Резюме" };
+
 export const paths = [
   "/",
   "/work",
@@ -36,9 +43,9 @@ export function pageMetadata(path: string, language = "en"): Metadata {
     "/gallery": [dock.archive, pages.gallery.intro],
     "/research": [dock.research, pages.research.heading],
     "/contact": [dock.contact, pages.contact.intro],
-    "/about": [dock.about, hero.bio],
+    "/about": [dock.about, aboutDescriptions[locale]],
     "/cv": [
-      "CV",
+      cvTitles[locale],
       [
         pages.cv.experienceHeading,
         pages.cv.projectsHeading,
@@ -47,7 +54,10 @@ export function pageMetadata(path: string, language = "en"): Metadata {
     ],
   };
   const [name, description] = project
-    ? [project.title, project.subtitle]
+    ? [
+        locale === "en" ? project.title : `${project.title} — ${project.category}`,
+        project.subtitle,
+      ]
     : (pagesByPath[path] ?? pagesByPath["/"]!);
   const title =
     path === "/" ? "Mantis Dave | " + name : name + " | Mantis Dave";
