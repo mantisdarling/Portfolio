@@ -21,13 +21,14 @@ export function ProjectDetailView({
   if (!project) notFound();
 
   const copy = LOCALE_COPY[locale].pages.projectDetail;
-  const related = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
+  const index = projects.indexOf(project);
+  const related = [...projects.slice(index + 1), ...projects.slice(0, index)].slice(0, 3);
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
       <FloatingDock locale={locale} />
 
-      <main className="wrap pb-24 pt-28">
+      <main data-case={slug} className="wrap pb-24 pt-28">
         <Link
           href={localizeHref("/work", locale)}
           className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#686864] transition-colors hover:text-[#161615]"
@@ -68,7 +69,7 @@ export function ProjectDetailView({
           </div>
         </div>
 
-        <div className="mat mt-10">
+        <div className="case-cover mt-10">
           {project.image ? (
             <div className="relative aspect-[16/9] w-full bg-[#f5f5f2]">
               <Image
@@ -91,7 +92,7 @@ export function ProjectDetailView({
           )}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 divide-x divide-y divide-[#ebebe7] rounded-[1.25rem] border border-[#ebebe7] md:grid-cols-3 md:divide-y-0">
+        <div className="case-facts mt-8 grid grid-cols-1 divide-x divide-y divide-[#ebebe7] rounded-[1.25rem] border border-[#ebebe7] md:grid-cols-3 md:divide-y-0">
           {project.metrics.map((m) => (
             <div key={m.label} className="min-w-0 break-words p-4">
               <p className="text-2xl font-medium tracking-[-0.02em] text-[#161615] tabular-nums">

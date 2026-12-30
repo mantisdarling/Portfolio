@@ -343,3 +343,31 @@ html[data-full-motion] .intro-lens:active svg > g { rotate: 22deg; }
   64% { opacity: 1; filter: drop-shadow(0 0 4px #448292); }
   100% { opacity: .85; }
 }
+
+.case-cover {
+  padding: clamp(.65rem, 3vw, 3rem);
+  border-radius: 1.5rem;
+  background: var(--cover);
+  overflow: hidden;
+}
+.case-cover > div { border-radius: .75rem; overflow: hidden; box-shadow: 0 16px 36px #0003; }
+[data-case="neurosched"] { --cover: repeating-linear-gradient(90deg,#cb562b14 0 1px,transparent 1px 5%), #f6e8db; }
+[data-case="idiot-box"] { --cover: linear-gradient(130deg,#b4e6db,#ecf6f0 62%,#92b3ae); }
+[data-case="techfest-iitb-parallax"] { --cover: repeating-conic-gradient(from 15deg at center,#252525 0deg 2deg,#111 2deg 7deg); }
+[data-case="her-story"] { --cover: radial-gradient(ellipse at top,#d0a577,#49342e); }
+[data-case="wonderbroadcast"] { --cover: linear-gradient(125deg,#1b183d,#7667bc 52%,#e0dcff); }
+@media (min-width: 1024px) {
+  [data-case]:is([data-case="neurosched"],[data-case="wonderbroadcast"]) .case-cover {
+    display: inline-block;
+    width: 71%;
+    vertical-align: middle;
+  }
+  [data-case]:is([data-case="neurosched"],[data-case="wonderbroadcast"]) .case-facts {
+    display: inline-grid;
+    width: 26%;
+    margin-left: 3%;
+    grid-template-columns: 1fr;
+    vertical-align: middle;
+  }
+  .case-facts > div { border: 0; }
+}

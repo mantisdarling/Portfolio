@@ -262,32 +262,6 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         >
           <div className="wrap flex flex-col items-center gap-10">
             <ScrubStatement text={copy.statementSection.statement} />
-
-            <a
-              href={SITE.articleUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bounce-card inline-flex max-w-md items-center gap-4 rounded-2xl p-4"
-            >
-              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-[#efefeb]">
-                <Image
-                  src="/images/portrait.png"
-                  alt="Article author"
-                  fill
-                  loading="lazy"
-                  sizes="48px"
-                  className="object-cover object-top grayscale"
-                />
-              </div>
-              <div className="text-left">
-                <p className="text-[13px] font-medium text-[#161615]">
-                  {copy.statementSection.essayTitle}
-                </p>
-                <p className="text-[12px] text-[#686864]">
-                  {copy.statementSection.essaySubtitle}
-                </p>
-              </div>
-            </a>
           </div>
         </section>
 
@@ -301,7 +275,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         <section
           id="after-dial"
           tabIndex={-1}
-          className="moment border-t border-[#ebebe7]"
+          className="border-t border-[#ebebe7] py-10"
           data-mascot-seat="orgs"
         >
           <div className="wrap flex flex-col items-center text-center">
@@ -311,14 +285,15 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               size={70}
               align="right"
               line={copy.orgs.buddyLine}
-              className="mb-12"
+              className="mb-5"
             />
 
-            <p className="text-[12px] font-medium text-[#686864]">
-              {copy.orgs.heading}
-            </p>
-
-            <OrgsLogoWall locale={locale} />
+            <details className="w-full">
+              <summary className="mx-auto w-fit cursor-pointer rounded-full border border-black/15 px-5 py-3 text-sm font-medium hover:bg-[#f5f5f2]">
+                {copy.orgs.heading}
+              </summary>
+              <OrgsLogoWall locale={locale} />
+            </details>
           </div>
         </section>
 
