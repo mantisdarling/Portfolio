@@ -56,7 +56,7 @@ it("gives every localized page its own canonical URL and shared language links",
     }
   expect(urls.size).toBe(3 * paths.length);
 });
-it("ships project and gallery artwork, responsive videos and a CV", () => {
+it("ships project and gallery artwork, the four active videos and a CV", () => {
   for (const item of GALLERY_ITEMS)
     if (item.image || item.coverPhoto)
       expect(existsSync("public" + (item.image || item.coverPhoto))).toBe(true);
@@ -70,10 +70,8 @@ it("ships project and gallery artwork, responsive videos and a CV", () => {
     "clip-jumpshare",
     "footer-meadow",
     "space-city",
-  ])
-    for (const suffix of ["mobile.mp4", "wide.mp4", "poster.jpg"])
-      expect(
-        statSync("public/videos/web/" + name + "-" + suffix).size,
-      ).toBeGreaterThan(100);
+  ]) {
+    expect(statSync(`public/videos/${name}.mp4`).size).toBeGreaterThan(100);
+  }
   expect(statSync("public/mantis-dave-cv.pdf").size).toBeGreaterThan(1000);
 });

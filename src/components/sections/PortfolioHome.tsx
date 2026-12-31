@@ -207,7 +207,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
 
             <div className="metal-orb mb-6 h-16 w-16 rounded-[1.25rem]" />
 
-            <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
+            <div data-dock-heading="" className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
               <span>{copy.workSection.pill}</span>
             </div>
 
@@ -226,7 +226,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 02: Scroll-scrubbed statement */}
-        <section className="moment flex min-h-[58svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
+        <section className="moment flex min-h-[58svh] lg:min-h-0 flex-col items-center justify-center bg-white" data-mascot-seat="statement">
           <div className="wrap flex flex-col items-center gap-10">
             <ScrubStatement text={copy.statementSection.statement} />
 
@@ -276,7 +276,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               className="mb-8"
             />
 
-            <p className="text-[12px] font-medium text-[#8a8a85]">
+            <p data-dock-heading="" className="text-[12px] font-medium text-[#8a8a85]">
               {copy.orgs.heading}
             </p>
 
@@ -294,7 +294,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               className="mb-10"
             />
 
-            <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
+            <div data-dock-heading="" className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
               <span>{copy.notes.pill}</span>
             </div>
 
@@ -411,7 +411,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 line={copy.explore.buddyLine}
                 className="mb-8"
               />
-              <div className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
+              <div data-dock-heading="" className="inline-flex items-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium">
                 <span>{copy.explore.pill}</span>
               </div>
               <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.55] text-[#8a8a85]">

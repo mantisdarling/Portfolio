@@ -1,0 +1,3 @@
+# Archived responsive encodes. The showcase and footer load the original
+# /videos/*.mp4 files. Keep the alternate encodes in Git for old revisions.
+/public/videos/web/

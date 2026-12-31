@@ -25,10 +25,41 @@ export function FloatingDock({ onOpenContact, locale = "en" }: FloatingDockProps
     { index: "06", label: copy.contact, href: localizeHref("/contact", locale) },
   ];
   const [menuOpen, setMenuOpen] = useState(false);
+  const [textPassing, setTextPassing] = useState(false);
+  const dockRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const { muted, toggleMute, playTick } = useSound();
 
   useFocusTrap(menuOpen, menuRef);
+
+  useEffect(() => {
+    const dock = dockRef.current;
+    const targets = document.querySelectorAll("[data-buddy-caption], [data-dock-heading]");
+    if (!dock || !targets.length) return;
+
+    // Watch just the strip occupied by the floating controls, without polling on scroll.
+    let observer: IntersectionObserver | undefined;
+    const watchDock = () => {
+      observer?.disconnect();
+      const lowerEdge = dock.offsetTop + dock.offsetHeight + 12;
+      const inset = Math.max(0, document.documentElement.clientHeight - lowerEdge);
+      const passing = new Set<Element>();
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) passing.add(entry.target);
+          else passing.delete(entry.target);
+        }
+        setTextPassing(passing.size > 0);
+      }, { rootMargin: `8px 0px -${inset}px 0px` });
+      for (const target of targets) observer.observe(target);
+    };
+    watchDock();
+    window.addEventListener("resize", watchDock);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", watchDock);
+    };
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -41,7 +72,12 @@ export function FloatingDock({ onOpenContact, locale = "en" }: FloatingDockProps
   return (
     <>
       {/* Minimal icon-only frosted glass pill dock */}
-      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+      <header
+        ref={dockRef}
+        className={`pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 motion-safe:transition-transform motion-safe:duration-150 has-focus-visible:transition-none has-focus-visible:translate-y-0 ${
+          textPassing && !menuOpen ? "max-md:-translate-y-20" : ""
+        }`}
+      >
         <div
           className="pointer-events-auto inline-flex items-center gap-0.5 rounded-full border border-black/[0.06] bg-white/85 px-1.5 py-1 shadow-[0_8px_28px_-10px_rgba(0,0,0,0.14)] backdrop-blur-xl"
           role="navigation"

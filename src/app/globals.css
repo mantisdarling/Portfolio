@@ -75,6 +75,12 @@ body {
   padding-block: clamp(2.25rem, 5.5svh, 4.5rem);
 }
 
+@media (min-width: 64rem) {
+  .moment {
+    padding-block: clamp(2rem, 4svh, 3rem);
+  }
+}
+
 .darling-preview {
   pointer-events: none;
   position: absolute;

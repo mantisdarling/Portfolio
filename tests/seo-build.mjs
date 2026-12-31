@@ -94,6 +94,14 @@ async function audit() {
     const path = pathname.replace(/^\/(hi|ru)(?=\/|$)/, "");
     const suffix = path === "/" ? "" : path;
     if (!suffix) {
+      // The alternate encodes are archived in Git and excluded from deployments.
+      for (const source of page.querySelectorAll("video source, video[src], video[poster]")) {
+        for (const name of ["src", "poster"]) {
+          const asset = source.getAttribute(name);
+          if (asset) assert(!new URL(asset, url).pathname.startsWith("/videos/web/"),
+            "Homepage references an archived video asset on " + url + " (" + asset + ")");
+        }
+      }
       const excluded = page.querySelector("div[data-nosnippet]");
       assert(excluded?.querySelector('[data-buddy-seat-anchor="hero"]'), "Greeting eligible for snippets on " + url);
       assert(!excluded.querySelector("h1"), "Hidden headline on " + url);

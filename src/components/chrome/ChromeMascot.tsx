@@ -133,43 +133,50 @@ export function BuddySeat({
 
   const words = displayLine.split(" ");
 
+  const captionClass = textClassName ||
+    (align === "stack"
+      ? "font-darling max-w-[46ch] text-center text-[11px] leading-[1.7] sm:text-[13px]"
+      : "font-darling max-w-[34ch] text-left text-[10.5px] leading-[1.6] sm:text-[11px] sm:leading-[1.65]");
   const textBlock = (
-    <p
-      className={
-        textClassName ||
-        (align === "stack"
-          ? "font-darling max-w-[46ch] text-center text-[11px] leading-[1.7] sm:text-[13px]"
-          : "font-darling max-w-[34ch] text-left text-[10.5px] leading-[1.6] sm:text-[11px] sm:leading-[1.65]")
-      }
-    >
-      {useTimedReveal
-        ? words.map((word, idx) => {
-            const isShown = idx < revealedCount;
-            return (
-              <span
-                key={`${word}-${idx}`}
-                className={`mr-[0.26em] inline-block transition-all duration-300 ease-out ${
-                  isShown
-                    ? "translate-y-0 text-[#161615] opacity-100"
-                    : "translate-y-1 text-[#c6c6c0] opacity-35"
-                }`}
-              >
-                {word}
-              </span>
-            );
-          })
-        : words.map((word, idx) => {
-            const start = idx / words.length;
-            const end = Math.min(1, start + 1.5 / words.length);
-            return (
-              <ScrollMinecraftWord
-                key={`${word}-${idx}`}
-                word={word}
-                progress={scrollYProgress}
-                range={[start, end]}
-              />
-            );
-          })}
+    <p data-buddy-caption={id} className={`${captionClass} relative`}>
+      {/* Keep the original line breaks at every width when Darling replies. */}
+      {id === "hero" && hasQuip && (
+        <span aria-hidden="true" className="invisible">
+          {line.split(" ").map((word, idx) => (
+            <span key={idx} className="mr-[0.26em] inline-block">{word}</span>
+          ))}
+        </span>
+      )}
+      <span className={id === "hero" && hasQuip ? "absolute inset-x-0 top-0" : "contents"}>
+        {useTimedReveal
+          ? words.map((word, idx) => {
+              const isShown = idx < revealedCount;
+              return (
+                <span
+                  key={`${word}-${idx}`}
+                  className={`mr-[0.26em] inline-block transition-all duration-300 ease-out ${
+                    isShown
+                      ? "translate-y-0 text-[#161615] opacity-100"
+                      : "translate-y-1 text-[#c6c6c0] opacity-35"
+                  }`}
+                >
+                  {word}
+                </span>
+              );
+            })
+          : words.map((word, idx) => {
+              const start = idx / words.length;
+              const end = Math.min(1, start + 1.5 / words.length);
+              return (
+                <ScrollMinecraftWord
+                  key={`${word}-${idx}`}
+                  word={word}
+                  progress={scrollYProgress}
+                  range={[start, end]}
+                />
+              );
+            })}
+      </span>
     </p>
   );
 
