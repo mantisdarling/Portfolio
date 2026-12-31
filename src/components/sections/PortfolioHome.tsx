@@ -133,7 +133,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
           <div className="hidden sm:block" />
 
           {/* Middle row: Hero seat where Darling introduces himself */}
-          <div className="flex flex-col items-center justify-center py-6 sm:col-span-2">
+          <div data-nosnippet="" className="flex flex-col items-center justify-center py-6 sm:col-span-2">
             <BuddySeat
               id="hero"
               size={148}

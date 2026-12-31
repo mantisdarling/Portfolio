@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:seo": "node tests/seo-build.mjs"
+    "test:seo": "node tests/seo-build.mjs",
+    "test:seo:live": "node tests/seo-build.mjs --live"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",

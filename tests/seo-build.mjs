@@ -1,4 +1,4 @@
-// Run after next build. Only fetch the local production server, never third-party links.
+// Audit a local build by default. --live checks only the canonical portfolio host.
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { createServer } from "node:http";
@@ -7,15 +7,10 @@ import html from "next/dist/compiled/node-html-parser/index.js";
 
 const origin = "https://www.mantisdarling.in";
 const hostname = "127.0.0.1";
-const app = next({ dev: false, hostname });
-await app.prepare();
-const server = createServer(app.getRequestHandler());
-server.listen(0, hostname);
-await once(server, "listening");
-const local = "http://" + hostname + ":" + server.address().port;
+let base = origin;
 
 async function get(path) {
-  const response = await fetch(local + path, { redirect: "manual", signal: AbortSignal.timeout(15000) });
+  const response = await fetch(base + path, { redirect: "manual", signal: AbortSignal.timeout(15000) });
   assert.equal(response.status, 200, path + " returned " + response.status);
   assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /noindex/i);
   return response;
@@ -55,6 +50,9 @@ async function auditProfile(urls) {
 }
 
 async function audit() {
+  const robots = await (await get("/robots.txt")).text();
+  assert(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
+  assert.doesNotMatch(robots, /^disallow:\s*\/\s*$/im);
   const xml = await (await get("/sitemap.xml")).text();
   const entries = html.parse(xml).querySelectorAll("url");
   const urls = new Set(entries.map(entry => entry.querySelector("loc").text));
@@ -64,7 +62,9 @@ async function audit() {
   const images = new Set();
   const titles = new Set();
   const descriptions = new Set();
-  for (const url of urls) {
+  for (const entry of entries) {
+    const url = entry.querySelector("loc").text;
+    assert(Date.parse(entry.querySelector("lastmod")?.text) <= Date.now(), "Invalid sitemap date on " + url);
     const { origin: site, pathname } = new URL(url);
     assert.equal(site, origin);
     const page = html.parse(await (await get(pathname)).text());
@@ -77,9 +77,30 @@ async function audit() {
     assert(title && description, "Missing metadata on " + url);
     titles.add(title);
     descriptions.add(description);
-    const alternates = page.querySelectorAll("link[hreflang]");
-    assert.equal(alternates.length, 4);
-    for (const link of alternates) assert(urls.has(new URL(link.getAttribute("href")).href), url);
+    const locale = pathname.match(/^\/(hi|ru)(?:\/|$)/)?.[1] ?? "en";
+    assert.equal(attr("html", "lang"), locale, url);
+    const path = pathname.replace(/^\/(hi|ru)(?=\/|$)/, "");
+    const suffix = path === "/" ? "" : path;
+    if (!suffix) {
+      const excluded = page.querySelector("div[data-nosnippet]");
+      assert(excluded?.querySelector('[data-buddy-seat-anchor="hero"]'), "Greeting eligible for snippets on " + url);
+      assert(!excluded.querySelector("h1"), "Hidden headline on " + url);
+      excluded.remove();
+      assert(page.querySelector("main").text.includes(description), "Bio unavailable for snippets on " + url);
+    }
+    const expected = {
+      en: origin + (suffix || "/"), hi: origin + "/hi" + suffix,
+      ru: origin + "/ru" + suffix, "x-default": origin + (suffix || "/"),
+    };
+    for (const source of [page, entry]) {
+      const links = source.querySelectorAll("[hreflang]");
+      assert.equal(links.length, 4, url);
+      const targets = Object.fromEntries(links.map(link => [
+        link.getAttribute("hreflang"), new URL(link.getAttribute("href")).href,
+      ]));
+      assert.deepEqual(targets, expected, "Incorrect language links on " + url);
+      for (const target of Object.values(targets)) assert(urls.has(target), target);
+    }
 
     const scripts = page.querySelectorAll('script[type="application/ld+json"]');
     assert.equal(scripts.length, 1, url);
@@ -107,7 +128,7 @@ async function audit() {
     }
     for (const link of page.querySelectorAll("a[href]")) {
       const target = new URL(link.getAttribute("href"), url);
-      if (target.origin === origin) linked.add(origin + target.pathname);
+      if (target.origin === origin && target.pathname !== pathname) linked.add(origin + target.pathname);
     }
     const image = new URL(attr('meta[property="og:image"]', "content"));
     assert.equal(image.origin, origin);
@@ -131,10 +152,20 @@ async function audit() {
   console.log("Verified", urls.size, "pages,", linked.size, "internal targets,", images.size, "preview images, CV canonical and public profiles.");
 }
 
-try {
+if (process.argv.includes("--live")) {
   await audit();
-} finally {
-  server.close();
-  server.closeAllConnections();
-  await app.close();
+} else {
+  const app = next({ dev: false, hostname });
+  await app.prepare();
+  const server = createServer(app.getRequestHandler());
+  server.listen(0, hostname);
+  await once(server, "listening");
+  base = "http://" + hostname + ":" + server.address().port;
+  try {
+    await audit();
+  } finally {
+    server.close();
+    server.closeAllConnections();
+    await app.close();
+  }
 }
