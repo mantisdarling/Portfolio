@@ -152,7 +152,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 {copy.hero.contactCta}
               </MetalButton>
               <Link
-                href={localizeHref("/work", locale)}
+                href={localizeHref("/projects/neurosched", locale)}
                 className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#161615] transition-colors hover:text-[#8a8a85]"
               >
                 {copy.hero.seeWork} <ArrowRight size={15} />

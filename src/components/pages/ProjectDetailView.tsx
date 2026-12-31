@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { ArchitectureTelemetryPanel } from "@/components/sections/ArchitectureTelemetryPanel";
+import { NeuroSchedCaseStudy } from "@/components/sections/NeuroSchedCaseStudy";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 import { caseStudies } from "@/data/caseStudies";
@@ -21,6 +22,7 @@ export function ProjectDetailView({
 
   const copy = LOCALE_COPY[locale].pages.projectDetail;
   const related = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
+  const isNeuroSched = project.slug === "neurosched";
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
@@ -67,13 +69,15 @@ export function ProjectDetailView({
           </div>
         </div>
 
-        <div className="mat mt-10">
+        {isNeuroSched && <NeuroSchedCaseStudy locale={locale} />}
+
+        <div className={`mat mt-10 ${isNeuroSched ? "max-w-[920px]" : ""}`}>
           {project.image ? (
             <div className="relative aspect-[16/9] w-full bg-[#f5f5f2]">
               <Image
                 src={project.image}
-                loading="eager"
-                fetchPriority="high"
+                loading={isNeuroSched ? "lazy" : "eager"}
+                fetchPriority={isNeuroSched ? "auto" : "high"}
                 alt={`${project.title} ${locale === "hi" ? "का स्क्रीनशॉट" : locale === "ru" ? "— снимок экрана" : "live screenshot"}`}
                 fill
                 sizes="(max-width: 768px) 100vw, 1200px"
@@ -91,7 +95,7 @@ export function ProjectDetailView({
           )}
         </div>
 
-        <div className="mt-8 grid grid-cols-2 divide-x divide-y divide-[#ebebe7] rounded-[1.25rem] border border-[#ebebe7] md:grid-cols-4 md:divide-y-0">
+        {!isNeuroSched && <div className="mt-8 grid grid-cols-2 divide-x divide-y divide-[#ebebe7] rounded-[1.25rem] border border-[#ebebe7] md:grid-cols-4 md:divide-y-0">
           {project.metrics.map((m) => (
             <div key={m.label} className="p-6">
               <p className="text-2xl font-medium tracking-[-0.02em] text-[#161615] tabular-nums">
@@ -100,9 +104,9 @@ export function ProjectDetailView({
               <p className="mt-1 text-[12px] text-[#8a8a85]">{m.label}</p>
             </div>
           ))}
-        </div>
+        </div>}
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-12">
+        {!isNeuroSched && <div className="mt-14 grid gap-12 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-7">
             <section className="space-y-2.5">
               <h2 className="text-[13px] font-medium text-[#8a8a85]">
@@ -148,9 +152,9 @@ export function ProjectDetailView({
               ))}
             </div>
           </div>
-        </div>
+        </div>}
 
-        {project.slug === "neurosched" && (
+        {isNeuroSched && (
           <ArchitectureTelemetryPanel locale={locale} variant="neurosched" />
         )}
 

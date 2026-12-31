@@ -22,20 +22,20 @@ export const NEUROSCHED_NODES: ArchNode[] = [
   {
     id: "bios",
     step: "01",
-    title: "BIOS & Multiboot",
-    scope: "Real Mode -> 32-bit Protected Mode",
+    title: "Multiboot handoff",
+    scope: "32-bit x86 entry",
     detail:
-      "Bootloader hands off control with A20 gate enabled, setting up the initial stack and Multiboot header so the kernel can enter 32-bit protected mode without OS dependencies.",
-    io: "0x7C00 / 0x100000",
+      "GRUB loads the Multiboot2 kernel. A second header supports QEMU’s direct Multiboot1 loader.",
+    io: "GRUB / QEMU",
   },
   {
     id: "gdt-idt",
     step: "02",
-    title: "GDT & IDT Tables",
-    scope: "Descriptor Rings & PIT IRQ0",
+    title: "Stack and x87 setup",
+    scope: "Assembly startup",
     detail:
-      "Initializes the Global Descriptor Table for flat 4 GB code/data segments and wires the Interrupt Descriptor Table to capture Programmable Interval Timer (IRQ0) ticks.",
-    io: "IRQ0 / 1000 Hz",
+      "The assembly entry point sets up the stack and enables the x87 floating-point unit before it calls the C kernel.",
+    io: "ESP / CR0",
   },
   {
     id: "kmain",
@@ -43,8 +43,8 @@ export const NEUROSCHED_NODES: ArchNode[] = [
     title: "Freestanding kmain",
     scope: "Bare-Metal C Kernel",
     detail:
-      "Allocates static Task Control Blocks (TCBs), maps the VGA text buffer for deterministic kernel diagnostics, and initializes the zero-allocation run queue.",
-    io: "Static TCB Pool",
+      "The C kernel initializes VGA text output and COM1 serial logging, then prepares the synthetic process workload.",
+    io: "VGA / COM1",
   },
   {
     id: "features",
@@ -52,26 +52,26 @@ export const NEUROSCHED_NODES: ArchNode[] = [
     title: "Task Feature Vector",
     scope: "Runtime Telemetry Capture",
     detail:
-      "Extracts 4 lightweight integer metrics per ready task on every timer tick: remaining burst estimate, accumulated wait time, recent I/O yield count, and priority class.",
-    io: "4 x int32 features",
+      "Each ready task is described by elapsed wait, remaining CPU burst, priority, an I/O flag and the number of I/O yields.",
+    io: "5 features",
   },
   {
     id: "mlp",
     step: "05",
     title: "Embedded MLP Engine",
-    scope: "Fixed-Point INT8 Inference",
+    scope: "Freestanding C inference",
     detail:
-      "Runs a compact multi-layer perceptron directly inside kernel space using integer arithmetic (no FPU or libc required) to score which task minimizes overall wait time.",
-    io: "4 -> 8 -> 1 MLP",
+      "A compact multilayer perceptron uses x87 floating-point arithmetic to score ready tasks without libc or heap allocation.",
+    io: "5 → 8 → 1",
   },
   {
     id: "switch",
     step: "06",
-    title: "Context Switch",
-    scope: "Register & Stack Swap",
+    title: "Dispatch with fallback",
+    scope: "Tick-based scheduling experiment",
     detail:
-      "Saves general-purpose registers and ESP/EIP of the outgoing task and dispatches the highest-scoring TCB immediately, cutting tail wait times compared to blind Round-Robin.",
-    io: "iret / ESP swap",
+      "The simulation advances the selected task by one CPU tick. If the best neural score is below 0.65, round-robin selects the task for that tick.",
+    io: "0.65 threshold",
   },
 ];
 

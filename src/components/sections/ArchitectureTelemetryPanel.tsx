@@ -27,11 +27,13 @@ export function ArchitectureTelemetryPanel({
 }: ArchitectureTelemetryPanelProps) {
   const { playTick, playChime } = useSound();
   const [mode, setMode] = useState<"architecture" | "telemetry">("architecture");
-  const nodes = inspectorNodes(variant === "neurosched" ? NEUROSCHED_NODES : HETDEX_NODES, locale);
+  const isNeuroSched = variant === "neurosched";
+  const nodes = inspectorNodes(isNeuroSched ? NEUROSCHED_NODES : HETDEX_NODES, locale);
   const t = (label: string) => inspectorText(locale, label);
+  const heading = t(isNeuroSched ? "Kernel architecture and scheduler demo" : "System Architecture & Live Telemetry");
   const [selectedNodeId, setSelectedNodeId] = useState(nodes[0]!.id);
   const [schedulerMode, setSchedulerMode] = useState<"mlp" | "round-robin">("mlp");
-  const [tickCount, setTickCount] = useState(1024);
+  const [tickCount, setTickCount] = useState(0);
   const [tasks, setTasks] = useState<SchedulerTask[]>(INITIAL_SCHEDULER_TASKS);
 
   const selectedNode =
@@ -67,16 +69,16 @@ export function ArchitectureTelemetryPanel({
   return (
     <section
       className="mt-14 rounded-[1.75rem] border border-[#ebebe7] bg-[#f5f5f2] p-6 sm:p-8"
-      aria-label={locale === "en" ? "System Architecture and Live Telemetry" : t("System Architecture & Live Telemetry")}
+      aria-label={heading}
     >
       {/* Header + Interactive Mode Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.06] pb-5">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[#8a8a85]">
+          {!isNeuroSched && <p className="font-mono text-[11px] uppercase tracking-wider text-[#8a8a85]">
             {t("Interactive Inspector")}
-          </p>
+          </p>}
           <h2 className="mt-1 text-xl font-medium tracking-[-0.02em] text-[#161615] sm:text-2xl">
-            {t("System Architecture & Live Telemetry")}
+            {heading}
           </h2>
         </div>
 
@@ -117,7 +119,7 @@ export function ArchitectureTelemetryPanel({
             }`}
           >
             <Activity size={13} />
-            {t("Live Telemetry")}
+            {t(isNeuroSched ? "Scheduler demo" : "Live Telemetry")}
           </button>
         </div>
       </div>
@@ -127,8 +129,8 @@ export function ArchitectureTelemetryPanel({
           {/* Interactive Pipeline / Boot Sequence Nodes */}
           <div>
             <p className="mb-3 font-mono text-[11px] text-[#8a8a85]">
-              {variant === "neurosched"
-                ? "32-bit x86 Boot Sequence & Kernel Pipeline (click any node)"
+              {isNeuroSched
+                ? t("x86 boot and scheduler pipeline")
                 : "HETDEX Spectral & Deep-Field Pipeline (click any node)"}
             </p>
             <div
@@ -201,7 +203,7 @@ export function ArchitectureTelemetryPanel({
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebebe7] pb-4">
                 <div>
                   <p className="font-mono text-[11px] text-[#8a8a85]">
-                    {t("Scheduling Comparison")}
+                    {t("Example task queue")}
                   </p>
                   <h3 className="mt-0.5 text-[15px] font-medium text-[#161615]">
                     Embedded MLP vs. Standard {t("Round-Robin")}
@@ -271,36 +273,42 @@ export function ArchitectureTelemetryPanel({
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#8a8a85]">
                 <span>
                   {schedulerMode === "mlp"
-                    ? t("MLP prioritizes short, I/O-bound tasks first to eliminate convoy blocking.")
+                    ? t("The demo shows one possible task order based on neural scores.")
                     : t("Round-Robin gives equal fixed slices regardless of burst length or I/O readiness.")}
                 </span>
                 <span className="font-mono font-medium text-[#161615] tabular-nums">
                   {t("Mean queue wait")}: {avgWait}
                 </span>
               </div>
+              <p className="mt-3 text-[12px] text-[#53534e]">
+                {t("This browser demo uses sample tasks and scores. The published QEMU results are shown above.")}
+              </p>
             </div>
           )}
         </div>
       ) : (
         /* Live Telemetry View */
         <div role="tabpanel" className="mt-6 space-y-5">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {isNeuroSched && <p className="text-[13px] text-[#53534e]">
+            {t("This browser demo uses sample tasks and scores. The published QEMU results are shown above.")}
+          </p>}
+          <div className={`grid gap-3 sm:grid-cols-2 ${isNeuroSched ? "" : "lg:grid-cols-4"}`}>
             <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
               <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? t("PIT TICK (IRQ0)") : t("SURVEY BAND")}
+                {isNeuroSched ? t("Demo tick") : t("SURVEY BAND")}
               </p>
               <p className="mt-1 font-mono text-2xl font-medium text-[#161615] tabular-nums">
                 {variant === "neurosched" ? `#${tickCount}` : "350..550nm"}
               </p>
             </div>
-            <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
+            {!isNeuroSched && <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
               <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? t("MLP INFERENCE") : t("COMPUTE CLUSTER")}
+                {t("COMPUTE CLUSTER")}
               </p>
               <p className="mt-1 font-mono text-2xl font-medium text-[#161615] tabular-nums">
-                {variant === "neurosched" ? "1.8 us" : "UT TACC"}
+                UT TACC
               </p>
-            </div>
+            </div>}
             <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
               <p className="font-mono text-[10px] text-[#8a8a85]">
                 {variant === "neurosched" ? t("MEAN WAIT") : t("MISSION PROGRAM")}
@@ -309,14 +317,14 @@ export function ArchitectureTelemetryPanel({
                 {variant === "neurosched" ? avgWait : "NASA DEE"}
               </p>
             </div>
-            <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
+            {!isNeuroSched && <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
               <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? t("RUNTIME") : t("OBSERVATORY")}
+                {t("OBSERVATORY")}
               </p>
               <p className="mt-1 font-mono text-2xl font-medium text-[#161615]">
-                {variant === "neurosched" ? "QEMU x86" : "Rubin DOE"}
+                Rubin DOE
               </p>
-            </div>
+            </div>}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/[0.06] bg-white p-5">
@@ -327,12 +335,12 @@ export function ArchitectureTelemetryPanel({
               <div>
                 <p className="text-[13px] font-medium text-[#161615]">
                   {variant === "neurosched"
-                    ? t("Simulated Fixed-Point Kernel Run Queue")
+                    ? t("Example neural scores and queue waits")
                     : t("Empirical Spectral & Deep-Field Pipeline")}
                 </p>
                 <p className="text-[12px] text-[#8a8a85]">
                   {variant === "neurosched"
-                    ? t("Step the timer interrupt to watch MLP scores update in real time.")
+                    ? t("Advance one demo tick to see the sample scores and queue waits change.")
                     : t("Batch spectral extraction combined with NASA Dark Energy Explorers triage.")}
                 </p>
               </div>
@@ -344,7 +352,7 @@ export function ArchitectureTelemetryPanel({
                 onClick={stepKernelTick}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#161615] px-4 py-2 text-[12px] font-medium text-white transition-opacity hover:opacity-85"
               >
-                <Play size={12} /> {t("Step IRQ0 Tick")}
+                <Play size={12} /> {t("Step demo tick")}
               </button>
             )}
           </div>
