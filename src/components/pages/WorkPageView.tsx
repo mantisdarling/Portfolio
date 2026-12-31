@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
-import { PROJECTS } from "@/data/portfolio";
+import { caseStudies } from "@/data/caseStudies";
 
 export function WorkPageView({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale].pages.work;
@@ -25,7 +25,7 @@ export function WorkPageView({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {PROJECTS.map((project) => (
+          {caseStudies(locale).map((project) => (
             <Link
               key={project.slug}
               href={localizeHref(`/projects/${project.slug}`, locale)}
@@ -36,7 +36,7 @@ export function WorkPageView({ locale = "en" }: { locale?: Locale }) {
                   <div className="mat relative mb-5 aspect-[16/10] w-full bg-[#f5f5f2]">
                     <Image
                       src={project.image}
-                      alt={`${project.title} live screenshot`}
+                      alt={`${project.title} ${locale === "hi" ? "का स्क्रीनशॉट" : locale === "ru" ? "— снимок экрана" : "live screenshot"}`}
                       fill
                       loading="lazy"
                       sizes="(max-width: 768px) 100vw, 600px"

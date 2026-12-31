@@ -2,7 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { ArchitectureTelemetryPanel } from "@/components/sections/ArchitectureTelemetryPanel";
 import { LOCALE_COPY, type Locale } from "@/data/locales";
-import { FIELD_NOTES, SITE } from "@/data/portfolio";
+import { fieldNotes } from "@/data/fieldCopy";
+import { SITE } from "@/data/portfolio";
 
 export function ResearchPageView({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale].pages.research;
@@ -45,7 +46,7 @@ export function ResearchPageView({ locale = "en" }: { locale?: Locale }) {
         <ArchitectureTelemetryPanel variant="hetdex" />
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {FIELD_NOTES.map((note) => (
+          {fieldNotes(locale).map((note) => (
             <div
               key={note.name}
               className="rounded-[1.5rem] border border-black/[0.06] bg-white p-6"

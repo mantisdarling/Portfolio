@@ -2,7 +2,7 @@ import Image from "next/image";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
 import { LOCALE_COPY, type Locale } from "@/data/locales";
-import { GALLERY_ITEMS } from "@/data/portfolio";
+import { galleryItems } from "@/data/fieldCopy";
 
 export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale].pages.gallery;
@@ -25,7 +25,7 @@ export function GalleryPageView({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {GALLERY_ITEMS.map((item, idx) => (
+          {galleryItems(locale).map((item, idx) => (
             <div
               key={item.id}
               className="bounce-card group flex flex-col overflow-hidden rounded-[1.5rem] p-3"

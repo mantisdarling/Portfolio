@@ -4,19 +4,16 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { ArrowLeft, Printer } from "lucide-react";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
-import {
-  CERTIFICATIONS,
-  EXPERIENCE_HIGHLIGHTS,
-  PROJECTS,
-  SITE,
-  SPEAKER_BIO,
-} from "@/data/portfolio";
+import { CERTIFICATIONS, SITE } from "@/data/portfolio";
+import { bios, experience } from "@/data/biography";
+import { caseStudies } from "@/data/caseStudies";
 
 /**
  * Clean, single-page print-optimized CV view.
  */
 export function CvPageView({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale].pages.cv;
+  const bio = bios[locale];
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -56,10 +53,10 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
             </span>
           </div>
           <p className="mt-1 text-[13px] font-medium text-[#8a8a85]">
-            {SITE.role} · {SITE.location} · ORCID 0009-0004-6916-3526
+            {bio.role} · {bio.location} · ORCID 0009-0004-6916-3526
           </p>
           <p className="mt-3 text-[12px] leading-relaxed text-[#161615]/85">
-            {SPEAKER_BIO}
+            {bio.profile}
           </p>
         </header>
 
@@ -68,7 +65,7 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
             {copy.experienceHeading}
           </h2>
           <div className="mt-2.5 space-y-2.5">
-            {EXPERIENCE_HIGHLIGHTS.map((item) => (
+            {experience(locale).map((item) => (
               <div
                 key={`${item.org}-${item.role}`}
                 className="flex flex-col justify-between gap-0.5 sm:flex-row sm:gap-4"
@@ -94,7 +91,7 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
             {copy.projectsHeading}
           </h2>
           <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-            {PROJECTS.map((project) => (
+            {caseStudies(locale).map((project) => (
               <div
                 key={project.slug}
                 className="rounded-lg bg-[#f5f5f2] p-2.5 print:border print:border-[#ebebe7] print:bg-white"
@@ -120,13 +117,13 @@ export function CvPageView({ locale = "en" }: { locale?: Locale }) {
             </h2>
             <ul className="mt-2 space-y-1.5 text-[11px] text-[#161615]/85">
               <li>
-                <strong className="font-semibold text-[#161615]">IIT Madras</strong> · B.S. Data Science (2026 to 2030)
+                <strong className="font-semibold text-[#161615]">IIT Madras</strong> · {bio.degree}
               </li>
               <li>
-                <strong className="font-semibold text-[#161615]">Y Combinator</strong> · Startup School Founder Cohort
+                <strong className="font-semibold text-[#161615]">Y Combinator</strong> · {bio.school}
               </li>
               <li>
-                <strong className="font-semibold text-[#161615]">OSSU</strong> · Computer Science Systems Track
+                <strong className="font-semibold text-[#161615]">OSSU</strong> · {bio.track}
               </li>
             </ul>
           </div>

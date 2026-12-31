@@ -117,11 +117,58 @@ const takeaways: Record<string, string> = {
     "Keeping sources separate from scenes lets a producer change the composition while monitoring audio independently.",
 };
 
+const details: Record<string, Record<"hi" | "ru", [string, string, string, string]>> = {
+  neurosched: {
+    hi: ["यह स्वतंत्र x86 कर्नेल तय नियमों की जगह न्यूरल नेटवर्क से तय करता है कि अगला कार्य कौन सा होगा।",
+      "न्यूरल नेटवर्क कर्नेल के अंदर चलता है।", "32-बिट x86 पर सीधे चलता है और QEMU में जाँचा गया है।", "अपना ऑपरेटिंग सिस्टम बनाने की दिशा में एक कदम।"],
+    ru: ["Автономное ядро x86 выбирает следующую задачу с помощью встроенной нейросети.",
+      "Нейросеть заменяет фиксированные правила планирования.", "Ядро работает на 32-битной x86 и проверено в QEMU.", "Проект приближает создание собственной ОС."],
+  },
+  "idiot-box": {
+    hi: ["खुले स्रोत वाला डेस्कटॉप IDE जिसमें कोड लिखने, Git चलाने और ऐप जाँचने की सुविधाएँ एक ही जगह हैं।",
+      "पोर्टफ़ोलियो में सबसे अधिक 19 GitHub स्टार।", "एडिटर, टर्मिनल, ब्राउज़र और Android व Linux एमुलेटर साथ मिलते हैं।", "TheWonderlandStudio का ओपन सोर्स प्रोजेक्ट।"],
+    ru: ["Открытая среда разработки объединяет редактор кода, Git, терминал, браузер и эмуляторы.",
+      "У проекта 19 звёзд на GitHub, больше всего в портфолио.", "Встроены браузер, терминал и эмуляторы Android и Linux.", "Открытый проект TheWonderlandStudio."],
+  },
+  "techfest-iitb-parallax": {
+    hi: ["IIT बॉम्बे के Techfest के लिए जापानी मंगा की शैली में बनी इंटरैक्टिव 3D प्रस्तुति।",
+      "बिंदुओं और आड़ी-तिरछी रेखाओं से श्वेत-श्याम चित्र बनाए।", "ग्रेडिएंट या एआई से बने चित्र इस्तेमाल नहीं किए।", "Cloudflare Workers पर होस्ट किया गया।"],
+    ru: ["Интерактивная 3D-сцена в стиле японской манги для фестиваля Techfest в IIT Bombay.",
+      "Полутона переданы растром и перекрёстной штриховкой.", "Нет градиентов и изображений, созданных ИИ.", "Сайт работает на Cloudflare Workers."],
+  },
+  "her-story": {
+    hi: ["इस ओपन सोर्स खेल में खिलाड़ी सबूत जाँचते हैं और उनके बीच की कड़ियाँ जोड़कर कहानी समझते हैं।",
+      "सुरागों को जोड़कर खिलाड़ी अपने निष्कर्ष निकालते हैं।", "Iksura-Nomoi का ब्राउज़र इंटरफ़ेस डेस्कटॉप जैसा दिखता है।", "खुले स्रोत वाले प्रोजेक्ट को GitHub पर 3 स्टार मिले हैं।"],
+    ru: ["В этой игре с открытым кодом игрок изучает улики и восстанавливает события по связям между ними.",
+      "Игрок самостоятельно сопоставляет доказательства.", "Интерфейс в стиле рабочего стола размещён у Iksura-Nomoi.", "У открытого репозитория 3 звезды на GitHub."],
+  },
+  wonderbroadcast: {
+    hi: ["टीम के साथ हैकाथॉन में बनाया गया ब्राउज़र स्टूडियो। बिना ऐप इंस्टॉल किए दृश्य बदलें, ध्वनि मिलाएँ और लाइव प्रसारण करें।",
+      "ब्राउज़र में दृश्य, स्रोत और ऑडियो मिक्सर उपलब्ध हैं।", "RTMP से YouTube, Twitch और Kick पर प्रसारण।", "TheWonderlandStudio के इस खुले प्रोजेक्ट में मुख्य योगदानकर्ता।"],
+    ru: ["Командный проект хакатона. Студия позволяет переключать сцены, сводить звук и вести эфир из браузера.",
+      "Управление сценами, источниками и звуком в браузере.", "Передача по RTMP на YouTube, Twitch и Kick.", "Ключевой участник открытого проекта TheWonderlandStudio."],
+  },
+};
+
+const terms: Record<string, [string, string]> = {
+  Architecture: ["संरचना", "Архитектура"], Scheduler: ["शेड्यूलर", "Планировщик"],
+  Runtime: ["परिवेश", "Среда"], "GitHub Stars": ["GitHub स्टार", "Звёзды GitHub"],
+  "Embedded NN": ["न्यूरल नेट", "Нейросеть"], "Bare-Metal": ["सीधे CPU पर", "Без ОС"],
+  Emulators: ["एमुलेटर", "Эмуляторы"], License: ["लाइसेंस", "Лицензия"],
+  "Open Source": ["खुला स्रोत", "Открытый код"], Platform: ["प्लैटफ़ॉर्म", "Платформа"],
+  Desktop: ["डेस्कटॉप", "ПК"], Style: ["शैली", "Стиль"], "Manga Ink": ["मंगा", "Манга"],
+  Gradients: ["ग्रेडिएंट", "Градиенты"], Zero: ["शून्य", "Нет"], Deploy: ["होस्टिंग", "Хостинг"],
+  Genre: ["श्रेणी", "Жанр"], Investigation: ["जाँच", "Детектив"], Output: ["आउटपुट", "Вывод"],
+  Features: ["सुविधाएँ", "Функции"], "Scenes/Mixer": ["दृश्य / मिक्सर", "Сцены / звук"], Browser: ["ब्राउज़र", "Браузер"],
+};
+
 export function caseStudies(locale: Locale) {
   return PROJECTS.map((project) => {
     const entry = translations[project.slug];
     if (!entry || locale === "en")
       return { ...project, takeaway: takeaways[project.slug] };
+    const more = details[project.slug]?.[locale];
+    const term = (s: string) => terms[s]?.[locale === "hi" ? 0 : 1] ?? s;
     const [
       category,
       role,
@@ -138,8 +185,9 @@ export function caseStudies(locale: Locale) {
       subtitle,
       challenge,
       architecture,
-      summary: architecture,
-      highlights: [action],
+      summary: more?.[0] ?? architecture,
+      highlights: more?.slice(1) ?? [action],
+      metrics: project.metrics.map(m => ({ label: term(m.label), value: term(m.value) })),
       takeaway,
     };
   });

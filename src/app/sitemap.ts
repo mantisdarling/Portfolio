@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const urls = languages(path);
     return [urls.en, urls.hi, urls.ru].map((url) => ({
       url,
-      lastModified: revisions[path],
+      lastModified: url !== urls.en && path !== "/contact" ? "2026-12-31T15:00:00+05:30" : revisions[path],
       alternates: { languages: urls },
     }));
   });

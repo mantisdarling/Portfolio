@@ -2,7 +2,9 @@ import Image from "next/image";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { AboutActions } from "@/components/sections/AboutActions";
 import { LOCALE_COPY, type Locale } from "@/data/locales";
-import { CERTIFICATIONS, EXPERIENCE_HIGHLIGHTS, SITE } from "@/data/portfolio";
+import { CERTIFICATIONS, SITE } from "@/data/portfolio";
+
+import { bios, experience } from "@/data/biography";
 
 export function AboutPageView({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale].pages.about;
@@ -34,7 +36,7 @@ export function AboutPageView({ locale = "en" }: { locale?: Locale }) {
             </h1>
 
             <div className="max-w-2xl space-y-4 text-[15px] leading-[1.65] text-[#161615]/85">
-              {SITE.aboutBio.map((p) => (
+              {bios[locale].about.map((p) => (
                 <p key={p}>{p}</p>
               ))}
               <p className="text-[#8a8a85]">
@@ -56,7 +58,7 @@ export function AboutPageView({ locale = "en" }: { locale?: Locale }) {
               {copy.experienceHeading}
             </h2>
             <div className="mt-6 divide-y divide-[#ebebe7] border-y border-[#ebebe7]">
-              {EXPERIENCE_HIGHLIGHTS.map((item) => (
+              {experience(locale).map((item) => (
                 <div
                   key={`${item.org}-${item.role}`}
                   className="grid gap-1 py-5 sm:grid-cols-12 sm:gap-4"

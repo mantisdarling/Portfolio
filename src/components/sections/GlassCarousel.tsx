@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { caseStudies } from "@/data/caseStudies";
 import { PROJECTS } from "@/data/portfolio";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 import { useSound } from "@/components/chrome/SoundProvider";
@@ -13,6 +14,7 @@ import { useSound } from "@/components/chrome/SoundProvider";
  */
 export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale].workSection;
+  const projects = useMemo(() => caseStudies(locale), [locale]);
   const { playTick } = useSound();
   const [index, setIndex] = useState(0);
 
@@ -39,9 +41,9 @@ export function GlassCarousel({ locale = "en" }: { locale?: Locale }) {
 
   const prevIdx = (index - 1 + PROJECTS.length) % PROJECTS.length;
   const nextIdx = (index + 1) % PROJECTS.length;
-  const active = PROJECTS[index] ?? PROJECTS[0]!;
-  const left = PROJECTS[prevIdx] ?? PROJECTS[0]!;
-  const right = PROJECTS[nextIdx] ?? PROJECTS[0]!;
+  const active = projects[index] ?? projects[0]!;
+  const left = projects[prevIdx] ?? projects[0]!;
+  const right = projects[nextIdx] ?? projects[0]!;
 
   return (
     <div className="mx-auto mt-10 w-full max-w-4xl">

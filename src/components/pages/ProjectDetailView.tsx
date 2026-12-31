@@ -6,7 +6,7 @@ import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { ArchitectureTelemetryPanel } from "@/components/sections/ArchitectureTelemetryPanel";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
-import { PROJECTS } from "@/data/portfolio";
+import { caseStudies } from "@/data/caseStudies";
 
 export function ProjectDetailView({
   slug,
@@ -15,11 +15,12 @@ export function ProjectDetailView({
   slug: string;
   locale?: Locale;
 }) {
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const projects = caseStudies(locale);
+  const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
   const copy = LOCALE_COPY[locale].pages.projectDetail;
-  const related = PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 3);
+  const related = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
@@ -73,7 +74,7 @@ export function ProjectDetailView({
                 src={project.image}
                 loading="eager"
                 fetchPriority="high"
-                alt={`${project.title} live screenshot`}
+                alt={`${project.title} ${locale === "hi" ? "का स्क्रीनशॉट" : locale === "ru" ? "— снимок экрана" : "live screenshot"}`}
                 fill
                 sizes="(max-width: 768px) 100vw, 1200px"
                 className="object-cover object-top"

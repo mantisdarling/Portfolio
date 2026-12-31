@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { mountFire } from "./heroFire";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { BuddySeat, ChromeMascot } from "@/components/chrome/ChromeMascot";
@@ -17,7 +17,8 @@ import { OrgsLogoWall } from "@/components/sections/OrgsLogoWall";
 import { RotaryDial } from "@/components/sections/RotaryDial";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FooterMeadow } from "@/components/sections/FooterMeadow";
-import { FIELD_NOTES, SITE } from "@/data/portfolio";
+import { fieldNotes } from "@/data/fieldCopy";
+import { SITE } from "@/data/portfolio";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 
 const CommandPalette = dynamic(() =>
@@ -26,6 +27,7 @@ const CommandPalette = dynamic(() =>
 
 export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
   const copy = LOCALE_COPY[locale];
+  const notes = useMemo(() => fieldNotes(locale), [locale]);
   const fireTitle = useRef<HTMLHeadingElement>(null);
   const fireBio = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
@@ -93,11 +95,11 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const activeNote = FIELD_NOTES[noteIdx] ?? FIELD_NOTES[0]!;
+  const activeNote = notes[noteIdx] ?? notes[0]!;
 
   const prevNote = () =>
-    setNoteIdx((i) => (i - 1 + FIELD_NOTES.length) % FIELD_NOTES.length);
-  const nextNote = () => setNoteIdx((i) => (i + 1) % FIELD_NOTES.length);
+    setNoteIdx((i) => (i - 1 + notes.length) % notes.length);
+  const nextNote = () => setNoteIdx((i) => (i + 1) % notes.length);
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
@@ -305,10 +307,10 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 className="hidden h-56 w-40 shrink-0 flex-col justify-between rounded-[1.75rem] border border-black/[0.05] bg-[#f5f5f2]/75 p-5 text-left opacity-50 blur-[1.5px] transition-all duration-300 hover:opacity-80 hover:blur-0 lg:flex"
               >
                 <span className="font-mono text-[10px] text-[#8a8a85]">
-                  {FIELD_NOTES[(noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length]?.project}
+                  {notes[(noteIdx - 1 + notes.length) % notes.length]?.project}
                 </span>
                 <p className="line-clamp-4 text-[12px] leading-snug text-[#161615]">
-                  {FIELD_NOTES[(noteIdx - 1 + FIELD_NOTES.length) % FIELD_NOTES.length]?.name}
+                  {notes[(noteIdx - 1 + notes.length) % notes.length]?.name}
                 </p>
               </button>
 
@@ -366,10 +368,10 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 className="hidden h-56 w-40 shrink-0 flex-col justify-between rounded-[1.75rem] border border-black/[0.05] bg-[#f5f5f2]/75 p-5 text-left opacity-50 blur-[1.5px] transition-all duration-300 hover:opacity-80 hover:blur-0 lg:flex"
               >
                 <span className="font-mono text-[10px] text-[#8a8a85]">
-                  {FIELD_NOTES[(noteIdx + 1) % FIELD_NOTES.length]?.project}
+                  {notes[(noteIdx + 1) % notes.length]?.project}
                 </span>
                 <p className="line-clamp-4 text-[12px] leading-snug text-[#161615]">
-                  {FIELD_NOTES[(noteIdx + 1) % FIELD_NOTES.length]?.name}
+                  {notes[(noteIdx + 1) % notes.length]?.name}
                 </p>
               </button>
             </div>
@@ -384,7 +386,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
                 <ArrowLeft size={15} />
               </button>
               <span className="font-mono text-[12px] text-[#8a8a85] tabular-nums">
-                {noteIdx + 1} / {FIELD_NOTES.length}
+                {noteIdx + 1} / {notes.length}
               </span>
               <button
                 type="button"

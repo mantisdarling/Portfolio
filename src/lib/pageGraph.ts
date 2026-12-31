@@ -1,6 +1,7 @@
 import { LOCALE_COPY, type Locale } from "@/data/locales";
 import { caseStudies } from "@/data/caseStudies";
-import { FIELD_NOTES, GALLERY_ITEMS, SITE } from "@/data/portfolio";
+import { fieldNotes, galleryItems } from "@/data/fieldCopy";
+import { SITE } from "@/data/portfolio";
 import { languages, pageMetadata } from "./pageMetadata";
 import { origin } from "./siteOrigin";
 import { personId, profiles, projectCredit } from "./identity";
@@ -16,7 +17,7 @@ function collectionItems(path: string, locale: Locale) {
     }));
   }
   if (path === "/research") {
-    return FIELD_NOTES.map(note => ({
+    return fieldNotes(locale).map(note => ({
       "@type": "CreativeWork",
       name: note.name,
       description: note.quote,
@@ -24,7 +25,7 @@ function collectionItems(path: string, locale: Locale) {
     }));
   }
   if (path === "/gallery") {
-    return GALLERY_ITEMS.map(item => {
+    return galleryItems(locale).map(item => {
       const image = item.image ?? item.coverPhoto;
       return image
         ? { "@type": "ImageObject", name: item.title, contentUrl: origin + image }
