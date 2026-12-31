@@ -43,7 +43,7 @@ export function ResearchPageView({ locale = "en" }: { locale?: Locale }) {
           </span>
         </a>
 
-        <ArchitectureTelemetryPanel variant="hetdex" />
+        <ArchitectureTelemetryPanel locale={locale} variant="hetdex" />
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {fieldNotes(locale).map((note) => (

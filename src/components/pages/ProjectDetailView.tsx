@@ -151,7 +151,7 @@ export function ProjectDetailView({
         </div>
 
         {project.slug === "neurosched" && (
-          <ArchitectureTelemetryPanel variant="neurosched" />
+          <ArchitectureTelemetryPanel locale={locale} variant="neurosched" />
         )}
 
         <section className="mt-20 border-t border-[#ebebe7] pt-12">

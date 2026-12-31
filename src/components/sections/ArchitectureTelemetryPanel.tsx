@@ -1,5 +1,7 @@
 "use client";
 
+import type { Locale } from "@/data/locales";
+import { inspectorNodes, inspectorText } from "@/data/inspectorCopy";
 import { useState } from "react";
 import { Activity, Cpu, Layers, Play } from "lucide-react";
 import { useSound } from "@/components/chrome/SoundProvider";
@@ -11,6 +13,7 @@ import {
 } from "@/data/architecture";
 
 interface ArchitectureTelemetryPanelProps {
+  locale?: Locale;
   variant: "neurosched" | "hetdex";
 }
 
@@ -20,10 +23,12 @@ interface ArchitectureTelemetryPanelProps {
  */
 export function ArchitectureTelemetryPanel({
   variant,
+  locale = "en",
 }: ArchitectureTelemetryPanelProps) {
   const { playTick, playChime } = useSound();
   const [mode, setMode] = useState<"architecture" | "telemetry">("architecture");
-  const nodes = variant === "neurosched" ? NEUROSCHED_NODES : HETDEX_NODES;
+  const nodes = inspectorNodes(variant === "neurosched" ? NEUROSCHED_NODES : HETDEX_NODES, locale);
+  const t = (label: string) => inspectorText(locale, label);
   const [selectedNodeId, setSelectedNodeId] = useState(nodes[0]!.id);
   const [schedulerMode, setSchedulerMode] = useState<"mlp" | "round-robin">("mlp");
   const [tickCount, setTickCount] = useState(1024);
@@ -62,23 +67,23 @@ export function ArchitectureTelemetryPanel({
   return (
     <section
       className="mt-14 rounded-[1.75rem] border border-[#ebebe7] bg-[#f5f5f2] p-6 sm:p-8"
-      aria-label="System Architecture and Live Telemetry"
+      aria-label={locale === "en" ? "System Architecture and Live Telemetry" : t("System Architecture & Live Telemetry")}
     >
       {/* Header + Interactive Mode Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.06] pb-5">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-wider text-[#8a8a85]">
-            Interactive Inspector
+            {t("Interactive Inspector")}
           </p>
           <h2 className="mt-1 text-xl font-medium tracking-[-0.02em] text-[#161615] sm:text-2xl">
-            System Architecture &amp; Live Telemetry
+            {t("System Architecture & Live Telemetry")}
           </h2>
         </div>
 
         <div
           className="inline-flex rounded-full border border-black/[0.08] bg-white p-1"
           role="tablist"
-          aria-label="Inspector mode"
+          aria-label={t("Inspector mode")}
         >
           <button
             type="button"
@@ -95,7 +100,7 @@ export function ArchitectureTelemetryPanel({
             }`}
           >
             <Layers size={13} />
-            Architecture
+            {t("Architecture")}
           </button>
           <button
             type="button"
@@ -112,7 +117,7 @@ export function ArchitectureTelemetryPanel({
             }`}
           >
             <Activity size={13} />
-            Live Telemetry
+            {t("Live Telemetry")}
           </button>
         </div>
       </div>
@@ -150,7 +155,7 @@ export function ArchitectureTelemetryPanel({
                   >
                     <div className="flex w-full items-center justify-between font-mono text-[10px]">
                       <span className={isActive ? "text-white/60" : "text-[#8a8a85]"}>
-                        LAYER {node.step}
+                        {t("LAYER")} {node.step}
                       </span>
                       <span className={isActive ? "text-white/75" : "text-[#8a8a85]"}>
                         {node.io}
@@ -176,7 +181,7 @@ export function ArchitectureTelemetryPanel({
           <div className="rounded-2xl border border-black/[0.06] bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-[11px] text-[#8a8a85]">
-                SELECTED LAYER {selectedNode.step} · {selectedNode.scope}
+                {t("SELECTED LAYER")} {selectedNode.step} · {selectedNode.scope}
               </span>
               <span className="rounded-full bg-[#efefeb] px-2.5 py-0.5 font-mono text-[10px] text-[#161615]">
                 {selectedNode.io}
@@ -196,10 +201,10 @@ export function ArchitectureTelemetryPanel({
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebebe7] pb-4">
                 <div>
                   <p className="font-mono text-[11px] text-[#8a8a85]">
-                    Scheduling Comparison
+                    {t("Scheduling Comparison")}
                   </p>
                   <h3 className="mt-0.5 text-[15px] font-medium text-[#161615]">
-                    Embedded MLP vs. Standard Round-Robin
+                    Embedded MLP vs. Standard {t("Round-Robin")}
                   </h3>
                 </div>
 
@@ -217,7 +222,7 @@ export function ArchitectureTelemetryPanel({
                         : "text-[#8a8a85] hover:text-[#161615]"
                     }`}
                   >
-                    MLP Neural
+                    {t("MLP Neural")}
                   </button>
                   <button
                     type="button"
@@ -232,7 +237,7 @@ export function ArchitectureTelemetryPanel({
                         : "text-[#8a8a85] hover:text-[#161615]"
                     }`}
                   >
-                    Round-Robin
+                    {t("Round-Robin")}
                   </button>
                 </div>
               </div>
@@ -257,7 +262,7 @@ export function ArchitectureTelemetryPanel({
                       {task.name}
                     </span>
                     <span className="text-[#8a8a85] sm:col-span-3">
-                      {task.ioRatio} · {task.burstMs}ms burst
+                      {task.ioRatio} · {task.burstMs}{t("ms burst")}
                     </span>
                   </div>
                 ))}
@@ -266,11 +271,11 @@ export function ArchitectureTelemetryPanel({
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#8a8a85]">
                 <span>
                   {schedulerMode === "mlp"
-                    ? "MLP prioritizes short, I/O-bound tasks first to eliminate convoy blocking."
-                    : "Round-Robin gives equal fixed slices regardless of burst length or I/O readiness."}
+                    ? t("MLP prioritizes short, I/O-bound tasks first to eliminate convoy blocking.")
+                    : t("Round-Robin gives equal fixed slices regardless of burst length or I/O readiness.")}
                 </span>
                 <span className="font-mono font-medium text-[#161615] tabular-nums">
-                  Mean queue wait: {avgWait}
+                  {t("Mean queue wait")}: {avgWait}
                 </span>
               </div>
             </div>
@@ -282,7 +287,7 @@ export function ArchitectureTelemetryPanel({
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
               <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? "PIT TICK (IRQ0)" : "SURVEY BAND"}
+                {variant === "neurosched" ? t("PIT TICK (IRQ0)") : t("SURVEY BAND")}
               </p>
               <p className="mt-1 font-mono text-2xl font-medium text-[#161615] tabular-nums">
                 {variant === "neurosched" ? `#${tickCount}` : "350..550nm"}
@@ -290,7 +295,7 @@ export function ArchitectureTelemetryPanel({
             </div>
             <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
               <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? "MLP INFERENCE" : "COMPUTE CLUSTER"}
+                {variant === "neurosched" ? t("MLP INFERENCE") : t("COMPUTE CLUSTER")}
               </p>
               <p className="mt-1 font-mono text-2xl font-medium text-[#161615] tabular-nums">
                 {variant === "neurosched" ? "1.8 us" : "UT TACC"}
@@ -298,7 +303,7 @@ export function ArchitectureTelemetryPanel({
             </div>
             <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
               <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? "MEAN WAIT" : "MISSION PROGRAM"}
+                {variant === "neurosched" ? t("MEAN WAIT") : t("MISSION PROGRAM")}
               </p>
               <p className="mt-1 font-mono text-2xl font-medium text-[#161615] tabular-nums">
                 {variant === "neurosched" ? avgWait : "NASA DEE"}
@@ -306,7 +311,7 @@ export function ArchitectureTelemetryPanel({
             </div>
             <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
               <p className="font-mono text-[10px] text-[#8a8a85]">
-                {variant === "neurosched" ? "RUNTIME" : "OBSERVATORY"}
+                {variant === "neurosched" ? t("RUNTIME") : t("OBSERVATORY")}
               </p>
               <p className="mt-1 font-mono text-2xl font-medium text-[#161615]">
                 {variant === "neurosched" ? "QEMU x86" : "Rubin DOE"}
@@ -322,13 +327,13 @@ export function ArchitectureTelemetryPanel({
               <div>
                 <p className="text-[13px] font-medium text-[#161615]">
                   {variant === "neurosched"
-                    ? "Simulated Fixed-Point Kernel Run Queue"
-                    : "Empirical Spectral & Deep-Field Pipeline"}
+                    ? t("Simulated Fixed-Point Kernel Run Queue")
+                    : t("Empirical Spectral & Deep-Field Pipeline")}
                 </p>
                 <p className="text-[12px] text-[#8a8a85]">
                   {variant === "neurosched"
-                    ? "Step the timer interrupt to watch MLP scores update in real time."
-                    : "Batch spectral extraction combined with NASA Dark Energy Explorers triage."}
+                    ? t("Step the timer interrupt to watch MLP scores update in real time.")
+                    : t("Batch spectral extraction combined with NASA Dark Energy Explorers triage.")}
                 </p>
               </div>
             </div>
@@ -339,7 +344,7 @@ export function ArchitectureTelemetryPanel({
                 onClick={stepKernelTick}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#161615] px-4 py-2 text-[12px] font-medium text-white transition-opacity hover:opacity-85"
               >
-                <Play size={12} /> Step IRQ0 Tick
+                <Play size={12} /> {t("Step IRQ0 Tick")}
               </button>
             )}
           </div>
