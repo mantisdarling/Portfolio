@@ -174,19 +174,19 @@ export function FloatingDock({ onOpenContact, locale = "en" }: FloatingDockProps
             </nav>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#ebebe7] pt-5 text-[13px] text-[#8a8a85]">
-              <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+              <a href={SITE.github} target="_blank" rel="me noopener noreferrer" className="hover:text-[#161615]">
                 GitHub
               </a>
-              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+              <a href={SITE.linkedin} target="_blank" rel="me noopener noreferrer" className="hover:text-[#161615]">
                 LinkedIn
               </a>
-              <a href={SITE.x} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+              <a href={SITE.x} target="_blank" rel="me noopener noreferrer" className="hover:text-[#161615]">
                 X
               </a>
-              <a href={SITE.bluesky} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+              <a href={SITE.bluesky} target="_blank" rel="me noopener noreferrer" className="hover:text-[#161615]">
                 Bluesky
               </a>
-              <a href={SITE.orcid} target="_blank" rel="noopener noreferrer" className="hover:text-[#161615]">
+              <a href={SITE.orcid} target="_blank" rel="me noopener noreferrer" className="hover:text-[#161615]">
                 ORCID
               </a>
             </div>

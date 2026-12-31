@@ -78,6 +78,9 @@ async function audit() {
     titles.add(title);
     descriptions.add(description);
     const locale = pathname.match(/^\/(hi|ru)(?:\/|$)/)?.[1] ?? "en";
+    const about = origin + (locale === "en" ? "" : "/" + locale) + "/about";
+    assert.equal(attr('meta[name="author"]', "content"), profile.name, url);
+    assert.equal(attr('link[rel="author"]', "href"), about, url);
     assert.equal(attr("html", "lang"), locale, url);
     const path = pathname.replace(/^\/(hi|ru)(?=\/|$)/, "");
     const suffix = path === "/" ? "" : path;
@@ -106,10 +109,13 @@ async function audit() {
     assert.equal(scripts.length, 1, url);
     const graph = JSON.parse(scripts[0].rawText)["@graph"];
     const current = graph.find(node => node["@id"] === url + "#page");
-    if (pathname === "/" || pathname === "/about") {
+    if (!suffix || suffix === "/about") {
       const person = graph.find(node => node["@id"] === profile.id);
       assert.equal(person.name, profile.name);
-      assert.equal(person.description, profile.description);
+      if (locale === "en") assert.equal(person.description, profile.description);
+      assert.equal(person.mainEntityOfPage["@id"], about + "#page");
+      assert.equal(person.identifier.url, profile.profiles.ORCID);
+      assert.equal(person.identifier.value, new URL(profile.profiles.ORCID).pathname.slice(1));
       assert.deepEqual(person.sameAs, Object.values(profile.profiles));
     }
     const project = profile.projects.find(item => item.url === url);

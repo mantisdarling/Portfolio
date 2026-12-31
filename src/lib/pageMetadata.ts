@@ -80,6 +80,8 @@ export function pageMetadata(path: string, language = "en"): Metadata {
   return {
     title,
     description,
+    authors: [{ name: SITE.name, url: languages("/about")[locale] }],
+    creator: SITE.name,
     alternates: { canonical, languages: languages(path) },
     openGraph: {
       type: "website",

@@ -156,7 +156,7 @@ export function FooterMeadow({ onOpenPalette, locale = "en" }: FooterMeadowProps
           <a
             href={SITE.github}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             aria-label="GitHub"
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/25 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#161615]"
           >

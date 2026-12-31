@@ -83,6 +83,8 @@ export function pageGraph(path: string, locale: Locale): Record<string, unknown>
       name: SITE.name,
       alternateName: SITE.brand,
       url: origin + "/",
+      mainEntityOfPage: { "@id": languages("/about")[locale] + "#page" },
+      identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: SITE.orcid.split("/").at(-1), url: SITE.orcid },
       email: "mailto:" + SITE.email,
       jobTitle: SITE.role,
       description: LOCALE_COPY[locale].hero.bio,

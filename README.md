@@ -1,4 +1,8 @@
-# DEV.ARCHIVE — Portfolio Website
+# Mantis Dave · MANTISDARLING
+
+[Portfolio](https://www.mantisdarling.in/) · [Research](https://www.mantisdarling.in/research) · [Selected work](https://www.mantisdarling.in/work) · [CV](https://www.mantisdarling.in/cv)
+
+Find Mantis Dave on [ORCID](https://orcid.org/0009-0004-6916-3526), [GitHub](https://github.com/mantisdarling) and [LinkedIn](https://www.linkedin.com/in/mantisdarling/).
 
 A Swiss-editorial full-stack engineering portfolio inspired by `tour-kyrgyzstan.com`, built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Drizzle ORM (Postgres)**, **Upstash Redis**, and **Upstash QStash**.
 

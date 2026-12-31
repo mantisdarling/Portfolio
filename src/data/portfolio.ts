@@ -1,3 +1,5 @@
+import { origin } from "../lib/siteOrigin";
+
 export interface Project {
   slug: string;
   index: string;
@@ -82,11 +84,11 @@ export const SPEAKER_BIO =
   "Mantis Dave is an Empirical Researcher and Systems Builder studying Data Science at IIT Madras alongside OSSU's Computer Science track. He is an Affiliated Researcher and HETDEX Consortium Collaborator at UT Austin (TACC), a NASA and Vera C. Rubin Observatory citizen scientist, Co-Founder at a Stealth Digital India venture, Director at XY Combinator, and an Offensive Security Researcher via the U.S. DoD Vulnerability Disclosure Program. Long term, he is building a proprietary operating system.";
 
 export const PROFILE_CITATION = `@misc{mantisdarling2026,
-  author       = {Mantis Dave},
+  author       = {${SITE.name}},
   title        = {Empirical Research, Systems Architecture, and Open Notebook},
   year         = {2026},
-  url          = {https://mantisdarling.in},
-  note         = {ORCID: https://orcid.org/0009-0004-6916-3526}
+  url          = {${origin}/},
+  note         = {ORCID: ${SITE.orcid}}
 }`;
 
 export const PROJECTS: Project[] = [
