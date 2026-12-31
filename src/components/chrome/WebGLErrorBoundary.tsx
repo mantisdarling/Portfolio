@@ -4,7 +4,6 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 
 interface Props {
   children: ReactNode;
-  size?: number;
 }
 
 interface State {
@@ -13,7 +12,7 @@ interface State {
 
 /**
  * Isolates WebGL / Three.js runtime exceptions so a GPU context failure
- * degrades gracefully to a CSS chrome orb instead of crashing the page.
+ * leaves the button's chrome preview and interactions available.
  */
 export class WebGLErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
@@ -27,16 +26,6 @@ export class WebGLErrorBoundary extends Component<Props, State> {
   }
 
   render() {
-    if (this.state.hasError) {
-      const size = this.props.size ?? 64;
-      return (
-        <div
-          style={{ width: size, height: size }}
-          className="metal-orb shrink-0 rounded-full border border-white/70"
-          aria-hidden="true"
-        />
-      );
-    }
-    return this.props.children;
+    return this.state.hasError ? null : this.props.children;
   }
 }

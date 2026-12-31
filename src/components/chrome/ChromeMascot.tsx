@@ -14,6 +14,25 @@ const TAP_QUIPS = [
   "Scroll slowly. Every record has its own story.",
 ];
 
+// Reserve Darling's face on the first server paint and on devices without WebGL.
+// Both copies occupy the same bounds as the original 3D renderer.
+function DarlingPreview({ blink = false }: { blink?: boolean }) {
+  return (
+    <span className="darling-preview" aria-hidden="true">
+      <svg viewBox="0 0 100 100" className="h-full w-full">
+        {[34, 66].map(x => (
+          <g key={x} transform={`translate(${x} 55) scale(1 ${blink ? 0.13 : 1})`}>
+            <ellipse rx="7.5" ry="11" fill="#0a0a0e" />
+            <circle cx="-2" cy="-4" r="2.4" fill="white" />
+            <circle cx="2.8" cy="4" r="1.2" fill="white" />
+          </g>
+        ))}
+        <path d="M44 59 Q50 64 56 59" fill="none" stroke="#0a0a0e" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
+
 interface BuddySeatProps {
   id: string;
   line: string;
@@ -160,9 +179,11 @@ export function BuddySeat({
       data-buddy-seat-anchor={id}
       data-buddy-size={size}
       style={{ width: size, height: size }}
-      className="shrink-0"
+      className="relative shrink-0"
       aria-hidden="true"
-    />
+    >
+      {id === "hero" && <DarlingPreview />}
+    </div>
   );
 
   if (align === "stack") {
@@ -265,6 +286,7 @@ export function ChromeMascot() {
 
     // Seat elements are fixed for the lifetime of the homepage; their positions move.
     const anchors = document.querySelectorAll<HTMLElement>("[data-buddy-seat-anchor]");
+    const hero = document.querySelector<HTMLElement>('[data-buddy-seat-anchor="hero"]');
     const pickTargetAnchor = () => {
       if (!anchors.length) return null;
 
@@ -306,6 +328,7 @@ export function ChromeMascot() {
           currentX = targetX;
           currentY = targetY;
           currentSize = targetSize;
+          hero?.setAttribute("data-docked", "");
           initialized = true;
         } else {
           // Smooth spring-like lerp toward the active seat
@@ -328,7 +351,10 @@ export function ChromeMascot() {
       new CustomEvent("buddy:seat-change", { detail: { id: "hero" } }),
     );
     rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      hero?.removeAttribute("data-docked");
+    };
   }, []);
 
   const handleTap = () => {
@@ -364,11 +390,11 @@ export function ChromeMascot() {
         type="button"
         onClick={handleTap}
         aria-label="Darling, Keeper of Records and Research. Click for a reaction."
-        className={`pointer-events-auto h-full w-full cursor-pointer rounded-full transition-transform duration-300 hover:scale-105 ${
+        className={`pointer-events-auto relative h-full w-full cursor-pointer rounded-full transition-transform duration-300 hover:scale-105 ${
           bouncing ? "-translate-y-2 scale-95" : ""
         }`}
       >
-        <WebGLErrorBoundary size={156}>
+        <WebGLErrorBoundary>
           <ThreeChromeMascot
             size={156}
             showFace
@@ -377,6 +403,7 @@ export function ChromeMascot() {
             blink={blinking}
           />
         </WebGLErrorBoundary>
+        <DarlingPreview blink={blinking} />
       </button>
     </div>
   );

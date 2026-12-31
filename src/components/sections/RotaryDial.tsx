@@ -146,7 +146,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
       className="relative h-[380vh] bg-white"
       aria-label="Select research, ventures and client work"
     >
-      <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:40px] max-md:[--clearance:30px] max-md:[--radius:min(39cqw,50cqw_-_47px,max(120px,29svh))] max-md:[--rim:clamp(118px,calc(50svh_-_44cqw_-_48px),22svh)] md:[--rim:clamp(134px,12.5svh,148px)]">
+      <div ref={stageRef} className="sticky top-0 max-md:min-h-[80svh] md:h-[100svh] overflow-clip bg-white max-md:[container-type:inline-size] [--clearance:40px] max-md:[--clearance:30px] max-md:[--radius:min(39cqw,50cqw_-_47px,max(120px,29svh))] max-md:[--rim:clamp(118px,calc(50svh_-_44cqw_-_48px),22svh)] md:[--rim:clamp(134px,12.5svh,148px)]">
         <div
           ref={wheelRef}
           role="slider"
@@ -236,7 +236,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         {/* Stationary center stage floating over the upper half of the dome */}
-        <div className="pointer-events-none absolute inset-x-0 top-[var(--rim)] md:top-[calc(var(--rim)+clamp(42px,8svh,96px))] z-20 flex flex-col items-center px-4">
+        <div className="pointer-events-none relative max-md:pt-[var(--rim)] max-md:pb-8 md:absolute inset-x-0 md:top-[calc(var(--rim)+clamp(42px,8svh,96px))] z-20 flex flex-col items-center px-4">
           {/* Inline Buddy seat inside the dome */}
           <BuddySeat
             id="dial"
@@ -301,7 +301,7 @@ export function RotaryDial({ locale = "en" }: { locale?: Locale }) {
             <h3 className="mt-1.5 text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold tracking-[-0.03em] text-[#161615]">
               {active.name}
             </h3>
-            <p className="mt-1 text-[12px] text-[#8a8a85]">{active.role}</p>
+            <p className="mt-1 text-[12px] max-md:min-h-[3em] text-[#8a8a85]">{active.role}</p>
           </div>
         </div>
       </div>

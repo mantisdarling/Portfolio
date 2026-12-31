@@ -136,8 +136,7 @@ export function ThreeChromeMascot({
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
-    container.innerHTML = "";
-    container.appendChild(renderer.domElement);
+    container.replaceChildren(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 20);
@@ -211,6 +210,14 @@ export function ThreeChromeMascot({
     let rafId = 0;
     const start = performance.now();
 
+    const paint = () => {
+      if (renderer.getContext().isContextLost()) return;
+      renderer.render(scene, camera);
+      if (!container.hasAttribute("data-darling-painted")) {
+        container.setAttribute("data-darling-painted", "");
+      }
+    };
+    const onLost = () => container.removeAttribute("data-darling-painted");
     const animate = (now: number) => {
       const elapsed = prefersReduced ? 0 : (now - start) * 0.001;
       chromeUniforms.uTime.value = elapsed;
@@ -228,7 +235,7 @@ export function ThreeChromeMascot({
         eyeGroupR.scale.y += (targetEyeScaleY - eyeGroupR.scale.y) * 0.38;
       }
 
-      renderer.render(scene, camera);
+      paint();
       if (!prefersReduced) {
         rafId = window.requestAnimationFrame(animate);
       }
@@ -246,8 +253,9 @@ export function ThreeChromeMascot({
     mql.addEventListener("change", onMotionChange);
     // Reduced-motion mode has no continuous loop to redraw a restored WebGL context.
     const redraw = () => {
-      if (prefersReduced) renderer.render(scene, camera);
+      if (prefersReduced) paint();
     };
+    renderer.domElement.addEventListener("webglcontextlost", onLost);
     renderer.domElement.addEventListener("webglcontextrestored", redraw);
     window.addEventListener("pageshow", redraw);
     window.addEventListener("resize", redraw);
@@ -256,6 +264,9 @@ export function ThreeChromeMascot({
 
     return () => {
       mql.removeEventListener("change", onMotionChange);
+      renderer.domElement.removeEventListener("webglcontextlost", onLost);
+      onLost();
+      renderer.domElement.remove();
       renderer.domElement.removeEventListener("webglcontextrestored", redraw);
       window.removeEventListener("pageshow", redraw);
       window.removeEventListener("resize", redraw);

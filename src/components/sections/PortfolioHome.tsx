@@ -196,7 +196,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 01: Research and building */}
-        <section className="moment border-t border-[#ebebe7]">
+        <section className="moment">
           <div className="wrap flex flex-col items-center text-center">
             <BuddySeat
               id="work"
@@ -226,7 +226,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 02: Scroll-scrubbed statement */}
-        <section className="moment flex min-h-[85svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
+        <section className="moment flex min-h-[58svh] flex-col items-center justify-center bg-white" data-mascot-seat="statement">
           <div className="wrap flex flex-col items-center gap-10">
             <ScrubStatement text={copy.statementSection.statement} />
 
@@ -265,7 +265,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         <RotaryDial locale={locale} />
 
         {/* Section 05: Organizations wall */}
-        <section className="moment border-t border-[#ebebe7]" data-mascot-seat="orgs">
+        <section className="moment" data-mascot-seat="orgs">
           <div className="wrap flex flex-col items-center text-center">
             {/* Buddy seat above the logo wall */}
             <BuddySeat
@@ -273,7 +273,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
               size={70}
               align="right"
               line={copy.orgs.buddyLine}
-              className="mb-12"
+              className="mb-8"
             />
 
             <p className="text-[12px] font-medium text-[#8a8a85]">
@@ -285,7 +285,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 06: Recognition and notes */}
-        <section className="moment border-t border-[#ebebe7]" data-mascot-seat="notes">
+        <section className="moment" data-mascot-seat="notes">
           <div className="wrap flex flex-col items-center">
             <BuddySeat
               id="notes"
@@ -401,7 +401,7 @@ export function PortfolioHome({ locale = "en" }: { locale?: Locale }) {
         </section>
 
         {/* Section 07: Explore grid */}
-        <section className="moment border-t border-[#ebebe7]" data-mascot-seat="explore">
+        <section className="moment" data-mascot-seat="explore">
           <div className="wrap">
             <div className="flex flex-col items-center text-center">
               <BuddySeat

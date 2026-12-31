@@ -62,7 +62,7 @@ export function ClosingCta({ onOpenContact, locale = "en" }: ClosingCtaProps) {
     <section
       ref={sectionRef}
       onPointerMove={handlePointerMove}
-      className="wrap relative overflow-hidden py-20 sm:py-28"
+      className="wrap relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20"
     >
       {/* Subtle cursor-tracking ambient studio sheen */}
       <motion.div
@@ -71,15 +71,7 @@ export function ClosingCta({ onOpenContact, locale = "en" }: ClosingCtaProps) {
         className="pointer-events-none absolute -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(22,22,21,0.05)_0%,rgba(0,157,255,0.045)_45%,transparent_75%)] blur-2xl"
       />
 
-      {/* Animated top hairline rule */}
-      <motion.div
-        initial={{ scaleX: 0 }}
-        animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="h-px w-full origin-left bg-[#ebebe7]"
-      />
-
-      <div ref={contentRef} className="flex flex-col items-start gap-6 pt-14">
+      <div ref={contentRef} className="flex flex-col items-start gap-6">
         <BuddySeat
           id="cta"
           size={64}
