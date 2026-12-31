@@ -67,7 +67,16 @@ async function audit() {
     assert(Date.parse(entry.querySelector("lastmod")?.text) <= Date.now(), "Invalid sitemap date on " + url);
     const { origin: site, pathname } = new URL(url);
     assert.equal(site, origin);
-    const page = html.parse(await (await get(pathname)).text());
+    const response = await get(pathname);
+    const page = html.parse(await response.text());
+    const policy = response.headers.get("content-security-policy") ?? "";
+    const nonce = policy.match(/(?:^|;)\s*script-src\s+[^;]*'nonce-([^']+)'/)?.[1];
+    assert(nonce, "Missing script nonce in policy on " + url);
+    const scriptsOnPage = page.querySelectorAll("script");
+    assert(scriptsOnPage.some(tag => tag.getAttribute("src")?.includes("/_next/")), "No framework scripts on " + url);
+    for (const tag of scriptsOnPage) {
+      assert(tag.getAttribute("nonce") === nonce, "Script blocked by CSP on " + url + " (" + (tag.getAttribute("src") || "inline") + ")");
+    }
     const attr = (selector, name) => page.querySelector(selector)?.getAttribute(name);
     assert.equal(new URL(attr('link[rel="canonical"]', "href")).href, url);
     assert.equal(page.querySelectorAll("h1").length, 1, url);

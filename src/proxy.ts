@@ -200,6 +200,10 @@ export async function proxy(request: NextRequest) {
 
   // 6. Per-Request Cryptographic CSP Nonce + Locale propagation
   const nonce = generateNonce();
+  // Next reads the request CSP when stamping bootstrap scripts. Vercel
+  // does not automatically copy the response policy into the renderer.
+  const csp = buildCsp(nonce, request.nextUrl.hostname);
+  requestHeaders.set("Content-Security-Policy", csp);
   requestHeaders.set("x-nonce", nonce);
   const firstSegment = pathname.split("/")[1]?.toLowerCase() ?? "";
   requestHeaders.set("x-locale", firstSegment === "hi" || firstSegment === "ru" ? firstSegment : "en");
@@ -208,7 +212,7 @@ export async function proxy(request: NextRequest) {
     request: { headers: requestHeaders },
   });
 
-  response.headers.set("Content-Security-Policy", buildCsp(nonce, request.nextUrl.hostname));
+  response.headers.set("Content-Security-Policy", csp);
   response.headers.set(
     "Strict-Transport-Security",
     "max-age=63072000; includeSubDomains; preload",

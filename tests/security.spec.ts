@@ -200,6 +200,11 @@ describe("Adversarial Security Test Suite", () => {
       csp2.split(";").find((d) => d.trim().startsWith("script-src")) ?? "";
 
     expect(scriptSrc1).toContain("'nonce-");
+    for (const response of [res1, res2]) {
+      const policy = response.headers.get("content-security-policy");
+      expect(response.headers.get("x-middleware-request-content-security-policy")).toBe(policy);
+      expect(policy).toContain("'nonce-" + response.headers.get("x-middleware-request-x-nonce") + "'");
+    }
     expect(scriptSrc1).toContain("'strict-dynamic'");
     expect(scriptSrc1).not.toContain("'unsafe-inline'");
     expect(csp1).toContain("frame-ancestors 'none'");
