@@ -144,9 +144,9 @@ const details: Record<string, Record<"hi" | "ru", [string, string, string, strin
   },
   wonderbroadcast: {
     hi: ["टीम के साथ हैकाथॉन में बनाया गया ब्राउज़र स्टूडियो। बिना ऐप इंस्टॉल किए दृश्य बदलें, ध्वनि मिलाएँ और लाइव प्रसारण करें।",
-      "ब्राउज़र में दृश्य, स्रोत और ऑडियो मिक्सर उपलब्ध हैं।", "RTMP से YouTube, Twitch और Kick पर प्रसारण।", "TheWonderlandStudio के इस खुले प्रोजेक्ट में मुख्य योगदानकर्ता।"],
+      "ब्राउज़र में दृश्य, स्रोत और ऑडियो मिक्सर उपलब्ध हैं।", "RTMP से YouTube, Twitch और Kick पर प्रसारण।", "TheWonderlandStudio की Sarvam Year-End Hackathon टीम में मुख्य योगदानकर्ता।"],
     ru: ["Командный проект хакатона. Студия позволяет переключать сцены, сводить звук и вести эфир из браузера.",
-      "Управление сценами, источниками и звуком в браузере.", "Передача по RTMP на YouTube, Twitch и Kick.", "Ключевой участник открытого проекта TheWonderlandStudio."],
+      "Управление сценами, источниками и звуком в браузере.", "Передача по RTMP на YouTube, Twitch и Kick.", "Ключевой участник команды TheWonderlandStudio на Sarvam Year-End Hackathon."],
   },
 };
 

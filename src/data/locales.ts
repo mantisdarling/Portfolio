@@ -144,10 +144,12 @@ export interface LocaleCopy {
       backToWork: string;
       visit: string;
       source: string;
-      problem: string;
-      approach: string;
-      highlights: string;
+      contribution: string;
+      outcome: string;
       continueExploring: string;
+      nextSteps: string;
+      contactMe: string;
+      seeAllProjects: string;
     };
   };
 }
@@ -307,10 +309,12 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
         backToWork: "Back to work",
         visit: "Visit",
         source: "Source",
-        problem: "Problem",
-        approach: "Approach & Architecture",
-        highlights: "Highlights",
+        contribution: "My contribution",
+        outcome: "What it achieved",
         continueExploring: "Continue exploring",
+        nextSteps: "Next steps",
+        contactMe: "Contact me",
+        seeAllProjects: "See all projects",
       },
     },
   },
@@ -468,10 +472,12 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
         backToWork: "कार्य पर लौटें",
         visit: "वेबसाइट देखें",
         source: "सोर्स कोड",
-        problem: "समस्या",
-        approach: "दृष्टिकोण और आर्किटेक्चर",
-        highlights: "मुख्य बिंदु",
+        contribution: "मेरा योगदान",
+        outcome: "प्रोजेक्ट का परिणाम",
         continueExploring: "अन्य प्रोजेक्ट्स देखें",
+        nextSteps: "अगले कदम",
+        contactMe: "मुझसे संपर्क करें",
+        seeAllProjects: "सभी प्रोजेक्ट देखें",
       },
     },
   },
@@ -629,10 +635,12 @@ export const LOCALE_COPY: Record<Locale, LocaleCopy> = {
         backToWork: "Назад к проектам",
         visit: "Открыть",
         source: "Исходный код",
-        problem: "Задача",
-        approach: "Подход и архитектура",
-        highlights: "Ключевые особенности",
+        contribution: "Мой вклад",
+        outcome: "Результат проекта",
         continueExploring: "Смотреть дальше",
+        nextSteps: "Следующие шаги",
+        contactMe: "Связаться со мной",
+        seeAllProjects: "Все проекты",
       },
     },
   },

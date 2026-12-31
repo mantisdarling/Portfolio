@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FloatingDock } from "@/components/chrome/FloatingDock";
 import { ArchitectureTelemetryPanel } from "@/components/sections/ArchitectureTelemetryPanel";
 import { NeuroSchedCaseStudy } from "@/components/sections/NeuroSchedCaseStudy";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
 import { LOCALE_COPY, localizeHref, type Locale } from "@/data/locales";
 import { caseStudies } from "@/data/caseStudies";
+import { projectStories } from "@/data/projectStories";
 
 export function ProjectDetailView({
   slug,
@@ -23,6 +24,8 @@ export function ProjectDetailView({
   const copy = LOCALE_COPY[locale].pages.projectDetail;
   const related = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
   const isNeuroSched = project.slug === "neurosched";
+  const story = projectStories[project.slug];
+  const storyCopy = story?.copy[locale];
 
   return (
     <div className="min-h-screen bg-white text-[#161615]">
@@ -71,6 +74,34 @@ export function ProjectDetailView({
 
         {isNeuroSched && <NeuroSchedCaseStudy locale={locale} />}
 
+        {story && storyCopy && (
+          <div className="mt-9 grid gap-6 rounded-[1.5rem] border border-[#ebebe7] bg-[#f5f5f2] p-5 sm:mt-12 sm:p-8 md:grid-cols-2 md:gap-8">
+            <section aria-labelledby="project-contribution">
+              <h2 id="project-contribution" className="text-xl font-medium tracking-tight">
+                {copy.contribution}
+              </h2>
+              <p className="mt-1 text-[13px] text-[#53534e]">{project.role}</p>
+              <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-[#393935]">
+                {storyCopy.contribution}
+              </p>
+              <a href={story.contributionUrl} className="mt-3 inline-flex min-h-11 items-center gap-1 text-[13px] font-medium underline underline-offset-4">
+                {storyCopy.contributionLink} <ArrowUpRight aria-hidden="true" className="shrink-0" size={14} />
+              </a>
+            </section>
+            <section aria-labelledby="project-outcome" className="border-t border-[#deded8] pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+              <h2 id="project-outcome" className="text-xl font-medium tracking-tight">
+                {copy.outcome}
+              </h2>
+              <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-[#393935]">
+                {storyCopy.outcome}
+              </p>
+              <a href={story.outcomeUrl} className="mt-3 inline-flex min-h-11 items-center gap-1 text-[13px] font-medium underline underline-offset-4">
+                {storyCopy.outcomeLink} <ArrowUpRight aria-hidden="true" className="shrink-0" size={14} />
+              </a>
+            </section>
+          </div>
+        )}
+
         <div className={`mat mt-10 ${isNeuroSched ? "max-w-[920px]" : ""}`}>
           {project.image ? (
             <div className="relative aspect-[16/9] w-full bg-[#f5f5f2]">
@@ -94,65 +125,6 @@ export function ProjectDetailView({
             />
           )}
         </div>
-
-        {!isNeuroSched && <div className="mt-8 grid grid-cols-2 divide-x divide-y divide-[#ebebe7] rounded-[1.25rem] border border-[#ebebe7] md:grid-cols-4 md:divide-y-0">
-          {project.metrics.map((m) => (
-            <div key={m.label} className="p-6">
-              <p className="text-2xl font-medium tracking-[-0.02em] text-[#161615] tabular-nums">
-                {m.value}
-              </p>
-              <p className="mt-1 text-[12px] text-[#8a8a85]">{m.label}</p>
-            </div>
-          ))}
-        </div>}
-
-        {!isNeuroSched && <div className="mt-14 grid gap-12 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-7">
-            <section className="space-y-2.5">
-              <h2 className="text-[13px] font-medium text-[#8a8a85]">
-                {copy.problem}
-              </h2>
-              <p className="text-[16px] leading-[1.65] text-[#161615]/90">
-                {project.challenge}
-              </p>
-            </section>
-            <section className="space-y-2.5">
-              <h2 className="text-[13px] font-medium text-[#8a8a85]">
-                {copy.approach}
-              </h2>
-              <p className="text-[16px] leading-[1.65] text-[#161615]/90">
-                {project.architecture}
-              </p>
-            </section>
-          </div>
-
-          <div className="space-y-5 lg:col-span-5">
-            <div className="rounded-[1.25rem] border border-[#ebebe7] bg-[#f5f5f2] p-6">
-              <h2 className="text-[13px] font-medium text-[#8a8a85]">
-                {copy.highlights}
-              </h2>
-              <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-[#161615]">
-                {project.highlights.map((h) => (
-                  <li key={h} className="flex gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#161615]" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5">
-              {project.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full bg-[#efefeb] px-3 py-1 text-[12px] font-medium text-[#161615]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>}
 
         {isNeuroSched && (
           <ArchitectureTelemetryPanel locale={locale} variant="neurosched" />
@@ -180,6 +152,25 @@ export function ProjectDetailView({
             ))}
           </div>
         </section>
+
+        <nav
+          id="next-steps"
+          aria-label={copy.nextSteps}
+          className="mt-8 flex scroll-mt-20 flex-col gap-3 border-t border-[#ebebe7] pt-6 sm:flex-row"
+        >
+          <Link
+            href={localizeHref("/contact", locale)}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#161615] px-5 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#353533]"
+          >
+            {copy.contactMe} <ArrowRight aria-hidden="true" size={15} />
+          </Link>
+          <Link
+            href={localizeHref("/work", locale)}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-black/[0.08] bg-white px-5 py-2 text-[14px] font-medium text-[#161615] transition-colors hover:bg-[#efefeb]"
+          >
+            {copy.seeAllProjects} <ArrowRight aria-hidden="true" size={15} />
+          </Link>
+        </nav>
       </main>
     </div>
   );

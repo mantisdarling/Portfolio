@@ -249,7 +249,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Supports scenes, sources, and live audio mixing directly in the browser.",
       "Streams via RTMP to YouTube, Twitch, Kick, and compatible endpoints.",
-      "Open-source project under TheWonderlandStudio.",
+      "Team project built for the Sarvam Year-End Hackathon under TheWonderlandStudio.",
     ],
     accent: "#4338ca",
     pattern: "bars",
